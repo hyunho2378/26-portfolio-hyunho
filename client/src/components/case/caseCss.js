@@ -1,0 +1,224 @@
+// 케이스 스터디 CSS v3. 배치는 플러스엑스 상세 페이지 실측(tmp/ref/plusx/REPORT.md)에서 옮겼다.
+// 상자와 카드 없이 흰 바탕 위에 글과 큰 그림을 번갈아 놓는다. 수치는 tokens.js cv에서만 가져온다.
+import { cv, font } from '../../tokens.js'
+
+const T = (k) => `font-size:${cv.t[k]};line-height:${cv.lh[k]};letter-spacing:${cv.ls[k]};font-weight:${cv.w[k]};`
+const M = `(max-width:${cv.bp - 1}px)`
+
+// 프로젝트마다 실제 디자인에서 뽑은 색과 글꼴, 연출(theme)을 변수로 받는다. 배치와 여백은 모든 프로젝트가 같다.
+export const caseCss = (brand, t = {}) => `
+.cv{--brand:${t.accent || brand};--page:${t.page || cv.page};--ink:${t.ink || cv.text};--alt:${t.alt || t.page || cv.page};--alt-ink:${t.altInk || t.ink || cv.text};--alt-accent:${t.altAccent || t.accent || brand};--deep:${t.deep || cv.dark};--deep-ink:${t.deepInk || cv.onDark};--deep-accent:${t.deepAccent || t.deepInk || cv.onDark};--band:${t.band || brand};--band-ink:${t.bandInk || cv.onDark};--ft:${t.font?.title || font.body};--fb:${t.font?.body || font.body};--fw-t:${t.font?.titleWeight || 700};--ls-t:${t.font?.titleTrack || '-0.03em'};--ls-h:${t.font?.heroTrack || t.font?.titleTrack || cv.ls.hero};--tt:${t.font?.titleCase || 'none'};--dur:${t.motion?.dur || 900}ms;--edge:${cv.edge};background:var(--page);color:var(--ink);font-family:var(--fb);min-height:100vh;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+@media ${M}{.cv{--edge:${cv.edgeM}}}
+.cv *{color:inherit}
+:where(.cv) :where(h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote){margin:0;padding:0}
+.cv ul,.cv ol{list-style:none}
+.cv img{display:block;width:100%;height:auto}
+.cv h2,.cv h3,.cv p,.cv li,.cv dd,.cv dt,.cv blockquote,.cv figcaption{text-wrap:balance}
+
+.v-top{position:fixed;z-index:40;top:0;left:0;padding:16px var(--edge);pointer-events:none}
+.v-top a{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;min-height:${cv.touch};${T('label')}padding:0 14px 0 8px;background:var(--page);text-decoration:none}
+.v-top a:hover{text-decoration:underline}
+
+/* 글자 단계: musinsa 119.8 / 59.9 / 33.7 / 15 */
+.v-giant{${T('giant')}}
+.v-title{${T('title')}}
+.cv h1,.v-giant,.v-title{font-family:var(--ft);font-weight:var(--fw-t);letter-spacing:var(--ls-t);text-transform:var(--tt)}
+.v-num{color:var(--brand);font-weight:800;font-variant-numeric:tabular-nums}
+.v-on .v-num{color:var(--deep-accent)}
+.v-bg-alt .v-num{color:var(--alt-accent)}
+.cv .v-ico{width:clamp(40px,3.4vw,64px);height:auto;margin-bottom:clamp(14px,1.3vw,24px)}
+.cv .v-item .v-ico{width:clamp(32px,2.6vw,48px);margin-bottom:10px}
+.v-logo{width:auto;height:clamp(40px,4.4vw,84px);margin:0 var(--edge) clamp(20px,2vw,36px)}
+.v-logo img{height:100%;width:auto}
+/* 문법 9: 장마다 바탕색을 바로 바꾼다(보간 없음) */
+.v-bg-alt{background:var(--alt);color:var(--alt-ink);padding:${cv.gap.inset} 0}
+.v-bg-alt .v-link{color:var(--alt-accent) !important}
+.v-bg-alt > .v-sec{margin-top:0}
+.v-bg-alt + .v-bg-alt{margin-top:0}
+.v-bg-alt{margin-top:${cv.gap.section}}
+.v-lead{${T('lead')}max-width:38em}
+.v-body{${T('body')}max-width:${cv.measure}}
+.v-body + .v-body{margin-top:12px}
+.v-title + .v-body,.v-title + .v-lead,.v-lead + .v-body{margin-top:${cv.gap.titleBody}}
+.v-cap{${T('label')}margin-top:14px}
+.v-brand{color:var(--brand)}
+
+.v-sec{margin-top:${cv.gap.section};position:relative}
+.v-pad{padding:0 var(--edge)}
+.v-half{margin-left:${cv.mid};padding-right:var(--edge)}
+@media ${M}{.v-half{margin-left:0;padding:0 var(--edge)}}
+
+/* musinsa 1 히어로: 큰 이름, 오른쪽 끝까지 붙는 그림 */
+.v-hero{padding-top:clamp(110px,9vw,180px)}
+.v-hero h1{${T('hero')}margin:0 var(--edge)}
+.cv .v-hero h1{font-family:var(--ft);font-weight:var(--fw-t);text-transform:var(--tt);letter-spacing:var(--ls-h)}
+.v-w{display:inline-block;white-space:pre}
+.v-sr{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.v-logo.big{height:clamp(72px,11vw,220px)}
+.v-hero .v-lead{margin:${cv.gap.titleBody} var(--edge) 0}
+.v-hero-media{margin-top:${cv.gap.textMedia};margin-left:var(--edge)}
+.v-hero-media.objs{position:relative;margin-left:0;height:clamp(360px,44vw,860px)}
+.v-hero-media.objs > *{position:absolute}
+.v-hero-media.phones{display:flex;gap:${cv.gap.media};align-items:flex-start;padding-right:var(--edge)}
+.v-hero-media.phones > *{flex:1}
+.v-hero-media.phones > :nth-child(even){margin-top:clamp(40px,8vw,160px)}
+
+/* musinsa 2 리드와 개요 */
+.v-lead2{display:grid;grid-template-columns:1fr 1fr;padding:0 var(--edge);column-gap:var(--edge)}
+.v-lead2 .v-meta{padding-top:0.4em}
+@media ${M}{.v-lead2{grid-template-columns:1fr;row-gap:40px}}
+.v-dl{display:grid;grid-template-columns:max-content 1fr;column-gap:28px;row-gap:10px}
+.v-dl dt{${T('label')}padding-top:0.2em}
+.v-dl dd{${T('body')}}
+.v-links{display:flex;flex-wrap:wrap;column-gap:28px;margin-top:24px}
+.v-link{display:inline-flex;align-items:center;gap:4px;min-height:${cv.touch};${T('body')}font-weight:700;color:var(--brand) !important;text-decoration:none}
+.v-link:hover{text-decoration:underline}
+.v-on .v-link{color:var(--deep-ink) !important}
+.v-band.brand .v-link{color:var(--band-ink) !important}
+
+/* musinsa 3 Project Approach: 초대형 장 제목 + kolonmall 풀폭 그림 */
+.v-chap .v-giant{padding:0 var(--edge)}
+.v-chap-img{margin-top:${cv.gap.textMedia};height:clamp(320px,48vw,920px);overflow:hidden}
+.v-chap-img img{height:100%;object-fit:cover}
+.v-chap .v-after{margin-top:${cv.gap.textMedia}}
+
+/* musinsa 2, 6, 7 텍스트와 그림 2단 */
+.v-split{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--edge);padding:0 var(--edge);align-items:center}
+.v-split.r .v-split-t{order:2}
+.v-split.wide{grid-template-columns:2fr 3fr}
+.v-split.wide.r{grid-template-columns:3fr 2fr}
+@media ${M}{.v-split.wide,.v-split.wide.r{grid-template-columns:1fr}}
+.v-split-m.phone{display:flex;justify-content:center}
+.v-split-m.phone .v-phone{width:min(360px,72%)}
+.v-split-m.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,48px)}
+.v-split-m.screen{margin-right:calc(var(--edge) * -1)}
+.v-split.r .v-split-m.screen{margin-right:0;margin-left:calc(var(--edge) * -1)}
+.v-split-m figcaption{${T('label')}margin-top:16px;text-align:center}
+.v-split-m.screen figcaption,.v-split-m.photo figcaption{text-align:left}
+@media ${M}{.v-split{grid-template-columns:1fr;row-gap:${cv.gap.textMedia}}.v-split.r .v-split-t{order:0}.v-split-m.screen,.v-split.r .v-split-m.screen{margin:0 calc(var(--edge) * -1)}.v-split-m.screen figcaption{padding:0 var(--edge)}}
+.v-split .v-title,.v-item .v-title{font-size:${cv.t.sub};line-height:1.35}
+.v-split-m.phone .v-demo figcaption{text-align:center}
+.v-split ol{margin-top:24px;counter-reset:n;display:flex;flex-direction:column;gap:6px}
+.v-split li{${T('body')}display:grid;grid-template-columns:2.2em 1fr;counter-increment:n;max-width:${cv.measure}}
+.v-split li::before{content:counter(n, decimal-leading-zero);font-weight:700;color:var(--brand)}
+
+/* airpremia 6 어두운 바탕 인셋, lpoint1 파란 바탕 결론 */
+.v-band{padding:${cv.gap.inset} 0}
+.v-band.dark{background:var(--deep);color:var(--deep-ink)}
+.v-band.brand{background:var(--band);color:var(--band-ink)}
+.v-band.brand .v-num{color:var(--band-ink);text-decoration:underline;text-underline-offset:0.18em}
+.v-band.v-sec + .v-band.v-sec{margin-top:0}
+.v-band .v-inset{margin:${cv.gap.textMedia} var(--edge) 0}
+.v-band .v-inset img{border-radius:${cv.radius.m}}
+.v-band .v-inset + .v-inset{margin-top:${cv.gap.media}}
+.v-band .v-cap{padding:0 var(--edge)}
+.v-screen img{border-radius:${cv.radius.m};box-shadow:${cv.shadow.screen}}
+.v-on .v-screen img{box-shadow:none}
+.v-state{padding:0 var(--edge)}
+.v-state .v-lead{${T('title')}max-width:24em}
+.v-state .v-body{margin-top:${cv.gap.titleBody}}
+
+/* airpremia 26 겹쳐 쌓은 화면 */
+.v-over{padding:0 var(--edge);margin-top:${cv.gap.textMedia}}
+.v-over figure{width:78%}
+.v-over figure + figure{margin-top:${cv.overlap};position:relative}
+.v-over figure:nth-child(even){margin-left:auto}
+.v-over figcaption{${T('label')}margin-top:12px}
+@media ${M}{.v-over figure{width:100%}.v-over figure + figure{margin-top:${cv.gap.media}}}
+
+/* airpremia 4, lpoint1 6 화면 밖까지 흐르는 휴대폰 줄 */
+.v-flow{display:flex;gap:clamp(16px,2.6vw,56px);padding:0 var(--edge);margin-top:${cv.gap.textMedia};align-items:flex-start;overflow-x:auto;scrollbar-width:none}
+.v-flow::-webkit-scrollbar{display:none}
+.v-flow figure{flex:0 0 clamp(200px,22vw,420px)}
+.v-flow figure:nth-child(even){margin-top:clamp(40px,6vw,120px)}
+.v-flow figcaption{${T('label')}margin-top:20px}
+.v-flow:focus-visible{outline:2px solid currentColor;outline-offset:8px}
+
+.v-phone{padding:${cv.phonePad};background:${cv.bezel};border-radius:${cv.radius.phone};box-shadow:${cv.shadow.phone}}
+.v-phone img{border-radius:calc(${cv.radius.phone} - ${cv.phonePad});aspect-ratio:390 / 844;object-fit:cover;object-position:top}
+
+/* airpremia 7 Tone and manner: 큰 리드 문장 여러 줄, 두 축 교대 */
+.v-voices{margin-top:${cv.gap.textMedia};display:flex;flex-direction:column;gap:clamp(40px,4.4vw,84px)}
+.v-voice{padding:0 var(--edge)}
+.v-voice:nth-child(even){padding-left:${cv.mid}}
+.v-voice blockquote{${T('lead')}max-width:28em}
+.v-voice figcaption{${T('label')}margin-top:14px;color:var(--brand)}
+.v-on .v-voice figcaption{color:var(--deep-accent)}
+@media ${M}{.v-voice:nth-child(even){padding-left:var(--edge)}}
+.v-photos{display:grid;grid-template-columns:1fr 1fr;gap:${cv.gap.media};margin-top:${cv.gap.textMedia}}
+.v-photos img{aspect-ratio:4 / 3;object-fit:cover}
+.v-photos figcaption{${T('label')}margin-top:12px;padding:0 var(--edge)}
+@media ${M}{.v-photos{grid-template-columns:1fr}}
+
+/* airpremia OVERVIEW 정의 목록: 왼쪽 축 이름, 가운데 축 내용 */
+.v-list{margin-top:${cv.gap.textMedia};display:flex;flex-direction:column;gap:clamp(36px,3.6vw,64px)}
+.v-item{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--edge);padding:0 var(--edge)}
+.v-item dt{${T('label')}color:var(--brand);padding-top:0.5em}
+.v-item dd .v-lead + .v-body{margin-top:12px}
+.v-on .v-item dt{color:var(--deep-accent)}
+.v-bg-alt .v-item dt,.v-bg-alt .v-voice figcaption{color:var(--alt-accent)}
+@media ${M}{.v-item{grid-template-columns:1fr;row-gap:8px}}
+
+/* 자동 재생 데모: 같은 자리에서 캡처를 겹쳐 차례로 보인다 */
+.v-demo-stack{display:grid}
+.v-demo-stack img{grid-area:1 / 1;opacity:0;transition:opacity 600ms ${cv.ease}}
+.v-demo-stack img.on{opacity:1}
+.v-demo.screen .v-demo-stack{border-radius:${cv.radius.m};overflow:hidden;box-shadow:${cv.shadow.screen}}
+.v-demo.phone .v-demo-stack img{border-radius:calc(${cv.radius.phone} - ${cv.phonePad});aspect-ratio:390 / 844;object-fit:cover;object-position:top}
+.v-demo-wrap{margin-top:${cv.gap.textMedia};padding:0 var(--edge)}
+.v-demo-wrap.phone{display:flex;justify-content:center}
+.v-demo-wrap.phone .v-demo{width:min(380px,80%)}
+.v-split-m.phone .v-demo{width:min(360px,72%)}
+@media (prefers-reduced-motion:reduce){.v-demo-stack img{transition:none}}
+
+/* 표지 큰 그림(kolonmall 풀폭), 갤러리(kolonmall 붙여 쌓기, musinsa 18px 간격) */
+.v-hero-cover{margin-top:${cv.gap.textMedia}}
+.v-hero-cover img{max-height:92vh;object-fit:cover}
+.v-gal{display:grid;gap:${cv.gap.media};margin-top:${cv.gap.textMedia};padding:0 var(--edge)}
+.v-gal.full{padding:0}
+.v-gal.c2{grid-template-columns:1fr 1fr}
+.v-gal.c3{grid-template-columns:repeat(3,1fr)}
+.v-gal.full figcaption{padding:0 var(--edge)}
+@media ${M}{.v-gal.c2,.v-gal.c3{grid-template-columns:1fr}}
+
+/* musinsa 18 크레디트 */
+.v-end{padding-bottom:${cv.gap.section}}
+
+/* 등장 연출: 글(rt)과 그림(rm)을 따로, 프로젝트마다 data-tx, data-mx로 고른다. 모두 한 번만 재생한다(플러스엑스 문법 1, 2, 7, 8). */
+.rv{transition:opacity var(--dur) ${cv.ease},transform var(--dur) ${cv.ease},filter var(--dur) ${cv.ease},clip-path var(--dur) ${cv.ease}}
+.cv[data-tx=rise] .rt{opacity:0;transform:translateY(60px)}
+.cv[data-tx=blur] .rt{opacity:0;filter:blur(18px);transform:translateY(32px)}
+.cv[data-tx=slide] .rt{opacity:0;transform:translateX(-64px)}
+.cv[data-tx=mask] .rt{clip-path:inset(0 0 100% 0);transform:translateY(28px)}
+.cv[data-tx=fade] .rt{opacity:0}
+.cv[data-mx=rise] .rm{opacity:0;transform:translateY(90px)}
+.cv[data-mx=wipe] .rm{clip-path:inset(100% 0 0 0)}
+.cv[data-mx=curtain] .rm{clip-path:inset(0 100% 0 0)}
+.cv[data-mx=side] .rm{opacity:0;transform:translateX(90px)}
+.cv[data-mx=side] .r .rm,.cv[data-mx=side] .v-over figure:nth-child(even).rm{transform:translateX(-90px)}
+.cv[data-mx=fade] .rm{opacity:0}
+.cv[data-mx=iris] .rm{clip-path:inset(12% 12% 12% 12% round ${cv.radius.m});opacity:0}
+.cv .rv.in{opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0)}
+.v-par{will-change:transform}
+
+/* 화면 보여 주기(theme.device): bezel 휴대폰 틀, bare 틀 없이 둥근 화면, flat 피그마 프레임처럼 각진 화면, panel 프로젝트 색 판 위 화면 */
+.cv[data-dev=bare] .v-phone{padding:0;background:none;box-shadow:${cv.shadow.screen};border-radius:${cv.radius.m};overflow:hidden}
+.cv[data-dev=bare] .v-phone img,.cv[data-dev=bare] .v-demo.phone .v-demo-stack img{border-radius:0}
+.cv[data-dev=flat] .v-phone{padding:0;background:none;box-shadow:none;border-radius:0}
+.cv[data-dev=flat] .v-phone img,.cv[data-dev=flat] .v-demo.phone .v-demo-stack img{border-radius:0}
+.cv[data-dev=flat] .v-screen img,.cv[data-dev=flat] .v-demo.screen .v-demo-stack{border-radius:0;box-shadow:none}
+.cv[data-dev=panel] .v-phone{padding:clamp(14px,1.6vw,28px);background:var(--alt);box-shadow:none;border-radius:${cv.radius.m}}
+.cv[data-dev=panel] .v-phone img,.cv[data-dev=panel] .v-demo.phone .v-demo-stack img{border-radius:calc(${cv.radius.m} / 2)}
+.cv[data-dev=panel] .v-screen img{box-shadow:none}
+/* 휴대폰 줄 배치(theme.flow): stagger 엇갈림, straight 한 줄 */
+.cv[data-flow=straight] .v-flow figure:nth-child(even){margin-top:0}
+/* 표지 휴대폰 배치(hero.layout): fan 엇갈림, row 한 줄 아래 맞춤, bleed 크게 놓고 아래를 자름, canvas 색 판 위에 나란히 */
+.v-hero-media.phones.row{align-items:flex-end}
+.v-hero-media.phones.row > :nth-child(even){margin-top:0}
+.v-hero-media.phones.bleed{height:clamp(320px,40vw,720px);overflow:hidden;gap:clamp(16px,2.4vw,48px)}
+.v-hero-media.phones.bleed > *{flex:0 0 clamp(200px,24vw,440px)}
+.v-hero-media.phones.bleed > :nth-child(even){margin-top:clamp(60px,6vw,120px)}
+.v-hero-media.phones.canvas{background:var(--alt);margin-left:0;padding:clamp(40px,5vw,96px) var(--edge);align-items:flex-start}
+.v-hero-media.phones.canvas > :nth-child(even){margin-top:0}
+@media (prefers-reduced-motion:reduce){.cv .rv{opacity:1;transform:none;filter:none;clip-path:none;transition:none}.v-par{transform:none !important}}
+`

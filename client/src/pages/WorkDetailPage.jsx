@@ -7,6 +7,8 @@ import { readableAccent } from '../lib/contrastText.js'
 import PageTransition from '../components/ui/PageTransition.jsx'
 import LiveLinks from '../components/work/LiveLinks.jsx'
 import NotFoundPage from './NotFoundPage.jsx'
+import CaseStudy from '../components/case/CaseStudy.jsx'
+import { cases } from '../data/cases/index.js'
 
 const TYPE_LABEL = { ux: 'UX', dev: '개발', visual: '시각디자인' }
 
@@ -191,6 +193,7 @@ export default function WorkDetailPage() {
   const project = projects.find((p) => p.id === id)
 
   if (!project) return <NotFoundPage />
+  if (cases[project.id]) return <CaseStudy data={cases[project.id]} />
 
   const { title, oneLiner, role, period, contribution, outcome, type, accent, category } = project
 

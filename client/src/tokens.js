@@ -145,4 +145,47 @@ export const ios = {
     sheetEase: 'cubic-bezier(0.32,0.72,0,1)', // iOS 시트 감속 곡선
 }
 
-export default { color, font, type, tracking, motion, space, layout, shadow, carousel, ios }
+// 케이스 스터디 상세. 값 출처: 미리 케이스 스터디 caseV3.css(플러스엑스 T Universe 상세 CSS 이식, 사용자 승인본).
+// 바뀐 점: 회색 글자(#5f5f63, #C7C7CC)와 그라데이션, 점, 아이브로는 화면 금지 규칙에 따라 뺐다. 본문은 17px 이상.
+// 가로 위치는 화면 폭 비율(플러스엑스): 글 왼쪽 끝 12.5vw, 판 바깥 3.54vw, 판 안쪽 8.96vw(판 안 글이 같은 선에 섬).
+// 케이스 스터디 v3. 수치 출처: 플러스엑스 musinsa, airpremia, kolonmall, lpoint1 상세(1425 폭 실측)를 vw로 환산.
+// 텍스트 축 2개(왼쪽 75px=5.26vw, 문서 가운데), 제목 119.8/59.9/33.7px, 섹션 패딩 104.8px x2, 이미지 사이 18px.
+export const cv = {
+    page: '#FFFFFF',
+    text: '#111111',
+    dark: '#111111',
+    onDark: '#FFFFFF',
+    bezel: '#0B0B0D',
+    edge: '5.26vw', edgeM: '24px',
+    mid: '50%',
+    bp: 900,
+    t: {
+        hero: 'clamp(38px, 5.2vw, 96px)',
+        giant: 'clamp(34px, 4.4vw, 80px)',
+        title: 'clamp(24px, 2.4vw, 42px)',
+        sub: 'clamp(21px, 1.8vw, 30px)', // 2단 글 칸 제목. 1440에서 한 줄 기준
+        lead: 'clamp(18px, 1.45vw, 24px)',
+        body: 'clamp(16px, 1.05vw, 19px)',
+        label: 'clamp(14px, 0.9vw, 15px)',
+    },
+    lh: { hero: 1.12, giant: 1.12, title: 1.35, lead: 1.6, body: 1.85, label: 1.6 },
+    ls: { hero: '-0.03em', giant: '-0.03em', title: '-0.02em', lead: '-0.02em', body: '-0.01em', label: '-0.01em' },
+    w: { hero: 800, giant: 700, title: 700, lead: 600, body: 400, label: 600 },
+    gap: {
+        section: 'clamp(120px, 14.7vw, 280px)',
+        titleBody: 'clamp(18px, 1.55vw, 30px)',
+        textMedia: 'clamp(48px, 5.6vw, 96px)',
+        media: 'clamp(8px, 1.26vw, 24px)',
+        inset: 'clamp(96px, 16vw, 320px)',
+    },
+    measure: '30em',
+    radius: { m: 'clamp(10px, 1vw, 20px)', phone: 'clamp(24px, 3.2vw, 56px)' },
+    phonePad: 'clamp(5px, 0.55vw, 10px)',
+    shadow: { phone: '0 30px 80px rgba(0,0,0,0.28)', screen: '0 24px 70px rgba(0,0,0,0.16)' },
+    overlap: 'clamp(-170px, -8.4vw, -40px)',
+    ease: 'cubic-bezier(0.215, 0.61, 0.355, 1)',
+    reveal: { dur: '900ms', dist: '48px' },
+    touch: '44px',
+}
+
+export default { color, font, type, tracking, motion, space, layout, shadow, carousel, ios, cv }

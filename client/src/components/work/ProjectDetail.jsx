@@ -4,6 +4,7 @@ import { profile } from '../../data/profile.js'
 import { color, type as typeToken, space, layout, font, tracking, motion, carousel } from '../../tokens.js'
 import { contrastText, readableAccent } from '../../lib/contrastText.js'
 import PosterCard from './PosterCard.jsx'
+import { cases } from '../../data/cases/index.js'
 import Lightbox from './Lightbox.jsx'
 
 // ── 우측 정보 stagger 래퍼 ─────────────────────────────────────
@@ -113,13 +114,13 @@ function ToolChip({ children }) {
   )
 }
 
-function LinkBtn({ href, children, accent }) {
+function LinkBtn({ href, children, accent, same }) {
   const hoverText = contrastText(accent)
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={same ? undefined : '_blank'}
+      rel={same ? undefined : 'noopener noreferrer'}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -169,9 +170,10 @@ function WorkContent({ project }) {
       {contribution && <Block label="CONTRIBUTION" accent={accent}><BodyText>{contribution}</BodyText></Block>}
       {outcome && <Block label="OUTCOME" accent={accent}><BodyText>{outcome}</BodyText></Block>}
       <AwardList awards={awards} accent={accent} />
-      {(pdfUrl || liveLinks.length > 0) && (
+      {(pdfUrl || liveLinks.length > 0 || cases[project.id]) && (
         <Block label="LINKS" accent={accent}>
           <div style={{ display: 'flex', flexWrap: 'wrap' }}>
+            {cases[project.id] && <LinkBtn href={`/work/${project.id}`} accent={accent} same>케이스 스터디</LinkBtn>}
             {pdfUrl && <LinkBtn href={pdfUrl} accent={accent}>{project.pdfLabel || 'PDF 보기'}</LinkBtn>}
             {liveLinks.map((l) => <LinkBtn key={l.label} href={l.url} accent={accent}>{l.label}</LinkBtn>)}
           </div>
