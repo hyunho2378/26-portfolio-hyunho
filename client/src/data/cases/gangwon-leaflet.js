@@ -5,6 +5,9 @@
 // 로고는 피그마 노드 1:1304 SVG를 리플릿 뒷면처럼 흰색으로 칠했고, 눈 아이콘은 리플릿 안쪽 AI 어드바이저 그림과 같은 피그마 노드 1:1298.
 // 2차(2026. 12. 10.): 최종 원본(갓생살기프로젝트/플랫폼 리플릿/최종/플랫폼 오프라인 안내 리플렛 외부.pdf, 내부.pdf)을 72dpi로 렌더한
 // 펼친 면(orig-out, orig-in)과 부분 크롭(crop-cover, crop-ci, crop-mascot, crop-category, crop-guide). 리플릿용 .ai 원본은 찾지 못했다.
+// 3차(2026. 12. 11.): 전람회 판넬 원본(갓생살기프로젝트/강원디자인전람회/팜플렛/팜플렛 판넬.ai, A1)을 폭 2400px로 렌더해 아래쪽 인쇄 시안 구역(panel-mock)을 한 장으로 싣는다.
+// 판넬처럼 표지는 어두운 책상 사진 위에 흰 제목을 왼쪽에 얹는다(kv). 판넬과 리플릿 모두 글을 왼쪽에 붙여 layout 'left', bg 'deep'은 판넬 위쪽 #1C1D1C.
+// 2차의 fold-open, fold-pair, color-in은 판넬 아래쪽을 나눠 자른 그림이라 panel-mock 한 장으로 합쳤다.
 // 2인 작업이므로 내 역할은 카드 contribution 범위(디자인 90%)만 적는다.
 const i = (n, w, h, alt) => ({ src: `/case/gangwon-leaflet/${n}.webp`, w, h, alt })
 const F = [2400, 1705]
@@ -15,10 +18,12 @@ export default {
   theme: {
     page: '#45499C', ink: '#FFFFFF', accent: '#FFFFFF',
     alt: '#FFFEFE', altInk: '#0D0D0D', altAccent: '#45499C',
-    deep: '#3E3939', deepInk: '#FFFFFF', deepAccent: '#FFFFFF',
+    deep: '#1C1D1C', deepInk: '#FFFFFF', deepAccent: '#FFFFFF',
     band: '#625EA8', bandInk: '#FFFFFF',
     font: { title: "'Noto Sans KR', sans-serif", titleWeight: 700, titleTrack: '-0.025em', body: "'Noto Sans KR', 'Pretendard', sans-serif", css: ['https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap'] },
     motion: { text: 'fade', media: 'wipe', stagger: 110, parallax: 0.05, dur: 900 },
+    device: 'flat',
+    layout: 'left',
   },
   blocks: [
     {
@@ -26,7 +31,7 @@ export default {
       title: '리플릿',
       sub: '강원디자인랩 통합 안내 리플릿',
       logo: '/case/gangwon-leaflet/icons/gdl-logo-white.svg',
-      cover: i('cover-photo', 2400, 2206, ''),
+      kv: { src: '/case/gangwon-leaflet/cover-photo.webp', w: 2400, h: 2206, alt: '' },
     },
     {
       type: 'lead',
@@ -90,20 +95,12 @@ export default {
       cols: 2,
     },
     {
-      type: 'split',
-      title: '밝은 보라와 짙은 보라만 썼습니다',
-      body: ['밝은 보라와 짙은 보라의 화면용 값은 #625EA8과 #45499C입니다.', '표지 바탕과 본문 표의 머리 칸을 모두 두 보라로 칠했습니다.'],
-      media: { photo: i('color-in', 2286, 1073, '지정 색 #625EA8과 #45499C') },
-    },
-    {
       type: 'gallery',
-      title: '접었을 때와 펼쳤을 때의 인쇄 시안',
-      images: [
-        i('fold-open', 2400, 1521, '안쪽 면을 펼친 모습'),
-        i('fold-pair', 2400, 1142, '바깥 면과 접은 표지'),
-      ],
+      bg: 'deep',
+      title: '전람회 판넬에 지정 색과 인쇄 시안을 모았습니다',
+      body: ['밝은 보라 #625EA8과 짙은 보라 #45499C 두 색으로 표지 바탕과 표의 머리 칸을 칠했고, 접은 모습과 펼친 모습을 판넬 아래쪽에 나란히 놓았습니다.'],
+      images: [i('panel-mock', 2400, 2398, '전람회 판넬 아래쪽 원본')],
       cols: 1,
-      full: true,
     },
     {
       type: 'credits',

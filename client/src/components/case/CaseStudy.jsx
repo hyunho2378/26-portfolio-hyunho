@@ -40,11 +40,23 @@ const N = ({ t }) => {
   return parts.length < 2 ? t : parts.map((x, k) => (k % 2 ? <strong key={k} className="v-num">{x}</strong> : x))
 }
 
-const Pic = ({ i }) => <img src={i.src} width={i.w} height={i.h} alt={i.alt || ''} loading="lazy" decoding="async" />
+// 플러스엑스 문법 10: 영상은 화면에 들어왔을 때만 재생하고 나가면 멈춘다. 줄임 동작 설정이면 첫 장면만 보인다.
+function Vid({ i }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const v = ref.current; if (!v) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.play().catch(() => {}) } else v.pause() }, { threshold: 0.25 })
+    io.observe(v); return () => io.disconnect()
+  }, [])
+  return <video ref={ref} src={i.video} poster={i.src} width={i.w} height={i.h} muted loop playsInline preload="metadata" aria-label={i.alt || undefined} />
+}
+const Pic = ({ i }) => (i.video ? <Vid i={i} /> : <img src={i.src} width={i.w} height={i.h} alt={i.alt || ''} loading="lazy" decoding="async" />)
 const Phone = ({ i }) => <div className="v-phone"><Pic i={i} /></div>
 const Body = ({ list = [] }) => list.map((p, k) => <p key={k} className="v-body"><N t={p} /></p>)
 const Txt = ({ b }) => (
   <>
+    {b.kicker && <p className="v-kick">{b.kicker}</p>}
     {b.icon && <img className="v-ico" src={b.icon} alt="" aria-hidden="true" />}
     {b.title && <h2 className="v-title">{b.title}</h2>}
     {b.lead && <p className="v-lead"><N t={b.lead} /></p>}
@@ -81,7 +93,9 @@ function Demo({ frames, kind }) {
   }, [frames.length])
   const stack = (
     <div className="v-demo-stack">
-      {frames.map((f, k) => <img key={k} src={f.src} width={f.w} height={f.h} alt={k === n ? f.alt || '' : ''} aria-hidden={k !== n} className={k === n ? 'on' : ''} loading="lazy" decoding="async" />)}
+      {frames.map((f, k) => (f.video
+        ? <video key={k} src={f.video} poster={f.src} width={f.w} height={f.h} muted loop playsInline autoPlay={k === n} preload="metadata" aria-hidden={k !== n} className={k === n ? 'on' : ''} />
+        : <img key={k} src={f.src} width={f.w} height={f.h} alt={k === n ? f.alt || '' : ''} aria-hidden={k !== n} className={k === n ? 'on' : ''} loading="lazy" decoding="async" />))}
     </div>
   )
   return (
@@ -107,7 +121,8 @@ const media = (m) => {
 
 const blocks = {
   hero: (b) => (
-    <section className="v-hero">
+    <section className={`v-hero${b.kv ? ' kv' : ''}`} data-kvfit={b.kv?.fit || 'cover'} data-kvblend={b.kv?.blend || 'normal'}>
+      {b.kv && <div className="v-kvbg" aria-hidden="true"><Pic i={b.kv} /></div>}
       {b.logo && <div className={`v-logo${b.logoTitle ? ' big' : ''}`}><img src={b.logo} alt="" aria-hidden="true" /></div>}
       {/* 로고 글자가 제목과 같으면(logoTitle) 제목은 읽기 프로그램에만 남긴다. 어절마다 묶어 단어 중간 줄바꿈을 막는다. */}
       <h1 className={b.logoTitle ? 'v-sr' : undefined}>{String(b.title).split(' ').map((w, k, a) => <span key={k} className="v-w">{w}{k < a.length - 1 ? ' ' : ''}</span>)}</h1>
@@ -237,7 +252,7 @@ export default function CaseStudy({ data }) {
   const ref = useReveal(t.motion?.stagger ?? 120, t.motion?.parallax ?? 0)
   useFonts(t.font)
   return (
-    <div className="cv" ref={ref} data-tx={t.motion?.text || 'rise'} data-mx={t.motion?.media || 'rise'} data-dev={t.device || 'bezel'} data-flow={t.flow || 'stagger'}>
+    <div className="cv" ref={ref} data-tx={t.motion?.text || 'rise'} data-mx={t.motion?.media || 'rise'} data-dev={t.device || 'bezel'} data-flow={t.flow || 'stagger'} data-layout={t.layout || 'left'} data-glow={t.glow ? 'on' : 'off'}>
       <style>{faces(t.font) + caseCss(data.brand, t)}</style>
       <nav className="v-top"><Link to="/"><ChevronLeft size={18} aria-hidden="true" />작업 목록</Link></nav>
       <main>{data.blocks.map((b, k) => <div key={k} className={b.bg ? `v-bg-${b.bg}` : undefined}>{blocks[b.type](b)}</div>)}</main>

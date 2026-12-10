@@ -1,7 +1,10 @@
-// 넘버나인(N°9) 케이스 스터디 원고. 출처: projects.js 카드, 발표 PDF(public/pdf/numer9.pdf, 18쪽), 공개 서비스 numer9-ai-service.vercel.app 캡처(2026. 12. 10.).
-// 팀원 이름과 사장님 이름은 넣지 않는다. 사장님 개인 전화번호와 매장 주소는 그림에서 흐리게 처리했다.
+// 넘버나인(N°9) 케이스 스터디 원고 v2. 출처: 발표 PDF(public/pdf/numer9.pdf, 18장), projects.js 카드.
+// 장 그림은 PDF를 1920x1080으로 그대로 구워 싣는다(public/case/numer9/s/sNN.webp). 사장님 이름이 적힌 4장은 뺐고, 표지 장의 팀원 이름은 가렸다.
+// 덱 배치: 미색 바탕(#FAFAF9)과 검은 장(#141416)을 섞고 왼쪽 정렬, 제목 위 영문 소제목(kicker는 덱 그대로), 네이버 초록 강조.
+// 영상: 공개 서비스(numer9-ai-service.vercel.app)를 390 폭 2배로 직접 조작하며 녹화(2026. 12. 11.). 팀원 이름과 사장님 이름은 넣지 않는다.
 const i = (n, w, h, alt) => ({ src: `/case/numer9/${n}.webp`, w, h, alt })
-const L = [780, 1688]
+const s = (n, alt = '') => ({ src: `/case/numer9/s/s${String(n).padStart(2, '0')}.webp`, w: 1920, h: 1080, alt })
+const v = (n, alt) => ({ src: `/case/numer9/v/${n}.webp`, video: `/case/numer9/v/${n}.mp4`, w: 780, h: 1688, alt })
 const links = [
   { label: 'AI 진단 서비스', url: 'https://numer9-ai-service.vercel.app/' },
   { label: '네이버 플레이스', url: 'https://naver.me/xslKlF1g' },
@@ -12,15 +15,16 @@ const links = [
 export default {
   id: 'numer9',
   brand: '#04C45C',
-  // theme 출처: 공개 서비스 numer9-ai-service.vercel.app의 CSS와 번들 색(네이버 초록 #03C75A, 옅은 초록 #F0FDF5, 진한 초록 #128104),
-  // 로고 numer9-ai-service.vercel.app/images/icons/logo.svg(N°9, 글자색 #231815). 제목 서체는 서비스 index.html의 Pretendard Variable. 원본 주 바탕이 흰색이라 bg:'alt' 3곳에 초록을 깐다.
+  // theme 출처: 발표 PDF 픽셀 대표색(미색 바탕 #FAFAF9, 검은 장 #141416, 초록 #02C75A)과 공개 서비스 CSS(네이버 초록 #03C75A, 진한 초록 #128104),
+  // 로고 numer9-ai-service.vercel.app/images/icons/logo.svg. 초록 #03C75A는 미색 바탕 위 글자 대비가 모자라 글자 강조는 #128104, 검은 장 강조는 #03C75A.
   theme: {
-    page: '#FFFFFF', ink: '#231815', accent: '#128104',
-    alt: '#03C75A', altInk: '#231815', altAccent: '#231815',
-    deep: '#231815', deepInk: '#FFFFFF', deepAccent: '#03C75A',
-    band: '#03C75A', bandInk: '#231815',
+    page: '#FAFAF9', ink: '#141416', accent: '#128104',
+    alt: '#03C75A', altInk: '#141416', altAccent: '#141416',
+    deep: '#141416', deepInk: '#FFFFFF', deepAccent: '#03C75A',
+    band: '#141416', bandInk: '#FFFFFF',
     font: { title: "'Pretendard Variable', 'Pretendard', sans-serif", titleWeight: 800, titleTrack: '-0.03em', css: ['https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css'] },
-    device: 'flat',
+    device: 'bezel',
+    layout: 'left',
     motion: { text: 'slide', media: 'rise', stagger: 100, parallax: 0.06, dur: 800 },
   },
   blocks: [
@@ -29,8 +33,8 @@ export default {
       logo: '/case/numer9/icons/logo.svg',
       logoTitle: true,
       title: 'N°9',
-      sub: '춘천 후평동 1인 미용실에 놓은 AI 무간섭 서비스',
-      cover: i('salon', 2000, 1500, '넘버나인 미용실에서 AI 진단을 시험하는 장면'),
+      sub: '디지털이 막막한 1인 미용실 사장님과 시술을 망설이는 손님 사이의 AI 무간섭 서비스',
+      screen: s(1, '발표 표지'),
     },
     {
       type: 'lead',
@@ -48,7 +52,16 @@ export default {
       links,
     },
     {
+      type: 'gallery',
+      kicker: 'BACKGROUND',
+      title: '후평동 상인회의 요청으로 프로젝트를 시작했습니다',
+      body: ['디지털 전환이 빨라질수록 시니어 소상공인은 손님을 맞는 길에서 멀어졌습니다.'],
+      images: [s(2, '왜 후평동인가'), s(3, '시니어 소상공인 데스크 리서치')],
+      cols: 2,
+    },
+    {
       type: 'split',
+      kicker: 'FIELD RESEARCH',
       title: '손님이 매장을 찾을 길이 없었습니다',
       body: ['네이버 플레이스의 예약과 톡톡 문의, 스마트콜이 모두 꺼져 있었고 3월 한 달 플레이스 유입은 75회였습니다.'],
       list: [
@@ -56,79 +69,88 @@ export default {
         '젊은 손님은 전화로 문의하지 않았습니다.',
         '손님은 최신 시술 이름으로 검색했지만 가격표에는 옛 이름만 있었습니다.',
       ],
-      media: { phone: i('naver-before', 655, 1493, '') },
+      media: { phone: i('naver-before', 655, 1493, '개선 전 네이버 플레이스') },
+    },
+    {
+      type: 'gallery',
+      kicker: 'SOLUTION ARCHITECTURE',
+      title: '오프라인과 네이버, AI에서 해결 방법을 설계했습니다',
+      body: ['손님이 오지 않는 이유를 채널 부재와 콘텐츠 노후, 결정 정보 부재로 나누고 오프라인 자산과 네이버 생태계, 자체 AI 서비스로 풀었습니다.'],
+      images: [s(5, '손님이 오지 않는 이유'), s(6, '해결 설계')],
+      cols: 2,
+    },
+    {
+      type: 'gallery',
+      bg: 'deep',
+      title: '오프라인 자산을 디지털 진입로로 만들었습니다',
+      body: ['명함에 네이버 QR을 넣어 매장 리뷰 페이지로 바로 잇고, 가격표에는 남성 시술과 최신 시술 이름을 정리해 넣었습니다.'],
+      images: [s(7, '명함과 가격표 리뉴얼')],
+      cols: 1,
+      full: true,
+    },
+    {
+      type: 'gallery',
+      kicker: 'LAYER 02 / NAVER ECOSYSTEM',
+      title: '플레이스와 톡톡이 사장님 대신 손님을 맞습니다',
+      body: ['스마트콜은 4월 15일에 켜고 네이버 예약은 5월 9일에 열었습니다. 톡톡은 응답 시간을 0분으로 맞추고 매장 소개와 AI 진단 링크를 바로 보냅니다.'],
+      images: [s(8, '네이버 플레이스 개선 전후'), s(9, '톡톡 자동 응답')],
+      cols: 2,
     },
     {
       type: 'split',
       side: 'r',
-      bg: 'alt',
-      title: '가격표를 손님이 찾는 시술 이름으로 다시 썼습니다',
-      body: ['남자 머리와 최신 시술 이름을 넣어 시술 갈래별로 나누고 상담이 필요한 시술을 따로 표시했습니다.'],
-      media: { pair: [i('price-before', 658, 1493, '개선 전 가격'), i('price-after', 666, 1493, '개선 후 가격')], labels: ['개선 전 가격', '개선 후 가격'] },
+      kicker: 'LAYER 03 / AI INTEGRATION',
+      title: '손님은 질문에 차례로 답합니다',
+      body: ['성별과 나이, 모발 길이와 굵기, 고민과 원하는 분위기를 고르면 AI가 50종 시술 카드에서 맞는 시술을 고릅니다.'],
+      media: { phone: v('quiz', '시작부터 질문 답하기까지, 실제 서비스 녹화') },
     },
     {
       type: 'split',
-      title: '플레이스와 톡톡이 사장님 대신 손님을 맞습니다',
-      body: ['스마트콜은 4월 15일에 켜고 네이버 예약은 5월 9일에 열었습니다. 톡톡은 응답 시간을 0분으로 맞추고 매장 소개와 AI 진단 링크를 바로 보냅니다.'],
-      media: { pair: [i('naver-after', 664, 1493, ''), i('talk', 690, 1535, '')], labels: ['예약을 켠 플레이스', '톡톡 자동 응답'] },
-    },
-    {
-      type: 'band',
-      tone: 'dark',
-      title: '손님은 8개 질문에 답하고 맞춤 시술을 받습니다',
-      body: [
-        '나이와 모발 상태, 원하는 분위기를 고르면 AI가 50종 시술 카드에서 맞는 시술을 골라 이미지와 함께 보여 줍니다.',
-      ],
-      phones: [
-        i('live-home', ...L, '진단 시작'),
-        i('live-q1', ...L, '성별'),
-        i('live-q4', ...L, '모발 굵기와 양'),
-        i('live-q7', ...L, '가장 큰 고민'),
-        i('result', 864, 1770, '추천 시술과 예약'),
-      ],
-      links: [links[0]],
+      title: '사장님은 손님이 보여 준 이미지로 시술합니다',
+      body: ['결과 화면에는 추천 시술 이미지와 설명이 뜨고, 이미지로 저장하거나 네이버 예약으로 바로 넘어갑니다.', '사장님은 최신 시술 이름을 몰라도 손님이 보여 준 사진으로 상담합니다.'],
+      media: { phone: v('result', '추천 시술 결과 화면, 실제 서비스 녹화') },
     },
     {
       type: 'gallery',
-      title: '사장님은 손님이 보여 준 이미지로 시술합니다',
-      body: ['손님이 결과 화면을 보여 주면 사장님은 최신 시술 이름을 몰라도 바로 시술합니다.'],
-      cols: 1,
-      full: true,
-      images: [i('fig-ai-flow', 2400, 360, '손님과 사장님 사이의 AI 진단 흐름')],
-    },
-    {
-      type: 'split',
+      kicker: 'ANALYTICS DASHBOARD',
       title: '손님 답변은 사장님 통계 화면에 쌓입니다',
       body: ['답변할 때마다 저장되어 사장님이 추천 시술 순위와 손님이 자주 고른 고민을 직접 봅니다.'],
-      media: { photo: i('dashboard', 860, 890, '') },
+      images: [s(10, 'AI 진단 흐름'), s(12, '분석 대시보드'), s(13, 'AI 시스템 구성')],
+      cols: 1,
+      full: true,
     },
     {
       type: 'gallery',
-      bg: 'alt',
-      title: '예약 확정은 사장님이 직접\u00a0누릅니다',
-      body: ['예약 확정과 예약 취소, 시간대 막기를 화면 단계별 매뉴얼로 만들어 5주 차에 전했습니다.'],
+      bg: 'deep',
+      title: '네이버 예약을 켠 지 12시간 만에 새 손님이 왔습니다',
+      body: ['플레이스 유입은 3월 75회에서 5월 511회로 늘었고, 기존 단골을 빼면 0명이던 남성 손님이 생겼습니다. 2026년 5월 9일 사장님과 6개월 유지 보수 계약을 맺었습니다.'],
+      images: [s(14, '활성화 뒤 지표')],
       cols: 1,
       full: true,
-      images: [i('manual', 1810, 900, '네이버 예약 매뉴얼')],
     },
     {
-      type: 'list',
-      title: '네이버 예약을 켠 뒤 새 손님이 왔습니다',
-      items: [
-        { k: '플레이스 유입', t: '3월 75회에서 5월 511회로 늘었고 7월까지 누적 849회입니다.' },
-        { k: '네이버 예약', t: '예약을 연 지 12시간 만에 첫 예약이 들어왔고 9월 29일까지 신규 예약은 15건입니다.' },
-        { k: 'AI 맞춤 서비스', t: '손님이 모두 118회 이용했습니다.' },
-        { k: '신규 남성 손님', t: '기존 단골을 빼면 0명이던 남성 손님이 17명이 됐습니다.' },
-        { k: '유지 보수 계약', t: '2026년 5월 9일 사장님과 6개월 유지 보수 계약을 맺었습니다.' },
-      ],
+      type: 'gallery',
+      kicker: 'COLLABORATION JOURNEY',
+      title: '사장님이 이제 직접 네이버 예약을 받습니다',
+      body: ['예약 확정과 예약 취소, 시간대 막기를 화면 단계별 매뉴얼로 만들어 5주 차에 전했습니다.'],
+      images: [s(15, '전국 시니어 자영업자 확장'), s(16, '협업 과정과 매뉴얼')],
+      cols: 2,
     },
     {
       type: 'split',
-      bg: 'alt',
-      title: '사장님이 이제 직접 네이버 예약을 받습니다',
+      side: 'r',
+      kicker: 'VOICE OF CUSTOMER',
+      title: '사장님이 직접 전하는 변화',
       body: ['4월 8일에는 "네이버 예약을 받지를 못했단 말이야"라고 했던 사장님이 5월 13일에는 이렇게 말했습니다.'],
       list: ['진짜 신규 손님들도 오시고, 내가 직접 네이버 예약 받아'],
       media: { photo: i('owner', 1075, 1052, '') },
+    },
+    {
+      type: 'gallery',
+      bg: 'deep',
+      title: '사장님은 이제 사진 한 장으로 손님을 맞이합니다',
+      images: [s(18, '맺음 장')],
+      cols: 1,
     },
     {
       type: 'credits',

@@ -1,10 +1,15 @@
 // 드르륵 케이스 스터디 원고. 출처: 발표 PDF(public/pdf/drrrk.pdf, 56쪽), projects.js 카드, 배포 프로토타입(drrrk.vercel.app) 캡처(2026. 12. 10.).
+// 구성은 발표 덱 순서(Background, Insight, Concept, Scenario, Expansion)와 덱 배치(검은 밤하늘, 가운데 정렬, 하늘색 빛 번짐)를 따른다.
 // 팀원 이름은 넣지 않는다. 인터뷰 인용은 PDF 원문 그대로이고 말한 사람은 나이만 적는다.
 // theme 출처: 피그마 DRRRK 파일(7Wg0gPLAZh19xd2Y3TxFdn) 변수 모음 DRRRK / Color(bg/base #000000, bg/surface #121415, brand/primary #36D2FF, brand/deep #0E3A45, text/primary #F8F8F8),
 // 글자 스타일 DRRRK/H1~C1의 SUIT, 앱 로고 logo-wordmark.svg(iOS 앱 Assets), 아이콘은 피그마 Icon 세트를 내보낸 SVG에서 currentColor를 brand/primary로 채웠다.
 const i = (n, w, h, alt) => ({ src: `/case/drrrk/${n}.webp`, w, h, alt })
 const ic = (n) => `/case/drrrk/icons/${n}.svg`
 const P = [780, 1688]
+// 영상: rec-*는 배포 앱(drrrk.vercel.app)을 390 폭 2배로 직접 조작하며 녹화(2026. 12. 11.), 나머지는 앱에 들어 있는 원본 영상(github hyunho2378/drrrk-swift client/public/assets).
+const v = (n, alt, w = 780, h = 1688) => ({ src: `/case/drrrk/v/${n}.webp`, video: `/case/drrrk/v/${n}.mp4`, w, h, alt })
+// 3D 의자: iOS 앱 Assets.xcassets 원본
+const c3 = (n, alt) => ({ src: `/case/drrrk/3d/${n}.webp`, w: 1254, h: 1254, alt })
 const links = [{ label: '서비스 열기', url: 'https://drrrk.vercel.app' }]
 
 export default {
@@ -16,17 +21,18 @@ export default {
     deep: '#121415', deepInk: '#F8F8F8', deepAccent: '#36D2FF',
     band: '#36D2FF', bandInk: '#000000',
     font: { title: "'SUIT Variable', 'SUIT', sans-serif", titleWeight: 800, titleTrack: '-0.02em', body: "'SUIT Variable', 'SUIT', 'Pretendard Variable', sans-serif", css: ['https://cdn.jsdelivr.net/gh/sunn-us/SUIT@v1.2.3/fonts/variable/woff2/SUIT-Variable.css'] },
-    motion: { text: 'blur', media: 'rise', stagger: 120, parallax: 0.08, dur: 900 },
+    motion: { text: 'blur', media: 'rise', stagger: 140, parallax: 0.06, dur: 1000 },
     device: 'bare',
+    layout: 'center',
+    glow: true,
+    bgImage: '/case/drrrk/3d/sky.webp', bgSize: 'cover', bgRepeat: 'no-repeat',
   },
   blocks: [
     {
       type: 'hero',
-      logo: ic('logo-wordmark'),
+      kv: { src: '/case/drrrk/v/logo-motion.webp', video: '/case/drrrk/v/logo-motion.mp4', w: 1920, h: 1080, alt: '', fit: 'contain', blend: 'screen' },
       title: '드르륵',
       sub: '1020이 고민을 바로 털어놓는 네이버 실시간 대화 서비스',
-      layout: 'bleed',
-      phones: [i('home', ...P, ''), i('room', ...P, ''), i('report', ...P, '')],
     },
     {
       type: 'lead',
@@ -41,6 +47,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: 'Background',
       title: '지식iN에서는 답이 달리기까지 며칠씩\u00a0걸렸습니다',
       body: ['질문을 남기면 몇 시간에서 며칠을 기다려야 하고, 답이 한 번 달리면 대화로 이어지지\u00a0않습니다.'],
       images: [i('kin', 2400, 1076, '')],
@@ -48,8 +55,7 @@ export default {
     },
     {
       type: 'voices',
-      bg: 'alt',
-      icon: ic('chat'),
+      kicker: 'In-depth Interview',
       title: '인간관계 고민은 사람에게 털어놓고 싶어 했습니다',
       body: ['1020 심층 인터뷰에서 나온 고민 83건을 유형별로 나눴고 인간관계 고민이 28건으로 가장 많았습니다.'],
       quotes: [
@@ -60,8 +66,9 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: 'Insight',
       title: '내 이야기 같은 글을 보고도 대화는 네이버 밖에서 했습니다',
-      body: ['콘텐츠를 보다 내 이야기 같다고 느껴도 댓글은 비어 있고, 대화는 카카오톡 같은 다른 플랫폼에서 이어졌습니다. 드르륵은 콘텐츠를 보던 자리에서 바로 대화 상대를 찾아 줍니다.'],
+      body: ['콘텐츠를 보다 내 이야기 같다고 느껴도 댓글은 비어 있고, 대화는 카카오톡 같은 다른 플랫폼에서 이어졌습니다.'],
       images: [
         i('asis', 2400, 853, '지금의 흐름'),
         i('tobe', 2400, 858, '드르륵 도입 뒤 흐름'),
@@ -71,54 +78,66 @@ export default {
     },
     {
       type: 'gallery',
-      icon: ic('voice-wave'),
-      title: '네이버 데이터로 고민이 통하는 사람을\u00a0찾습니다',
-      body: ['지식iN과 카페, 블로그에 남긴 질문과 취향, 한국어 표현을 AI가 읽고 고민 주제와 관심사가 같은 사람을 찾습니다.'],
-      images: [i('match', 2400, 913, '')],
-      cols: 1,
-    },
-    {
-      type: 'gallery',
-      icon: ic('lock'),
-      title: '이름과 기록, 시간을 제한했습니다',
-      body: ['실명 없이 이야기하고, 대화는 20분 뒤 내가 남기지 않으면 사라집니다.'],
-      images: [i('ob-match', ...P, '비슷한 사람과 매칭'), i('ob-time', ...P, '20분 뒤 사라짐'), i('ob-ai', ...P, 'AI와 먼저 대화')],
+      kicker: 'Concept',
+      title: '편의점 앞 의자가 고민마다 다른 얼굴로 나옵니다',
+      body: ['앱 안 의자는 모두 3D로 만들어 방마다 다른 의자에 앉게 했습니다.'],
+      images: [c3('B-chair-blue', '진실의 의자'), c3('B-chair-stool', '나무 스툴'), c3('B-chair-sofa', '가죽 소파'), c3('B-chair-box', '택배 상자'), c3('B-chair-swivel', '회전의자'), c3('B-chair-lime', '연두 의자')],
       cols: 3,
     },
     {
-      type: 'band',
-      tone: 'dark',
-      title: '고민을 적으면 방을 골라 앉고 대화를 마칩니다',
-      body: ['친구 고민을 가진 19세 고등학생의 하루를 시나리오로 삼아 화면을 짰습니다.'],
-      phones: [
-        i('reading', ...P, '방 찾기'),
-        i('found', ...P, '방 고르기'),
-        i('talk', ...P, '앉아서 대화'),
-      ],
+      type: 'split',
+      kicker: 'Scenario',
+      title: '고민을 적으면 AI가 비슷한 방을 찾습니다',
+      body: ['네이버 지식iN과 카페, 블로그에 남긴 질문과 한국어 표현을 AI가 읽고, 맞는 방이 없으면 혼자 드르륵으로 먼저 앉게 합니다.'],
+      media: { phone: v('rec-ask', '고민 입력부터 혼자 앉기까지, 실제 앱 녹화') },
     },
     {
       type: 'split',
       side: 'r',
-      icon: ic('smile'),
-      title: '말하지 않고 이모지로만 반응해도 됩니다',
-      body: ['말이 부담스러우면 이모지를 보내고, 편의점 주전부리를 테이블에 올려 반응을 대신합니다.'],
-      media: { phone: i('emoji', ...P, '이모지 반응과 주전부리 선반') },
+      title: '방을 고르면 의자를 끌어다 앉습니다',
+      body: ['방에 들어설 때 의자를 끄는 장면이 재생되고, 첫 입장에는 방 사용법 카드가 뜹니다.'],
+      media: { phone: v('room-enter-ssang', '방 입장 영상', 640, 1148) },
+    },
+    {
+      type: 'split',
+      title: '현장 모드와 일반 모드를 오가며 이야기합니다',
+      body: ['현장 모드에서는 편의점 앞 밤거리에 의자들이 둘러앉고, 일반 모드로 바꾸면 채팅 목록으로 대화를 읽습니다.'],
+      media: { phone: v('rec-room', '방 사용법과 모드 전환, 실제 앱 녹화') },
     },
     {
       type: 'gallery',
       title: '이모지와 선 아이콘을 컴포넌트로 묶었습니다',
-      body: ['피그마 DRRRK 디자인 시스템의 Icon / Line과 Icon / Emoji 세트를 그대로 내보냈습니다.'],
+      body: ['말이 부담스러우면 이모지를 보내고 편의점 주전부리를 테이블에 올려 반응을 대신합니다.'],
       images: [i('fig-icons', 2400, 631, '피그마 아이콘 세트')],
       cols: 1,
       full: true,
     },
     {
       type: 'split',
-      bg: 'alt',
-      icon: ic('fire'),
-      title: '잘 들어준 의자에게 엉따 온도를 올려 줍니다',
-      body: ['추천을 받을수록 내 의자의 엉따 온도가 오르고, 정해진 온도에 닿으면 새 의자 디자인이 열립니다.'],
-      media: { pair: [i('recommend', ...P, '추천 단추'), i('chair', ...P, '내 의자')], labels: ['추천 단추', '내 의자와 엉따 온도'] },
+      side: 'r',
+      title: '해가 뜨면 대화가 끝납니다',
+      body: ['남은 시간을 해 뜨기까지로 보여 주고, 해가 떠오르는 영상과 함께 방이 닫힙니다.'],
+      media: { phone: v('rec-sunrise', '해 뜨기 1분 전부터 해 뜰 때까지, 실제 앱 녹화') },
+    },
+    {
+      type: 'split',
+      title: '나눈 이야기는 리포트로 남습니다',
+      body: ['AI가 대화를 정리하고, 잘 들어준 의자의 엉따 온도가 오릅니다. 정해진 온도에 닿으면 새 의자가 열립니다.'],
+      media: { phone: v('rec-end', '대화 리포트와 엉따 온도, 실제 앱 녹화') },
+    },
+    {
+      type: 'split',
+      side: 'r',
+      kicker: 'Expansion',
+      title: '보던 클립에서 바로 드르륵에 앉습니다',
+      body: ['네이버 클립 피드 사이에 드르륵 카드가 놓여, 보던 영상에서 바로 대화방으로 넘어갑니다.'],
+      media: { phone: v('rec-clip', '클립 피드, 실제 앱 녹화') },
+    },
+    {
+      type: 'split',
+      title: '사람이 없을 때는 AI 의자와 먼저 이야기합니다',
+      body: ['혼자 먼저 앉아 고민을 털어놓다가 비슷한 고민의 사람이 나타나면 함께 드르륵으로 옮겨 앉습니다.'],
+      media: { phone: v('rec-solo', '혼자 드르륵, 실제 앱 녹화') },
     },
     {
       type: 'gallery',
@@ -128,41 +147,11 @@ export default {
       cols: 1,
     },
     {
-      type: 'gallery',
-      title: '해가 뜨면 대화가 끝나고 리포트가 남습니다',
-      icon: ic('sun'),
-      body: ['남은 시간을 해 뜨기까지로 보여 주고, 대화가 끝나면 AI가 나눈 이야기를 리포트로 정리합니다.'],
-      images: [i('sunrise', ...P, '해 뜨기까지'), i('end', ...P, '대화 종료')],
-      cols: 2,
-    },
-    {
-      type: 'split',
-      title: '보던 클립에서 바로 드르륵에 앉습니다',
-      icon: ic('play-circle'),
-      body: ['네이버 클립 피드 사이에 드르륵 카드가 놓여, 보던 영상에서 바로 대화방으로 넘어갑니다.'],
-      media: { pair: [i('clip', ...P, ''), i('clip-video', ...P, '')], labels: ['클립 피드', '클립 영상'] },
-    },
-    {
-      type: 'split',
-      side: 'r',
-      icon: ic('home-chair'),
-      title: '사람이 없을 때는 AI 의자와 먼저 이야기합니다',
-      body: ['혼자 먼저 앉아 고민을 털어놓다가 비슷한 고민의 사람이 나타나면 함께 드르륵으로 옮겨 앉습니다.'],
-      media: { pair: [i('alone', ...P, ''), i('together', ...P, '')], labels: ['혼자 드르륵', '함께 드르륵 제안'] },
-    },
-    {
-      type: 'split',
-      icon: ic('community'),
-      title: '지난 대화는 커뮤니티와 라이브로 다시 봅니다',
-      body: ['커뮤니티에서는 지난 대화를 보고 의견을 보태고, 라이브에서는 듣기만 하다가 같이 앉을 수 있습니다.'],
-      media: { pair: [i('community', ...P, '커뮤니티'), i('live', ...P, '라이브')], labels: ['커뮤니티', '라이브'] },
-    },
-    {
       type: 'credits',
       title: '드르륵',
-      body: ['KDM+ 네이버 산학 프로젝트로 만든 1020 고민 커뮤니티입니다.'],
+      body: ['KDM+ 네이버 산학 프로젝트로 만든 1020 고민 커뮤니티입니다. 웹 프로토타입과 스위프트 iOS 앱으로 만들었습니다.'],
       dl: [['기간', '2026'], ['팀', '4명'], ['내 역할', 'UX/UI 디자인']],
-      links: [...links, { label: '발표 자료 PDF', url: '/pdf/drrrk.pdf' }],
+      links: [...links, { label: '깃허브', url: 'https://github.com/hyunho2378/drrrk-swift' }, { label: '발표 자료 PDF', url: '/pdf/drrrk.pdf' }],
     },
   ],
 }

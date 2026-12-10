@@ -1,35 +1,39 @@
-// 어여우라지 케이스 스터디 원고. 구성: 00_작품유형별_재제작_20261123.md 어여우라지(문화관광 NFC 여행 서비스).
-// 출처: _원고/09_어여우라지.md, 발표 PDF(public/pdf/jeongseon-arirang.pdf 3쪽, 7쪽, 10쪽, 16~19쪽), 배포 프로토타입 캡처(eoyeourazi/public/img/live), 정선 현장 사진(2026. 10.).
-// 팀원 이름과 팀명은 넣지 않는다. 퍼소나 얼굴 그림은 쓰지 않는다.
-// theme 출처: 정선_통합사이트 client/src/cc/tokens.css와 cc/styles/ds.css(배포 프로토타입 색: 바탕 #FFFFFF, 면 #E9F2FA, 글자 #0F1E2C, 강조 글자 #006AA6, 선 #C9DFEF), 로고 글자 서체 정선아리랑체(정선군 무료 배포, public/fonts/JeongseonArirang-Full.woff2 복사).
+// 어여우라지 케이스 스터디 원고 v3. 출처: 발표 덱(public/pdf/jeongseon-arirang.pdf, 28장) 원본 장을 덱 순서대로 싣고(public/case/jeongseon-arirang/s/sNN.webp, 1920x1080),
+// 배포 프로토타입(jeongseon-arirang.vercel.app)을 390 폭과 1440 폭에서 직접 조작하며 녹화(2026. 12. 11., v/rec-*), 정선 현장 사진(2026. 10.).
+// 배치는 덱을 따른다: 흰 바탕, 왼쪽 정렬, 덱의 영문 머리말(kicker), 문제 정의와 맺음 장의 검은 면(#1A1A1A). 표지 그림은 덱 표지의 항공 사진 오른쪽을 잘랐다(글자와 팀원 이름 제외), 로고는 정선아리랑체 글자를 강조색으로 짰다.
+// 빼는 장: 퍼소나 얼굴(9장), 팀 소개(27장), 현장 인터뷰 사진(4장), 가격과 시장 규모(25~26장). 팀원 이름과 팀명은 넣지 않는다.
+// theme 출처: 덱 강조 파랑 #008CD6(머리말과 띠), 검은 장 #1A1A1A, 본문 글자 #111111. 글자 대비 때문에 머리말과 숫자는 배포 사이트 강조 글자 #006AA6. 덱 장 제목은 Pretendard 700, 표지 로고는 정선아리랑체(정선군 무료 배포)로 짠 글자 그림.
+const s = (n, alt = '') => ({ src: `/case/jeongseon-arirang/s/s${String(n).padStart(2, '0')}.webp`, w: 1920, h: 1080, alt })
 const i = (n, w, h, alt) => ({ src: `/case/jeongseon-arirang/${n}.webp`, w, h, alt })
-const P = [780, 1688]
+const v = (n, alt, w = 780, h = 1688) => ({ src: `/case/jeongseon-arirang/v/${n}.webp`, video: `/case/jeongseon-arirang/v/${n}.mp4`, w, h, alt })
 const links = [{ label: '프로토타입', url: 'https://jeongseon-arirang.vercel.app' }]
 
 export default {
   id: 'jeongseon-arirang',
   brand: '#008CD6',
   theme: {
-    page: '#FFFFFF', ink: '#0F1E2C', accent: '#006AA6',
+    page: '#FFFFFF', ink: '#111111', accent: '#006AA6',
     alt: '#E9F2FA', altInk: '#0F1E2C', altAccent: '#006AA6',
-    deep: '#0F1E2C', deepInk: '#FFFFFF', deepAccent: '#C9DFEF',
+    deep: '#1A1A1A', deepInk: '#FFFFFF', deepAccent: '#7CC4EE',
     band: '#006AA6', bandInk: '#FFFFFF',
-    font: { title: "'JeongseonArirang', 'Pretendard Variable', Pretendard, sans-serif", titleWeight: 400, titleTrack: '0', faces: [{ family: 'JeongseonArirang', src: '/case/jeongseon-arirang/fonts/JeongseonArirang-Full.woff2', weight: 400 }] },
+    font: { title: "'Pretendard Variable', Pretendard, sans-serif", titleWeight: 700, titleTrack: '-0.025em' },
     device: 'bare',
-    flow: 'stagger',
+    layout: 'left',
     motion: { text: 'blur', media: 'curtain', stagger: 110, parallax: 0.1, dur: 1000 },
   },
   blocks: [
     {
       type: 'hero',
+      logo: '/case/jeongseon-arirang/icons/wordmark.png',
+      logoTitle: true,
       title: '어여우라지',
-      sub: '정선아리랑 가사 속 장소를 실제 여행길로 옮기는 NFC 여행안내 서비스',
-      cover: i('cover-museum', 2400, 1487, '정선 아리랑박물관 소리 전시실, 2026. 10.'),
+      sub: '정선아리랑 가사 속 정선을 실제 여행길로 옮기는 NFC 여행안내 서비스',
+      cover: { src: '/case/jeongseon-arirang/s/kv.webp', w: 2200, h: 1240, alt: '' },
     },
     {
       type: 'lead',
       lead: '2030 여행자가 질문 하나로 정선의 하루 일정을 받고, 노래 속 장소에 서면 장소를 부른 가사와 소리를 듣게 했습니다.',
-      body: ['정선아리랑은 강원도 무형문화재 제1호로 지정된 민요입니다. 설문 응답자 40명 중 39명이 이름이나 가락을 알지만 가깝게 느끼지는 않았습니다.'],
+      body: ['정선아리랑은 강원 무형유산 제1호인 민요입니다. 설문 응답자 40명 중 39명이 이름이나 가락을 알지만 가깝게 느끼지는 않았습니다.'],
       dl: [
         ['기간', '2026. 10.'],
         ['형태', '지역 길과 문학적 가치(캡스톤 디자인) 수업 팀 프로젝트, 4명'],
@@ -39,53 +43,93 @@ export default {
     },
     {
       type: 'gallery',
-      bg: 'alt',
-      title: '열차와 공연, 장날 정보가 사이트 세 곳에 나뉘어 있습니다',
-      body: [
-        '설문에서 정선에 가 보지 않은 30명 중 28명은 정선을 여행지로 잘 몰랐습니다.',
-        '하루를 짜려면 코레일과 정선아리랑문화재단, 정선군 관광 누리집을 모두 따로 열어야 합니다.',
-      ],
-      cols: 3,
-      images: [
-        i('site-korail', 1600, 1000, '코레일 열차 시각'),
-        i('site-jacf', 1600, 1000, '재단 공연 일정'),
-        i('site-tour', 1600, 1000, '정선군 관광 누리집'),
-      ],
+      kicker: 'BACKGROUND',
+      title: '정선 미방문 30명 중 28명은 정선을 여행지로 잘\u00a0모릅니다',
+      body: ['정선아리랑은 2030에게 이름으로만 남았고, 정선은 여행 후보에 오르지 못했습니다.'],
+      images: [s(2), s(3)],
+      cols: 2,
+    },
+    {
+      type: 'split',
+      side: 'r',
+      kicker: 'PROBLEM 02',
+      title: '정선 방문객 절반은 아리랑을\u00a0못\u00a0만났습니다',
+      body: ['정선을 다녀간 10명 중 5명은 아리랑을 접하지 못했습니다. 정선아리랑 하면 떠오르는 단어가 없다는 답이 많았고, 아리랑이 나와 가깝다고 느낀 사람은 드물었습니다.'],
+      media: { screen: s(5) },
     },
     {
       type: 'gallery',
-      title: '지은 씨는 정선을 후보에서 지우고 와서도 아리랑을 지나칩니다',
-      body: ['설문 응답을 바탕으로 차 없이 열차로 움직이는 대학생 지은의 하루를 여행지 비교부터 귀가까지 그렸습니다.'],
+      kicker: 'ROOT CAUSE',
+      title: '가사와 장소 안내, 열차와 공연 정보가 따로\u00a0흩어져\u00a0있습니다',
+      body: ['가사 속 장소는 실제로 있지만 안내판에는 가사가 없습니다. 하루를 짜려면 코레일과 정선아리랑문화재단, 정선군 관광 누리집을 따로 열어야 합니다.'],
+      images: [s(6), s(7)],
+      cols: 2,
+    },
+    {
+      type: 'split',
+      kicker: 'WHY NOW',
+      title: '2030은 검색보다 AI에게 먼저\u00a0묻습니다',
+      body: ['생성형 AI 이용률과 AI로 일정을 짜는 소비자 비율을 함께 보고, 검색 대신 질문으로 시작하는 안내를 골랐습니다.'],
+      media: { screen: s(8) },
+    },
+    {
+      type: 'gallery',
+      kicker: 'CUSTOMER JOURNEY MAP',
+      title: '지은 씨는 정선을 후보에서 지우고 와서도 아리랑을\u00a0지나칩니다',
+      body: ['설문 응답을 바탕으로 차 없이 열차로 움직이는 22세 대학생 지은의 하루를 여행지 비교부터 귀가까지 그렸습니다.'],
+      images: [s(10)],
       cols: 1,
       full: true,
-      images: [i('cjm', 2400, 957, '지은의 고객 여정 지도')],
     },
     {
-      type: 'flow',
-      title: '질문 하나로 열차와 공연에 맞춘 하루가 나옵니다',
-      body: ['날짜를 고르면 고른 날의 아리랑열차와 공연, 장날에 맞춘 일정이 장소 사진과 함께 나옵니다. 14시 공연 줄을 누르면 재단 예매 페이지로 넘어갑니다.'],
-      phones: [
-        i('chat-home', ...P, '질문'),
-        i('chat-calendar', ...P, '날짜 선택'),
-        i('chat-answer', ...P, '사진이 붙은 답'),
-        i('chat-timeline', ...P, '하루 일정'),
-      ],
+      type: 'gallery',
+      bg: 'deep',
+      title: '모른 채 지우는 문제와 와서 지나치는 문제를 함께\u00a0풉니다',
+      images: [s(11)],
+      cols: 1,
     },
     {
-      type: 'flow',
-      title: '노래 속 장소에서 휴대폰을 대면 가사와 소리가 열립니다',
-      body: ['장소의 NFC 스티커에 휴대폰을 대면 앱 설치 없이 장소 화면이 열립니다. 아라리공원에서는 조양강을 부른 가사와 소리를 듣습니다.'],
-      phones: [
-        i('place-card', ...P, '아리랑박물관'),
-        i('place-sheet', ...P, '장소 해설'),
-        i('park-lyric', ...P, '가사와 소리'),
-        i('place-route', ...P, '다음 장소 길'),
-      ],
+      type: 'gallery',
+      kicker: 'SOLUTION',
+      title: '물으면 나오는 하루와 노래 속 장소 NFC로 두 문제를\u00a0풉니다',
+      body: ['일정은 챗봇이 열차와 공연, 장날에 맞춰 짜고 정선에 와서는 장소 스티커가 가사를 엽니다.'],
+      images: [s(12), s(13)],
+      cols: 2,
+    },
+    {
+      type: 'split',
+      kicker: 'PLANNING FLOW',
+      title: '날짜를 고르면 열차와 공연에 맞춘 하루가\u00a0나옵니다',
+      body: ['차 없이 다녀오는 하루를 물으면 고른 날의 아리랑열차와 공연을 확인하고, 열차가 없는 날이면 가까운 운행일로 일정을 다시 짭니다.'],
+      media: { phone: v('rec-plan', '하루 일정 짜기, 배포 프로토타입 녹화') },
+    },
+    {
+      type: 'split',
+      side: 'r',
+      kicker: 'HERITAGE NFC FLOW',
+      title: '박물관 스티커에 휴대폰을 대면 장소 화면이\u00a0열립니다',
+      body: ['앱 설치 없이 아리랑박물관 화면이 열리고 기억 조각 스탬프가 쌓입니다. 가사 탭에서는 장소를 부른 가사와 해설을 읽습니다.'],
+      media: { phone: v('rec-nfc', '아리랑박물관 태그, 배포 프로토타입 녹화') },
+    },
+    {
+      type: 'split',
+      title: '아라리공원에서는 조양강을 부른 소리를 듣습니다',
+      body: ['정선군 누리집에 실린 가사와 부른 사람, 정선아리랑문화재단 자료실 음원을 장소 화면에 붙였습니다. 주변 탭은 다음 장소까지 걷는 시간을 알려 줍니다.'],
+      media: { phone: v('rec-park', '아라리공원 태그, 배포 프로토타입 녹화') },
+    },
+    {
+      type: 'gallery',
+      bg: 'alt',
+      kicker: 'NFC STRUCTURE',
+      title: '네 장소의 이야기 조각을 모으면 한 자락이\u00a0완성됩니다',
+      body: ['장소마다 기억과 삶, 노래와 오늘 가운데 한 조각을 줍니다. 박물관에서 시작해 정선아리랑시장에서 마칩니다.'],
+      images: [s(18), s(19)],
+      cols: 2,
     },
     {
       type: 'gallery',
       title: '스티커는 정선읍의 노래 속 장소에 붙입니다',
-      body: ['코스는 아리랑박물관과 아라리촌, 아라리공원과 정선아리랑시장 네 곳입니다.'],
+      body: ['2026년 10월 정선 현장 답사에서 아리랑박물관과 아라리촌, 정선아리랑시장을 직접 확인했습니다.'],
       cols: 3,
       images: [
         i('place-museum', 1600, 1200, '아리랑박물관'),
@@ -94,12 +138,44 @@ export default {
       ],
     },
     {
+      type: 'gallery',
+      kicker: 'PROTOTYPE',
+      title: '시연 화면에서 질문부터 패스까지 이어\u00a0봅니다',
+      body: ['웹 시연 화면 왼쪽의 장소 목록을 누르면 휴대폰 화면이 장소 태그 장면으로 바뀌고 스탬프 수가 올라갑니다.'],
+      images: [v('rec-demo', '시연 화면, 배포 프로토타입 1440 폭 녹화', 1920, 1200)],
+      cols: 1,
+      full: true,
+    },
+    {
+      type: 'gallery',
+      kicker: 'INSTAGRAM MARKETING',
+      title: '댓글 하나로 정선을 모르던 2030을 사이트까지\u00a0데려옵니다',
+      body: ['장소 게시물에 댓글을 남기면 DM으로 사이트 주소가 가고, 사이트에서 일정과 장소 안내로 이어집니다.'],
+      images: [s(14), s(15)],
+      cols: 2,
+    },
+    {
+      type: 'gallery',
+      kicker: 'IMPACT',
+      title: '여행자 질문은 챗봇이 받고 방문은 숫자로\u00a0남습니다',
+      body: ['정선군과 정선아리랑문화재단은 손으로 답하던 질문을 덜고, 세지 못하던 장소 방문과 관람을 기록으로 얻습니다.'],
+      images: [s(22), s(23)],
+      cols: 2,
+    },
+    {
       type: 'split',
       side: 'r',
-      bg: 'alt',
-      title: '네 조각을 모으면 완주 카드가 남습니다',
-      body: ['장소마다 기억과 삶, 노래와 오늘 가운데 한 조각이 패스에 쌓입니다. 네 조각을 다 모으면 정선아리랑 한 자락 완주 카드를 받습니다.'],
-      media: { pair: [i('pass', ...P, ''), i('ui-card', 702, 1170, '')], labels: ['패스 스탬프', '완주 카드'] },
+      kicker: 'BUSINESS MODEL',
+      title: '여행자는 무료로 쓰고 정선군이\u00a0계약합니다',
+      body: ['여행자에게는 돈을 받지 않고, 정선군 관광 부서가 시범 운영 결과를 본 뒤 운영 계약을 맺게 했습니다.'],
+      media: { screen: s(24) },
+    },
+    {
+      type: 'gallery',
+      bg: 'deep',
+      title: '노래 속 장소에서 정선아리랑과 2030을 다시\u00a0잇습니다',
+      images: [s(28)],
+      cols: 1,
     },
     {
       type: 'credits',

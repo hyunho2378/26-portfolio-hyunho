@@ -1,10 +1,12 @@
-// 디인예 캐릭터 공모전 케이스 스터디 원고. 출처: projects.js 카드, 공개 사이트 캡처(2026. 12. 10.).
-// 1인 작업. 화면 속 출품자 학번과 제작자 메일은 흐리게 처리했다.
-// theme 출처: 공모전 사이트 tailwind.config.js와 src/tokens.js, Design.md(bg-primary #1A1A1A, bg-deep #0A0A0A, text-primary #F0F0F0, accent #E27DA6),
-// 제목 서체 SUIT 700(Design.md display font, 원본 주소는 404라 같은 SUIT의 sunn-us 배포본), 로고 src/assets/logo.svg(머리말의 DAH 로고).
+// 디인예 캐릭터 공모전 케이스 스터디 원고 v2. 출처: projects.js 카드, 공개 사이트(dah-new-character-contest.vercel.app) 실제 화면,
+// 공모 포스터 원본(LUCID 폴더 02. 공모전/01. 디인예 신규 캐릭터 공모전/캐릭터공모전_최종.png 윗부분 = contest-poster.webp).
+// 배치: 사이트 첫 화면은 #1A1A1A 바탕 왼쪽에 SUIT 700 큰 영문(DIGITAL ARTS & HUMANITIES)을 회색 단계로 쌓는다. 그래서 layout 'left'.
+// theme 출처: 사이트 tokens.js와 계산 스타일(바탕 #1A1A1A, bg-deep #0A0A0A, 글자 #F0F0F0, accent #E27DA6, 큰 영문 SUIT 700 자간 -0.03em),
+// 로고 src/assets/logo.svg(머리말의 DAH 로고). 1인 작업. 화면 속 출품자 학번과 제작자 메일은 흐리게 처리했다.
+// 영상 v/*: 배포 사이트를 1440x900 데스크톱으로 직접 조작하며 녹화(2026. 12. 11.).
 const i = (n, w, h, alt) => ({ src: `/case/dah-character/${n}.webp`, w, h, alt })
+const v = (n, alt) => ({ src: `/case/dah-character/v/${n}.webp`, video: `/case/dah-character/v/${n}.mp4`, w: 1440, h: 900, alt })
 const M = [780, 1688]
-const D = [2400, 1500]
 const links = [{ label: '웹사이트', url: 'https://dah-new-character-contest.vercel.app/' }]
 
 const nb = (s) => s.replace(/ (\S+)$/, '\u00a0$1')
@@ -16,9 +18,10 @@ export default {
     alt: '#E27DA6', altInk: '#0A0A0A', altAccent: '#0A0A0A',
     deep: '#0A0A0A', deepInk: '#F0F0F0', deepAccent: '#E27DA6',
     band: '#E27DA6', bandInk: '#0A0A0A',
-    font: { title: "'SUIT Variable', 'SUIT', 'Pretendard', sans-serif", titleWeight: 700, titleTrack: '-0.02em', css: ['https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/variable/woff2/SUIT-Variable.css'] },
+    font: { title: "'SUIT Variable', 'SUIT', 'Pretendard', sans-serif", titleWeight: 700, titleTrack: '-0.03em', body: "'Pretendard', sans-serif", css: ['https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/variable/woff2/SUIT-Variable.css', 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css'] },
     motion: { text: 'rise', media: 'iris', stagger: 100, parallax: 0.1, dur: 900 },
     device: 'bare',
+    layout: 'left',
   },
   blocks: [
     {
@@ -45,6 +48,13 @@ export default {
       links,
     },
     {
+      type: 'split',
+      side: 'r',
+      title: nb('첫 화면은 큰 영문이 회색 단계로 내려옵니다'),
+      body: [nb('DIGITAL ARTS & HUMANITIES 아래로 NEW CHARACTER CONTEST가 오른쪽 정렬로 이어지고, 내려가면 전시 소개와 시상, 만든 사람이 나옵니다.')],
+      media: { screen: v('ch-home', '') },
+    },
+    {
       type: 'gallery',
       bg: 'alt',
       title: nb('공모 포스터로 3월 23일부터 출품작을 받았습니다'),
@@ -53,16 +63,13 @@ export default {
       cols: 1,
     },
     {
-      type: 'demo',
-      title: nb('메뉴 세 개로 목록과 상세, 수상 결과를 오갑니다'),
-      body: [nb('화면 위 메뉴에서 소개와 작품, 수상 페이지로 넘어가고 작품 카드를 누르면 상세가 열립니다.')],
-      frames: [
-        i('d-content', ...D, '작품 목록'),
-        i('d-content2', ...D, '작품 카드'),
-        i('d-poster', ...D, '작품 상세'),
-        i('d-award', ...D, '수상 안내'),
-        i('d-award2', ...D, '수상 결과'),
-      ],
+      type: 'gallery',
+      bg: 'deep',
+      full: true,
+      cols: 1,
+      title: nb('작품 카드를 누르면 시안과 콘셉트가 열립니다'),
+      body: [nb('작품 페이지에서 캐릭터 이름과 소개를 읽고 카드를 누르면 상세가 열립니다. 메뉴의 Award로 넘어가면 1등부터 3등까지 수상작이 놓입니다.')],
+      images: [v('ch-content', '작품 목록과 상세, 수상 결과, 사이트 녹화')],
     },
     {
       type: 'split',

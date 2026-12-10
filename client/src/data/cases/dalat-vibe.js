@@ -1,24 +1,29 @@
-// Dalat Vibe 케이스 스터디 원고. 출처: projects.js 카드, 발표 PDF(public/pdf/dalat-vibe.pdf 4쪽, 작품 폴더 dalat-vibe.pdf 11쪽), 공개 사이트 캡처(2026. 12. 10.).
-// 색과 글꼴: 원본 소스(Dalat_SmartRoute_AI client) 화면 바탕 slate-950, Footer #11163B, Community 머리 #0B1026, 강조 amber-400, tailwind accent #2C3E50.
-// 제목은 index.html의 Tenor Sans와 한국어 제목용 Noto Serif KR 500(index.css :lang(ko) h1~h3). 로고는 client/public/logo.svg.
-// 팀 작업(4명). 팀원 이름은 넣지 않는다. 휴대폰 목업 틀은 쓰지 않고 PDF 속 실제 화면만 잘랐다.
+// Dalat Vibe 케이스 스터디 원고 v3. 출처: 발표 덱(작품 폴더 dalat-vibe.pdf 11장, public/pdf/dalat-vibe.pdf 4쪽), projects.js 카드, 배포 사이트(dalat-vibe.vercel.app).
+// 구성은 발표 덱 순서(01. MARKET OPPORTUNITY, 02. BACKGROUND, 03. EMPATHIZE, 04. PROBLEM DEFINE, 06. PROTOTYPE, 07. EXPECTED IMPACT, OUR VISION)와
+// 덱 배치(파란 장 #1B4589 위주에 흰 장 섞기, 왼쪽 정렬, 번호 붙은 영문 머리말)를 따른다. 장 그림은 덱 원본 장을 1920x1080으로 실었다(s/sNN.webp).
+// 표지는 덱 1장에서 팀원 이름 줄을 잘라 1920x900으로 쓰고 오른쪽 위 팀명을 바탕색으로 덮었다. 뺀 장: 5장 페르소나(인물 사진 출처 미확인), 7장 기술 구성, 11장 감사 장.
+// 영상: 배포 사이트를 1440x900 2배로 직접 조작하며 녹화(2026. 12. 11.). AI 가이드는 녹화 당일 답을 돌려주지 못해 발표 PDF 화면(pdf-chat)을 썼다.
+// 색과 글꼴: 덱 파란 장 픽셀 #1B4589, 사이트 화면 바탕 #0B1026과 강조 amber-400, 제목 Tenor Sans와 Noto Serif KR 500(사이트 index.html), 로고 client/public/logo.svg.
+// 팀 작업(4명). 팀원 이름은 넣지 않는다.
 const i = (n, w, h, alt) => ({ src: `/case/dalat-vibe/${n}.webp`, w, h, alt })
+const s = (n, alt = '') => ({ src: `/case/dalat-vibe/s/s${String(n).padStart(2, '0')}.webp`, w: 1920, h: 1080, alt })
+const v = (n, alt = '') => ({ src: `/case/dalat-vibe/v/${n}.webp`, video: `/case/dalat-vibe/v/${n}.mp4`, w: 2880, h: 1800, alt })
 const M = [780, 1688]
-const D = [2400, 1500]
 const links = [{ label: '웹사이트', url: 'https://dalat-vibe.vercel.app/' }]
 
-const nb = (s) => s.replace(/ (\S+)$/, '\u00a0$1')
+const nb = (t) => t.replace(/ (\S+)$/, '\u00a0$1')
 export default {
   id: 'dalat-vibe',
   brand: '#1C224F',
   theme: {
-    page: '#020617', ink: '#FFFFFF', accent: '#FBBF24',
-    alt: '#11163B', altInk: '#FFFFFF', altAccent: '#FBBF24',
+    page: '#1B4589', ink: '#FFFFFF', accent: '#FBBF24',
+    alt: '#FFFFFF', altInk: '#1B4589', altAccent: '#1B4589',
     deep: '#0B1026', deepInk: '#FFFFFF', deepAccent: '#FBBF24',
-    band: '#2C3E50', bandInk: '#FFFFFF',
+    band: '#0B1026', bandInk: '#FFFFFF',
     font: { title: "'Tenor Sans', 'Noto Serif KR', serif", titleWeight: 500, titleTrack: '0', css: ['https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Noto+Serif+KR:wght@500&display=swap'] },
     motion: { text: 'fade', media: 'curtain', stagger: 120, parallax: 0.1, dur: 1000 },
     device: 'flat', flow: 'straight',
+    layout: 'left',
   },
   blocks: [
     {
@@ -26,7 +31,7 @@ export default {
       logo: '/case/dalat-vibe/icons/logo.svg',
       title: 'Dalat Vibe',
       sub: '지금 날씨에 맞는 장소를 골라 주는 달랏 여행 웹',
-      screen: i('v-recs', ...D, ''),
+      cover: { ...s(1), h: 900 },
     },
     {
       type: 'lead',
@@ -44,20 +49,38 @@ export default {
       links,
     },
     {
-      type: 'voices',
-      title: nb('갑자기 비가 오면 여행자는 갈 곳을 찾지 못했습니다'),
-      body: [nb('달랏 방문객 인터뷰에서 들은 말입니다.')],
-      quotes: [
-        ['Sudden rain ruined my plans, I had no idea where to go nearby.', '3일 일정 관광객'],
-        ['Google Maps is static. It doesn\u2019t tell me if the road is foggy right now.', '오토바이 여행자'],
-      ],
+      type: 'gallery',
+      bg: 'alt',
+      title: nb('달랏은 서늘한 기후로 한국 여행자가 늘어나는 도시입니다'),
+      body: [nb('덱 첫 장에서 Eternal Spring과 Rising Star, Experiential Hub로 달랏을 소개했습니다.')],
+      images: [s(2)],
+      cols: 1,
+    },
+    {
+      type: 'gallery',
+      kicker: '02. BACKGROUND',
+      title: nb('하루 사이에 사계절이 지나가 여행 계획이 자주 틀어졌습니다'),
+      body: [nb('날씨가 갑자기 바뀌고 인터넷에 정보가 적어 여행자는 날씨와 지도, 교통 앱을 오갔습니다.')],
+      images: [s(3)],
+      cols: 1,
+      full: true,
     },
     {
       type: 'gallery',
       bg: 'alt',
+      title: nb('갑자기 비가 오면 여행자는 갈 곳을 찾지 못했습니다'),
+      body: [nb('3일 일정 관광객과 오토바이 여행자를 인터뷰했고 날씨를 예측하지 못하는 불안이 공통으로 나왔습니다.')],
+      images: [s(4)],
+      cols: 1,
+    },
+    {
+      type: 'gallery',
+      kicker: '04. PROBLEM DEFINE',
       title: nb('결정 하나에 앱 두 개를 확인해야 했습니다'),
-      body: [nb('지도 앱은 날씨를 반영하지 않고 날씨 앱은 장소를 알려 주지 않아 여행자가 두 앱을 오갔습니다.')],
-      images: [i('pdf-disconnected', 2400, 800, '')],
+      body: [nb('지도 앱은 날씨를 반영하지 않고 날씨 앱은 장소를 알려 주지 않았습니다.')],
+      images: [s(6)],
+      cols: 1,
+      full: true,
     },
     {
       type: 'split',
@@ -67,30 +90,40 @@ export default {
       media: { pair: [i('pdf-clear', ...M, '맑은 날'), i('pdf-rainy', ...M, '비 오는 날')], labels: ['맑은 날', '비 오는 날'] },
     },
     {
-      type: 'demo',
-      title: nb('날씨에서 시작해 추천과 식당, 후기로 이어집니다'),
-      body: [nb('2026년 12월 10일 비가 내리던 달랏 날씨로 공개 주소에서 찍은 화면입니다.')],
-      frames: [
-        i('v-home2', ...D, '홈의 날씨 맞춤 추천'),
-        i('v-recs', ...D, '날씨 맞춤 장소'),
-        i('v-eats', ...D, '로컬 식당'),
-        i('v-comm', ...D, '여행자 후기'),
-      ],
-    },
-    {
-      type: 'gallery',
-      full: true,
-      title: nb('날씨 화면은 오늘 입을 옷까지 알려 줍니다'),
-      body: [nb('비가 오면 방수 재킷과 얇은 스웨터, 빨리 마르는 바지를 추천합니다.')],
-      images: [i('v-weather-crop', 2070, 835, '날씨 카드와 옷차림 안내 부분')],
+      type: 'split',
+      bg: 'deep',
+      title: nb('날씨에 맞는 장소부터 보여 줍니다'),
+      body: [nb('Curation 화면은 지금 달랏 날씨를 읽고 장소마다 일치도를 붙여 높은 순서로 늘어놓습니다.')],
+      media: { screen: v('recs') },
     },
     {
       type: 'split',
       side: 'r',
-      bg: 'alt',
+      bg: 'deep',
+      title: nb('날씨 화면은 오늘 입을 옷까지 알려 줍니다'),
+      body: [nb('현재 기온 옆에 겉옷과 상의, 하의를 추천하고 아래로 내리면 요일별 예보와 야외 명소가 이어집니다.')],
+      media: { screen: v('weather') },
+    },
+    {
+      type: 'split',
+      title: nb('현지인이 가는 식당을 따로 모았습니다'),
+      body: [nb('Dining 화면에는 반깐과 아보카도 아이스크림처럼 달랏 사람들이 실제로 먹는 가게가 모여 있습니다.')],
+      media: { screen: v('dining') },
+    },
+    {
+      type: 'split',
+      side: 'r',
       title: nb('AI 가이드는 질문한 언어로 답합니다'),
       body: [nb('한국어로 비를 피할 곳을 물으면 24시간 여는 카페를 이유와 함께 한국어로 추천합니다.')],
       media: { phone: i('pdf-chat', ...M, '') },
+    },
+    {
+      type: 'gallery',
+      kicker: '06. PROTOTYPE',
+      title: nb('웹과 휴대폰에서 같은 주소로 엽니다'),
+      body: [nb('발표장에서는 QR 코드를 띄워 청중이 휴대폰으로 바로 열어 보게 했습니다.')],
+      images: [s(8)],
+      cols: 1,
     },
     {
       type: 'band',
@@ -103,13 +136,28 @@ export default {
         i('m-eats', ...M, '로컬 식당'),
         i('m-comm', ...M, '여행자 후기'),
       ],
-      links,
     },
     {
       type: 'split',
       title: nb('여행자 후기를 내 언어로 바꿔 읽습니다'),
       body: [nb('후기마다 번역 단추가 있어 누르면 후기 글이 제자리에서 한국어로 바뀝니다.')],
       media: { pair: [i('t-before', ...M, '원문'), i('t-1', ...M, '한국어 번역')], labels: ['원문', '한국어 번역'] },
+    },
+    {
+      type: 'gallery',
+      kicker: '07. EXPECTED IMPACT',
+      title: nb('숨은 로컬 가게로 여행자의 발길을 나눕니다'),
+      body: [nb('덱에서는 경제와 사회, 문화와 정책 효과로 나눠 달랏에 남는 변화를 정리했습니다.')],
+      images: [s(9)],
+      cols: 1,
+    },
+    {
+      type: 'gallery',
+      kicker: 'OUR VISION',
+      title: nb('달랏 관광의 디지털 기반을 만든다는 문장으로 맺었습니다'),
+      images: [s(10)],
+      cols: 1,
+      full: true,
     },
     {
       type: 'credits',

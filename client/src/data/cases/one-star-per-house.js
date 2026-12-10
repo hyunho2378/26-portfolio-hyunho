@@ -2,6 +2,7 @@
 // 공모전 사이트 works.source.json id 17(description, aiUse), 공모전 사이트(beyond-the-known-dah.vercel.app) 수상 결과, 26-2 전시 사이트 소개 화면(2026. 12. 10. 캡처).
 // 색: 포스터 하늘 픽셀 #295B6E(원본 축소 표본 최다색 부근), 구름 peach #F2C9B8과 별 gold #F5C84C, 밤 #0B1630은 26-2 전시 사이트 tokens.js(포스터에서 뽑은 값).
 // 제목 글꼴: 포스터 제목 DAH EXHIBITION의 기하 고딕과 같은 Jost(전시 사이트 tokens.js sans). 전시 사이트 원고와 겹치지 않게 바탕은 포스터 하늘색으로 둔다.
+// 배치: 포스터가 제목과 날짜를 왼쪽 끝에 붙여 쓰므로 layout left(offset은 표지 부제 칸이 좁아지는 렌더러 문제로 쓰지 않음). 포스터에 영문 소제목이 없어 kicker는 쓰지 않는다.
 // AI 활용은 aiUse 원문 범위만 적는다. 학번과 다른 수상자 이름은 쓰지 않는다. 사이트 캡처의 학번은 가렸다.
 const i = (n, w, h, alt) => ({ src: `/case/one-star-per-house/${n}.webp`, w, h, alt })
 const D = [2400, 1500]
@@ -17,6 +18,7 @@ export default {
     band: '#2F6F86', bandInk: '#FBF7F2',
     font: { title: "'Jost', 'Pretendard Variable', 'Pretendard', sans-serif", titleWeight: 400, titleTrack: '-0.01em', css: ['https://fonts.googleapis.com/css2?family=Jost:wght@400&display=swap'] },
     motion: { text: 'blur', media: 'iris', stagger: 120, parallax: 0.14, dur: 1100 },
+    layout: 'left',
   },
   blocks: [
     {
@@ -70,7 +72,7 @@ export default {
         '주제 해석과 장면 설정은 직접 맡고 기획안 정리와 문구는 클로드와 논의',
         '서체와 날짜 표기는 직접 정하고 일러스트레이터 배치 스크립트는 클로드가 작성',
       ],
-      media: { screen: i('ai-use', ...D, '공모전 사이트 작품 창의 AI 활용 칸') },
+      media: { screen: i('ai-use', ...D, '') },
     },
     {
       type: 'gallery',
@@ -85,16 +87,7 @@ export default {
       bg: 'alt',
       title: '전시회 웹사이트도 포스터 색으로 꾸몄습니다',
       body: ['전시회 웹사이트는 포스터의 하늘과 구름, 별 색으로 화면을 꾸미고 소개 페이지에 포스터와 작품 설명을 실었습니다.'],
-      media: { screen: i('exhibition', ...D, '26-2 전시회 웹사이트 소개 페이지') },
-    },
-    {
-      type: 'gallery',
-      full: true,
-      cols: 1,
-      images: [
-        i('title', 2400, 739, '전시 제목과 학기'),
-        i('bottom', 2400, 606, '전시 날짜와 장소, 주최 기관'),
-      ],
+      media: { screen: i('exhibition', ...D, '') },
     },
     {
       type: 'credits',

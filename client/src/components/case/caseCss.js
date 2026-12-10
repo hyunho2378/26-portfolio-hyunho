@@ -7,12 +7,12 @@ const M = `(max-width:${cv.bp - 1}px)`
 
 // 프로젝트마다 실제 디자인에서 뽑은 색과 글꼴, 연출(theme)을 변수로 받는다. 배치와 여백은 모든 프로젝트가 같다.
 export const caseCss = (brand, t = {}) => `
-.cv{--brand:${t.accent || brand};--page:${t.page || cv.page};--ink:${t.ink || cv.text};--alt:${t.alt || t.page || cv.page};--alt-ink:${t.altInk || t.ink || cv.text};--alt-accent:${t.altAccent || t.accent || brand};--deep:${t.deep || cv.dark};--deep-ink:${t.deepInk || cv.onDark};--deep-accent:${t.deepAccent || t.deepInk || cv.onDark};--band:${t.band || brand};--band-ink:${t.bandInk || cv.onDark};--ft:${t.font?.title || font.body};--fb:${t.font?.body || font.body};--fw-t:${t.font?.titleWeight || 700};--ls-t:${t.font?.titleTrack || '-0.03em'};--ls-h:${t.font?.heroTrack || t.font?.titleTrack || cv.ls.hero};--tt:${t.font?.titleCase || 'none'};--dur:${t.motion?.dur || 900}ms;--edge:${cv.edge};background:var(--page);color:var(--ink);font-family:var(--fb);min-height:100vh;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+.cv{--brand:${t.accent || brand};--page:${t.page || cv.page};--ink:${t.ink || cv.text};--alt:${t.alt || t.page || cv.page};--alt-ink:${t.altInk || t.ink || cv.text};--alt-accent:${t.altAccent || t.accent || brand};--deep:${t.deep || cv.dark};--deep-ink:${t.deepInk || cv.onDark};--deep-accent:${t.deepAccent || t.deepInk || cv.onDark};--band:${t.band || brand};--band-ink:${t.bandInk || cv.onDark};--ft:${t.font?.title || font.body};--fb:${t.font?.body || font.body};--fw-t:${t.font?.titleWeight || 700};--ls-t:${t.font?.titleTrack || '-0.03em'};--ls-h:${t.font?.heroTrack || t.font?.titleTrack || cv.ls.hero};--tt:${t.font?.titleCase || 'none'};--dur:${t.motion?.dur || 900}ms;--edge:${cv.edge};background:var(--page) ${t.bgImage ? `url('${t.bgImage}') center top / ${t.bgSize || 'cover'} ${t.bgRepeat || 'no-repeat'} fixed` : ''};color:var(--ink);font-family:var(--fb);min-height:100vh;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
 @media ${M}{.cv{--edge:${cv.edgeM}}}
 .cv *{color:inherit}
 :where(.cv) :where(h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote){margin:0;padding:0}
 .cv ul,.cv ol{list-style:none}
-.cv img{display:block;width:100%;height:auto}
+.cv img,.cv video{display:block;width:100%;height:auto}
 .cv h2,.cv h3,.cv p,.cv li,.cv dd,.cv dt,.cv blockquote,.cv figcaption{text-wrap:balance}
 
 .v-top{position:fixed;z-index:40;top:0;left:0;padding:16px var(--edge);pointer-events:none}
@@ -36,6 +36,12 @@ export const caseCss = (brand, t = {}) => `
 .v-bg-alt > .v-sec{margin-top:0}
 .v-bg-alt + .v-bg-alt{margin-top:0}
 .v-bg-alt{margin-top:${cv.gap.section}}
+.v-bg-deep{background:var(--deep);color:var(--deep-ink);padding:${cv.gap.inset} 0;margin-top:${cv.gap.section}}
+.v-bg-deep > .v-sec{margin-top:0}
+.v-bg-deep + .v-bg-deep,.v-bg-alt + .v-bg-deep,.v-bg-deep + .v-bg-alt{margin-top:0}
+.v-bg-deep .v-num,.v-bg-deep .v-item dt,.v-bg-deep .v-voice figcaption{color:var(--deep-accent)}
+.v-bg-deep .v-link{color:var(--deep-accent) !important}
+
 .v-lead{${T('lead')}max-width:38em}
 .v-body{${T('body')}max-width:${cv.measure}}
 .v-body + .v-body{margin-top:12px}
@@ -135,6 +141,7 @@ export const caseCss = (brand, t = {}) => `
 .v-flow:focus-visible{outline:2px solid currentColor;outline-offset:8px}
 
 .v-phone{padding:${cv.phonePad};background:${cv.bezel};border-radius:${cv.radius.phone};box-shadow:${cv.shadow.phone}}
+.v-phone video{border-radius:calc(${cv.radius.phone} - ${cv.phonePad});aspect-ratio:390 / 844;object-fit:cover;object-position:top}
 .v-phone img{border-radius:calc(${cv.radius.phone} - ${cv.phonePad});aspect-ratio:390 / 844;object-fit:cover;object-position:top}
 
 /* airpremia 7 Tone and manner: 큰 리드 문장 여러 줄, 두 축 교대 */
@@ -161,10 +168,10 @@ export const caseCss = (brand, t = {}) => `
 
 /* 자동 재생 데모: 같은 자리에서 캡처를 겹쳐 차례로 보인다 */
 .v-demo-stack{display:grid}
-.v-demo-stack img{grid-area:1 / 1;opacity:0;transition:opacity 600ms ${cv.ease}}
-.v-demo-stack img.on{opacity:1}
+.v-demo-stack video,.v-demo-stack img{grid-area:1 / 1;opacity:0;transition:opacity 600ms ${cv.ease}}
+.v-demo-stack video.on,.v-demo-stack img.on{opacity:1}
 .v-demo.screen .v-demo-stack{border-radius:${cv.radius.m};overflow:hidden;box-shadow:${cv.shadow.screen}}
-.v-demo.phone .v-demo-stack img{border-radius:calc(${cv.radius.phone} - ${cv.phonePad});aspect-ratio:390 / 844;object-fit:cover;object-position:top}
+.v-demo.phone .v-demo-stack video,.v-demo.phone .v-demo-stack img{border-radius:calc(${cv.radius.phone} - ${cv.phonePad});aspect-ratio:390 / 844;object-fit:cover;object-position:top}
 .v-demo-wrap{margin-top:${cv.gap.textMedia};padding:0 var(--edge)}
 .v-demo-wrap.phone{display:flex;justify-content:center}
 .v-demo-wrap.phone .v-demo{width:min(380px,80%)}
@@ -203,7 +210,7 @@ export const caseCss = (brand, t = {}) => `
 
 /* 화면 보여 주기(theme.device): bezel 휴대폰 틀, bare 틀 없이 둥근 화면, flat 피그마 프레임처럼 각진 화면, panel 프로젝트 색 판 위 화면 */
 .cv[data-dev=bare] .v-phone{padding:0;background:none;box-shadow:${cv.shadow.screen};border-radius:${cv.radius.m};overflow:hidden}
-.cv[data-dev=bare] .v-phone img,.cv[data-dev=bare] .v-demo.phone .v-demo-stack img{border-radius:0}
+.cv[data-dev=bare] .v-phone video,.cv[data-dev=bare] .v-phone img,.cv[data-dev=bare] .v-demo.phone .v-demo-stack img{border-radius:0}
 .cv[data-dev=flat] .v-phone{padding:0;background:none;box-shadow:none;border-radius:0}
 .cv[data-dev=flat] .v-phone img,.cv[data-dev=flat] .v-demo.phone .v-demo-stack img{border-radius:0}
 .cv[data-dev=flat] .v-screen img,.cv[data-dev=flat] .v-demo.screen .v-demo-stack{border-radius:0;box-shadow:none}
@@ -221,4 +228,58 @@ export const caseCss = (brand, t = {}) => `
 .v-hero-media.phones.canvas{background:var(--alt);margin-left:0;padding:clamp(40px,5vw,96px) var(--edge);align-items:flex-start}
 .v-hero-media.phones.canvas > :nth-child(even){margin-top:0}
 @media (prefers-reduced-motion:reduce){.cv .rv{opacity:1;transform:none;filter:none;clip-path:none;transition:none}.v-par{transform:none !important}}
+
+/* 원본 발표 자료의 꾸밈: kicker(작은 머리말)는 원본 덱이 쓸 때만, glow는 원본 덱의 빛 번짐 */
+.v-kick{${T('label')}color:var(--brand);margin-bottom:12px;letter-spacing:0.04em}
+.v-on .v-kick,.v-bg-deep .v-kick{color:var(--deep-accent)}
+.v-bg-alt .v-kick{color:var(--alt-accent)}
+.v-band .v-kick{color:var(--band-ink)}
+.cv[data-glow=on] .v-screen img,.cv[data-glow=on] .v-phone,.cv[data-glow=on] .v-demo-stack{box-shadow:0 0 clamp(30px,4vw,80px) color-mix(in srgb, var(--brand) 45%, transparent)}
+.cv[data-glow=on] .v-hero h1{text-shadow:0 0 40px color-mix(in srgb, var(--brand) 55%, transparent)}
+
+/* 표지 kv: 원본 키 비주얼을 화면 가득 깔고 제목을 위에 올린다 */
+.v-hero.kv{position:relative;padding-top:0;min-height:min(100vh,1100px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(48px,6vw,110px);overflow:hidden}
+.v-hero.kv .v-kvbg{position:absolute;inset:0;z-index:0}
+.v-hero.kv .v-kvbg video,.v-hero.kv .v-kvbg img{width:100%;height:100%;object-fit:cover}
+.v-hero.kv[data-kvfit=contain] .v-kvbg video,.v-hero.kv[data-kvfit=contain] .v-kvbg img{object-fit:contain;object-position:center 35%}
+.v-hero.kv[data-kvblend=screen] .v-kvbg{mix-blend-mode:screen}
+.v-hero.kv > :not(.v-kvbg){position:relative;z-index:1}
+
+/* 레이아웃 center: 원본 덱처럼 제목과 글, 그림을 가운데 축에 쌓는다 */
+.cv[data-layout=center] .v-hero h1,.cv[data-layout=center] .v-hero .v-lead,.cv[data-layout=center] .v-pad,.cv[data-layout=center] .v-state,.cv[data-layout=center] .v-split-t,.cv[data-layout=center] .v-voice,.cv[data-layout=center] .v-item dd,.cv[data-layout=center] .v-item dt,.cv[data-layout=center] .v-chap .v-giant{text-align:center}
+.cv[data-layout=center] .v-logo{margin-left:auto;margin-right:auto;display:flex;justify-content:center}
+.cv[data-layout=center] .v-hero.kv{align-items:center}
+.cv[data-layout=center] .v-body,.cv[data-layout=center] .v-lead,.cv[data-layout=center] .v-state .v-lead,.cv[data-layout=center] .v-voice blockquote{margin-left:auto;margin-right:auto}
+.cv[data-layout=center] .v-hero .v-lead{margin-left:auto;margin-right:auto;padding:0 var(--edge)}
+.cv[data-layout=center] .v-hero-media{margin-left:0;padding:0 var(--edge);justify-content:center}
+.cv[data-layout=center] .v-lead2{grid-template-columns:1fr;row-gap:40px;text-align:center}
+.cv[data-layout=center] .v-lead2 .v-dl{display:inline-grid;text-align:left}
+.cv[data-layout=center] .v-links{justify-content:center}
+.cv[data-layout=center] .v-split,.cv[data-layout=center] .v-split.wide,.cv[data-layout=center] .v-split.wide.r{grid-template-columns:1fr;row-gap:${cv.gap.textMedia}}
+.cv[data-layout=center] .v-split.r .v-split-t{order:0}
+.cv[data-layout=center] .v-split-m.screen,.cv[data-layout=center] .v-split.r .v-split-m.screen{margin:0 auto;width:min(100%,1100px)}
+.cv[data-layout=center] .v-split-m.photo{width:min(100%,1100px);margin:0 auto}
+.cv[data-layout=center] .v-split ol{align-items:center}
+.cv[data-layout=center] .v-split li{grid-template-columns:auto;justify-items:center}
+.cv[data-layout=center] .v-over figure{margin-left:auto;margin-right:auto}
+.cv[data-layout=center] .v-voice:nth-child(even){padding-left:var(--edge)}
+.cv[data-layout=center] .v-item{grid-template-columns:1fr;row-gap:8px}
+.cv[data-layout=center] .v-flow{justify-content:safe center}
+.cv[data-layout=center] .v-gal:not(.full){max-width:1300px;margin-left:auto;margin-right:auto}
+.cv[data-layout=center] .v-ico{margin-left:auto;margin-right:auto}
+
+/* 레이아웃 offset: 잡지처럼 글을 가운데 세로선 오른쪽 칸에 둔다 */
+@media (min-width:${cv.bp}px){
+.cv[data-layout=offset] .v-pad,.cv[data-layout=offset] .v-state{padding-left:${cv.mid}}
+.cv[data-layout=offset] .v-hero .v-lead{margin-left:${cv.mid};margin-right:var(--edge);max-width:38em}
+.cv[data-layout=offset] .v-lead2{grid-template-columns:1fr 1fr}
+.cv[data-layout=offset] .v-lead2 > :first-child{order:2}
+.cv[data-layout=offset] .v-split{grid-template-columns:3fr 2fr}
+.cv[data-layout=offset] .v-split .v-split-t{order:2}
+.cv[data-layout=offset] .v-split.r{grid-template-columns:3fr 2fr}
+.cv[data-layout=offset] .v-split-m.screen{margin-right:0;margin-left:calc(var(--edge) * -1)}
+.cv[data-layout=offset] .v-voice,.cv[data-layout=offset] .v-voice:nth-child(even){padding-left:${cv.mid}}
+.cv[data-layout=offset] .v-over figure:nth-child(odd){margin-left:auto}
+.cv[data-layout=offset] .v-over figure:nth-child(even){margin-left:0}
+}
 `
