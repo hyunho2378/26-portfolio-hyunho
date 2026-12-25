@@ -126,6 +126,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: 'Guideline',
       title: 'CI 소개와 사용 규정은 한 장씩 따로 뽑았습니다',
       body: ['이름 뜻과 글자 구성을 담은 소개 장과 워드마크, 로고타입, 시그니처 도면을 모은 사용 규정 장입니다.'],
       images: [i('ci-intro', ...V, 'CI 소개 원본'), i('ci-rule', ...V, 'CI 사용 규정 원본')],

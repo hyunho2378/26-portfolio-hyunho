@@ -43,6 +43,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Key Visual',
       title: '꽃잎은 위에서 아래로 떨어지며 쌓입니다',
       body: ['위쪽 나무와 아래쪽 꽃잎 더미 사이에 전시 정보를 두어 위에서 아래로 꽃잎이 떨어지는 흐름을 만들었습니다.'],
       images: [i('full', 1697, 2400, '포스터 원본')],
@@ -50,6 +51,7 @@ export default {
     },
     {
       type: 'split',
+      kicker: 'Typography',
       title: '전시 이름은 꽃잎 사이 빈 하늘에 놓았습니다',
       body: ['어두운 보라색 하늘에 흰 글자로 전시 이름과 날짜, 장소를 올려 꽃잎 사이에서도 먼저 읽히게 했습니다.'],
       media: { photo: i('title', 2400, 2139, '') },
@@ -58,12 +60,14 @@ export default {
       type: 'split',
       side: 'r',
       bg: 'alt',
+      kicker: 'Layer',
       title: '바닥에는 분홍 꽃잎을 겹겹이 쌓았습니다',
       body: ['크기와 색이 다른 꽃잎 조각을 겹쳐 화면 아래를 채워 꽃잎이 소복이 쌓인 모습을 만들었습니다.'],
       media: { photo: i('pile', 2400, 806, '') },
     },
     {
       type: 'split',
+      kicker: 'Color',
       title: '꽃잎 조각은 진분홍부터 연분홍까지 섞었습니다',
       body: ['원본 픽셀 그대로 확대하면 가늘고 긴 조각이 진분홍과 연분홍, 어두운 자주로 번갈아 겹쳐 있습니다.'],
       media: { photo: i('macro', 992, 702, '아래쪽 꽃잎 더미 원본 픽셀') },
@@ -71,6 +75,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Illustration',
       title: '나무 일러스트를 넓혀 꽃잎을 흩날렸습니다',
       body: ['왼쪽 위 나무를 화면 끝까지 넓히고 작은 조각을 빈 하늘에 흩뿌려 실제 꽃잎이 날리는 듯한 장면을 만들었습니다.'],
       media: { photo: i('tree', 2400, 2109, '') },
@@ -78,6 +83,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Information',
       title: '기관 이름은 오른쪽 위에 가늘게 적었습니다',
       body: ['HUSS X 디지털인문예술과 SW 중심대학사업단, 디지털인문학연구소를 가는 글씨로 오른쪽 위 구석에 모아 꽃잎 장면을 가리지 않게 했습니다.'],
       images: [i('org', 1489, 491, '오른쪽 위 기관 이름')],

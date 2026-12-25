@@ -6,7 +6,10 @@ const T = (k) => `font-size:${cv.t[k]};line-height:${cv.lh[k]};letter-spacing:${
 const M = `(max-width:${cv.bp - 1}px)`
 
 // 프로젝트마다 실제 디자인에서 뽑은 색과 글꼴, 연출(theme)을 변수로 받는다. 배치와 여백은 모든 프로젝트가 같다.
-export const caseCss = (brand, t = {}) => `
+export const caseCss = (brand, theme = {}) => {
+  // 제목, 아이브로, 본문 글꼴은 모든 케이스가 같다. theme.own인 작업(드르륵, VORTEX)만 자기 글꼴을 쓴다.
+  const t = theme.own ? theme : { ...theme, font: undefined }
+  return `
 .cv{--brand:${t.accent || brand};--page:${t.page || cv.page};--ink:${t.ink || cv.text};--alt:${t.alt || t.page || cv.page};--alt-ink:${t.altInk || t.ink || cv.text};--alt-accent:${t.altAccent || t.accent || brand};--deep:${t.deep || cv.dark};--deep-ink:${t.deepInk || cv.onDark};--deep-accent:${t.deepAccent || t.deepInk || cv.onDark};--band:${t.band || brand};--band-ink:${t.bandInk || cv.onDark};--ft:${t.font?.title || font.body};--fb:${t.font?.body || font.body};--fw-t:${t.font?.titleWeight || 700};--ls-t:${t.font?.titleTrack || '-0.03em'};--ls-h:${t.font?.heroTrack || t.font?.titleTrack || cv.ls.hero};--tt:${t.font?.titleCase || 'none'};--dur:${t.motion?.dur || 900}ms;--edge:${cv.edge};background:var(--page) ${t.bgImage ? `url('${t.bgImage}') center top / ${t.bgSize || 'cover'} ${t.bgRepeat || 'no-repeat'} fixed` : ''};color:var(--ink);font-family:var(--fb);min-height:100vh;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
 @media ${M}{.cv{--edge:${cv.edgeM}}}
 .cv *{color:inherit}
@@ -96,6 +99,7 @@ export const caseCss = (brand, t = {}) => `
 @media ${M}{.v-split.wide,.v-split.wide.r{grid-template-columns:1fr}}
 .v-split-m.phone{display:flex;justify-content:center}
 .v-split-m.phone .v-phone{width:min(360px,72%)}
+.v-split-m.phone .v-phone:has(.v-live){width:min(360px,72%,40svh)}
 .v-split-m.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,48px)}
 .v-split-m.screen{margin-right:calc(var(--edge) * -1)}
 .v-split.r .v-split-m.screen{margin-right:0;margin-left:calc(var(--edge) * -1)}
@@ -191,12 +195,27 @@ export const caseCss = (brand, t = {}) => `
 /* musinsa 18 크레디트 */
 .v-end{padding-bottom:${cv.gap.section}}
 
+/* 발표 장표는 비핸스처럼 화면 폭 가득, 사이 틈 없이 잇는다. 첫 장은 사이트 제목과 겹치는 장표 머리말을 잘라 낸다. */
+.v-decksec{padding-top:${cv.gap.section};margin-top:0}
+.v-deck{margin-top:clamp(28px,3vw,56px)}
+.v-deck figure{overflow:hidden}
+.v-deck img{width:100%;height:auto}
+.v-deck .cut{position:relative}
+.v-deck .cut img{position:absolute;left:0;bottom:0}
+/* 실제 앱을 끼운 휴대폰 화면 */
+.v-live{position:relative;overflow:hidden;aspect-ratio:390 / 844}
+.v-live iframe{position:absolute;inset:0 auto auto 0;width:390px;height:844px;border:0;transform-origin:0 0;opacity:0;transition:opacity 500ms ${cv.ease};background:#000}
+.v-live iframe.on{opacity:1}
+.v-live button{position:absolute;inset:0;width:100%;background:none;border:0;cursor:pointer}
+.v-live button span{position:absolute;left:12px;right:12px;bottom:16px;min-height:${cv.touch};display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--brand);color:var(--page);${T('label')}font-weight:700}
+
 /* 스크롤 장면: 그림은 화면에 붙어 있고 글만 지나간다. */
-.v-fl{display:grid;grid-template-columns:7fr 5fr;column-gap:var(--edge);padding:0 var(--edge);margin-top:${cv.gap.textMedia}}
-.v-fl-stage{position:sticky;top:0;height:100vh;display:flex;align-items:center}
-.v-fl-stage svg{display:block;width:100%;height:auto;max-height:86vh;overflow:visible}
-.v-fl-step{min-height:78vh;display:flex;align-items:center}
-.cv .v-fl-steps{list-style:none;padding:11vh 0}
+.v-fl{display:grid;grid-template-columns:8fr 4fr;column-gap:var(--edge);padding:0 var(--edge);margin-top:${cv.gap.textMedia}}
+.v-fl-stage{position:sticky;top:12vh;height:76vh;display:flex;align-items:center}
+.v-fl-stage svg{display:block;width:100%;height:auto;max-height:76vh;overflow:visible}
+.v-fl-step .v-title{font-size:${cv.t.sub}}
+.v-fl-step{min-height:60vh;display:flex;align-items:center}
+.cv .v-fl-steps{list-style:none;padding:8vh 0}
 .v-fl-off,.v-fl-on{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .v-fl-off{stroke:color-mix(in srgb, var(--ink) 26%, var(--page))}
 .v-fl-on{stroke:var(--brand)}
@@ -252,10 +271,10 @@ export const caseCss = (brand, t = {}) => `
 @media (prefers-reduced-motion:reduce){.cv .rv{opacity:1;transform:none;filter:none;clip-path:none;transition:none}.v-par{transform:none !important}}
 
 /* 원본 발표 자료의 꾸밈: kicker(작은 머리말)는 원본 덱이 쓸 때만, glow는 원본 덱의 빛 번짐 */
-.v-kick{${T('label')}color:var(--brand);margin-bottom:12px;letter-spacing:0.04em}
+.v-kick{font-size:${cv.t.kick};line-height:${cv.lh.label};font-weight:${cv.w.title};letter-spacing:0.02em;text-transform:${theme.own ? 'none' : 'uppercase'};font-family:var(--fb);color:var(--brand);margin-bottom:12px}
 .v-on .v-kick,.v-bg-deep .v-kick{color:var(--deep-accent)}
 .v-bg-alt .v-kick{color:var(--alt-accent)}
-.v-band .v-kick{color:var(--band-ink)}
+.v-band .v-kick{color:inherit}
 .cv[data-glow=on] .v-screen img,.cv[data-glow=on] .v-phone,.cv[data-glow=on] .v-demo-stack{box-shadow:0 0 clamp(30px,4vw,80px) color-mix(in srgb, var(--brand) 45%, transparent)}
 .cv[data-glow=on] .v-hero h1{text-shadow:0 0 40px color-mix(in srgb, var(--brand) 55%, transparent)}
 
@@ -305,3 +324,4 @@ export const caseCss = (brand, t = {}) => `
 .cv[data-layout=offset] .v-over figure:nth-child(even){margin-left:0}
 }
 `
+}

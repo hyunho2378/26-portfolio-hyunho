@@ -42,6 +42,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Overview',
       title: '포스터 한 장에 참여 요청부터 당첨자 발표까지 담았습니다',
       body: ['위에서 아래로 제목과 참여 요청을 먼저 두고 참여 방법과 상품, 날짜를 차례로 쌓았습니다.'],
       images: [i('poster', 1697, 2400, '원본 포스터')],
@@ -49,6 +50,7 @@ export default {
     },
     {
       type: 'split',
+      kicker: 'Message',
       title: '참여 요청과 필수 태그를 맨 위에 두었습니다',
       bg: 'deep',
       body: ['분리수거와 텀블러 사용, 플로깅을 예로 들고 사생위원회 인스타그램 계정을 필수 태그로 적었습니다.'],
@@ -59,6 +61,7 @@ export default {
       side: 'r',
       bg: 'alt',
       icon: '/case/dorm-eco-campaign/icons/recycle.png',
+      kicker: 'Pictogram',
       title: '참여 방법을 아이콘 4개와 화살표로 풀었습니다',
       body: ['참여 단계는 초록 칸에 담고 칸마다 아이콘 하나와 두 줄 설명을 붙였습니다.'],
       list: ['친환경 활동', '활동 장면을 사진이나 영상으로 촬영', '사생위원회 계정 팔로우와 태그', '인스타그램 스토리 업로드'],
@@ -67,6 +70,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Information',
       title: '상품과 날짜는 아래쪽에 크게 모았습니다',
       body: [
         '스탠리 텀블러 1명과 공기청정기 2명, 배민 2만 원권 2명을 실물 사진과 함께 보여 주었습니다.',
@@ -79,6 +83,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Illustration',
       title: '제목 옆 인물은 지구를 안고 서 있습니다',
       body: ['지구 둘레에 초록 궤도 선을 그어 제목 쪽까지 이었습니다.'],
       media: { photo: i('figure', 530, 580, '제목 오른쪽 인물') },

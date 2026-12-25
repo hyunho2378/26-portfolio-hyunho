@@ -89,6 +89,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: 'Interview',
       title: '데이터센터 팀장은 지역이 얻는 몫을 먼저\u00a0물었습니다',
       images: [s(10)],
       cols: 1,
@@ -148,6 +149,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Course',
       title: '코스를 고르면 날짜별 일정이\u00a0펼쳐집니다',
       body: ['묵호 사이 파도 사이 코스를 열면 1박 2일 동안 들를 장소가 DAY 1과 DAY 2로 나뉘어 나옵니다.'],
       media: { phone: v('rec-course', '여행 코스, 배포 서비스 녹화') },
@@ -171,6 +173,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Local Resources',
       title: '로컬 자원은 권역별로 골라\u00a0봅니다',
       body: ['묵호를 고르면 도째비골 스카이밸리와 묵호등대 같은 장소가 나오고, 장소를 누르면 운영 시간과 요금, 지도를 봅니다.'],
       media: { phone: v('rec-stays', '로컬 자원, 배포 서비스 녹화') },
@@ -202,6 +205,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Summary',
       title: '장소와 장소, 낮과 밤을 패스 하나로 잇습니다',
       images: [s(39)],
       cols: 1,

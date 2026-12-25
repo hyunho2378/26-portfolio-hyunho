@@ -84,6 +84,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Strategy',
       title: '모른 채 지우는 문제와 와서 지나치는 문제를 함께\u00a0풉니다',
       images: [s(11)],
       cols: 1,
@@ -113,6 +114,7 @@ export default {
     },
     {
       type: 'split',
+      kicker: 'Sound',
       title: '아라리공원에서는 조양강을 부른 소리를 듣습니다',
       body: ['정선군 누리집에 실린 가사와 부른 사람, 정선아리랑문화재단 자료실 음원을 장소 화면에 붙였습니다. 주변 탭은 다음 장소까지 걷는 시간을 알려 줍니다.'],
       media: { phone: v('rec-park', '아라리공원 태그, 배포 프로토타입 녹화') },
@@ -128,6 +130,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: 'Sticker',
       title: '스티커는 정선읍의 노래 속 장소에 붙입니다',
       body: ['2026년 10월 정선 현장 답사에서 아리랑박물관과 아라리촌, 정선아리랑시장을 직접 확인했습니다.'],
       cols: 3,
@@ -173,6 +176,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Key Message',
       title: '노래 속 장소에서 정선아리랑과 2030을 다시\u00a0잇습니다',
       images: [s(28)],
       cols: 1,

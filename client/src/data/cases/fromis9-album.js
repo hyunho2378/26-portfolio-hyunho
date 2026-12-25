@@ -42,6 +42,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Key Visual',
       title: '분홍에서 하늘색으로 번지는 바탕 위에 눈 하나를 띄웠습니다',
       body: ['위쪽 분홍과 아래쪽 하늘색 사이를 부드럽게 잇고 가운데에 커다란 눈동자를 놓았습니다.'],
       images: [i('poster', 1697, 2400, '원본 포스터')],
@@ -49,6 +50,7 @@ export default {
     },
     {
       type: 'split',
+      kicker: 'Detail',
       title: '눈동자 안에 보라색 우주를 그렸습니다',
       body: ['눈을 맞추는 순간 보이는 상대의 내면세계를 눈동자 속 우주로 나타냈습니다.'],
       media: { photo: i('eye', 2399, 2400, '가운데 눈동자') },
@@ -56,6 +58,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Detail',
       title: '눈 둘레에 별자리와 궤도 선을 둘렀습니다',
       body: ['별자리 오브제와 동심원을 눈 바깥에 배치해 내면세계와 현실 사이를 오가는 시선을 그렸습니다.'],
       media: { photo: i('stars', 2355, 2104, '눈 둘레의 별자리와 동심원') },
@@ -63,6 +66,7 @@ export default {
     {
       type: 'split',
       bg: 'alt',
+      kicker: 'Typography',
       title: '짧은 문구는 눈 둘레 곡선을 따라 기울였습니다',
       body: ['왼쪽 위 손끝에서 시작하는 문구와 오른쪽 아래 시선 속에 서로를 느껴를 곡선 방향에 맞춰 비스듬히 놓고, 두 손끝에 빛을 넣어 가운데 눈을 가리키게 했습니다.'],
       media: { photo: i('phrase-bottom', 1984, 1052, '오른쪽 아래 문구') },
@@ -70,12 +74,14 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Typography',
       title: '제목과 발매일은 흰 글씨로 적었습니다',
       body: ['왼쪽 아래에 눈맞춤과 2023.06.05를 굵은 흰 글씨로 써서 분홍과 하늘색 바탕 위에서 먼저 읽히게 했습니다.'],
       media: { photo: i('title', 2400, 606, '포스터 아래쪽 제목') },
     },
     {
       type: 'split',
+      kicker: 'Texture',
       title: '화면 전체에 거친 입자를 얹었습니다',
       body: ['원본 픽셀 그대로 확대하면 분홍과 하늘색 바탕 위에 색 점이 고르게 흩어져 있습니다.'],
       media: { photo: i('grain', 595, 491, '왼쪽 별자리 선 부근 원본 픽셀') },

@@ -68,6 +68,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: 'Banner',
       title: '메인 배너는 문구와 그림을 좌우로 나눴습니다',
       body: ['누구나 시작할 수 있는 공공 디자인 교육이라는 문구 오른쪽에 노트북 위에 앉은 사람 그림을 놓았습니다.'],
       images: [i('banner-desktop', 2400, 625, '데스크톱 메인 배너 원본')],
@@ -77,6 +78,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Mobile Banner',
       title: '모바일 배너는 그림을 문구 아래로 내렸습니다',
       body: ['좁은 화면에서는 문구와 강의 보러 가기 단추를 위에 두고 그림을 줄여 아래에 놓았습니다.'],
       media: { photo: i('banner-mobile', 1112, 1389, '모바일 메인 배너 원본') },
@@ -94,12 +96,14 @@ export default {
       type: 'split',
       side: 'r',
       bg: 'deep',
+      kicker: 'Search',
       title: '강의 탐색 조건을 한 화면에 둡니다',
       body: ['왼쪽에 분야 여섯 개를 두고 위에 검색창과 정렬을 놓았습니다.', '강의 카드마다 형식과 난이도 표시를 같은 자리에 붙였습니다.'],
       media: { photo: i('list', ...D, '강의 탐색') },
     },
     {
       type: 'split',
+      kicker: 'Application',
       title: '신청 정보를 오른쪽 칸에 모아 둡니다',
       body: ['학습 시간과 신청 기간, 수료증 발급 여부를 수강신청 단추 바로 위에 두었습니다.', '본문은 강의 소개와 커리큘럼, 강의 후기 탭으로 나눴습니다.'],
       media: { photo: i('detail', ...D, '강의 상세') },
@@ -107,6 +111,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Archive',
       title: '작품은 분야와 연도로 나눠 봅니다',
       body: ['수강생 작품은 시각디자인과 UI/UX, 영상/3D 탭을 고른 뒤 연도 탭으로 작품을 넘겨 봅니다.'],
       media: { photo: i('exhibit', ...D, '전시공간') },
@@ -114,12 +119,14 @@ export default {
     {
       type: 'split',
       bg: 'alt',
+      kicker: 'Main Slide',
       title: '추천 강의는 큰 슬라이드 하나로 모았습니다',
       body: ['수강생이 많이 듣고 추천한 강의를 슬라이드로 넘겨 전체 강의 페이지에 들어가지 않아도 고를 수 있게 했습니다.'],
       media: { photo: i('panel-r6', ...R, '추천 강의 슬라이드') },
     },
     {
       type: 'gallery',
+      kicker: 'Sign In',
       title: '로그인과 회원가입 창도 같은 보라로 맞췄습니다',
       body: ['로그인 창 아래에는 네이버와 카카오, 구글과 애플 간편 로그인 단추를 놓았습니다.'],
       images: [
@@ -130,6 +137,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: 'Print',
       title: '리플렛과 포스터, 온라인 팜플렛도 같은 보라로 만들었습니다',
       body: ['전람회 패널 아래 홍보물 칸에 플랫폼 홍보용 인쇄물과 온라인 팜플렛을 함께 실었습니다.'],
       images: [i('panel-promo', 1438, 869, '전람회 패널의 홍보물 칸')],

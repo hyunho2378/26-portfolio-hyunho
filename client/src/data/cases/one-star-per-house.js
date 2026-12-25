@@ -44,6 +44,7 @@ export default {
     },
     {
       type: 'split',
+      kicker: 'Key Visual',
       title: '옥상에 선 사람이 하늘을 올려다봅니다',
       body: ['분홍 구름이 낀 해 질 무렵 물탱크 옆 옥상에 선 사람이 하늘로 이어진 실을 붙잡고 있습니다.'],
       media: { photo: i('roof', 1300, 860, '') },
@@ -52,12 +53,14 @@ export default {
       type: 'split',
       side: 'r',
       bg: 'alt',
+      kicker: 'Story',
       title: '집마다 한 사람씩 올라가 별 하나를 답니다',
       body: ['아랫집 벽과 지붕에도 사다리를 오르는 사람을 두어 해가 지기 전 동네 곳곳에서 별을 다는 장면을 만들었습니다.'],
       media: { photo: i('right', 1073, 900, '') },
     },
     {
       type: 'split',
+      kicker: 'Scale',
       title: '화면에서 가장 작은 요소를 별로 두었습니다',
       body: ['관람객은 옥상에 선 사람의 시선을 따라 올라가다 제목 옆 하늘에 걸린 작은 별을 찾게 됩니다.'],
       media: { photo: i('star', 900, 900, '') },
@@ -65,6 +68,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Process',
       title: 'AI는 장면 생성과 배치 스크립트에 썼습니다',
       body: ['공모 요강에 따라 AI 활용 내역을 공모전 사이트의 작품 창에 함께 공개했습니다.'],
       list: [
@@ -78,6 +82,7 @@ export default {
       type: 'gallery',
       full: true,
       cols: 1,
+      kicker: 'Award',
       title: '포스터 공모전에서 최우수상을 받았습니다',
       body: ['2026-2 디지털인문예술전공 프로젝트 전시회 포스터 공모전 출품작 20점 가운데 최우수상으로 뽑혔습니다.'],
       images: [i('full', 1697, 2400, '포스터 전체')],
@@ -85,6 +90,7 @@ export default {
     {
       type: 'split',
       bg: 'alt',
+      kicker: 'Website',
       title: '전시회 웹사이트도 포스터 색으로 꾸몄습니다',
       body: ['전시회 웹사이트는 포스터의 하늘과 구름, 별 색으로 화면을 꾸미고 소개 페이지에 포스터와 작품 설명을 실었습니다.'],
       media: { screen: i('exhibition', ...D, '') },

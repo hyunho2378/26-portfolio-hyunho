@@ -133,12 +133,14 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Key Message',
       title: '오지 않던 청소년이 친구를 초대하는 도서관',
       images: [s(15)],
       cols: 1,
     },
     {
       type: 'split',
+      kicker: 'Panel',
       title: '조사와 해결안을 A1 판넬 한 장에 묶었습니다',
       body: ['발표 자료의 배경과 해결안, 이해관계자 순환도를 판넬 한 장에 다시 배치해 제5회 강원디자인전람회에 출품했습니다.'],
       media: { photo: i('panel', 1695, 2400, 'A1 판넬, 조망도와 장면은 AI 렌더') },

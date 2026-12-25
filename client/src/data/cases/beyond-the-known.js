@@ -49,12 +49,14 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Key Visual',
       title: '공모 포스터의 밤하늘을 첫 화면으로 옮겼습니다',
       body: ['공모 포스터의 보라 밤하늘과 별자리, Playfair 제목을 사이트 홈에 그대로 썼습니다. 홈에서 아래로 한 번 밀면 별이 길게 흐르고 1번 별부터 차례로 켜집니다.'],
       media: { photo: i('contest-poster', 1400, 1980, '공모 홍보 포스터') },
     },
     {
       type: 'split',
+      kicker: 'Stars',
       title: '번호 붙은 별 20개만 밝게 남겼습니다',
       body: ['나머지 별은 어둡게 눌러 두었고 커서를 올린 별과 이어진 선이 밝아집니다.'],
       media: { screen: i('hover', ...D, '') },
@@ -64,6 +66,7 @@ export default {
       bg: 'deep',
       full: true,
       cols: 1,
+      kicker: 'Interaction',
       title: '별을 누르면 하늘이 비켜서고 작품이 열립니다',
       body: ['하늘이 왼쪽으로 물러나며 포스터와 작품 글이 나란히 열리고 방향 키로 이전과 다음 작품을 넘겨 봅니다.'],
       images: [v('bk-open', '별을 눌러 작품 창 열기와 넘기기, 사이트 녹화')],
@@ -71,6 +74,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Work Detail',
       title: '작품 글 아래에 AI 활용 내역을 붙였습니다',
       body: ['공모 요강이 요구한 AI 활용과 학생의 기여를 제출 파일에 있는 작품마다 그대로 옮겼습니다.'],
       media: { screen: i('ai', ...D, '') },
@@ -78,6 +82,7 @@ export default {
     {
       type: 'split',
       bg: 'alt',
+      kicker: 'Awards',
       title: 'Awards를 켜면 수상작 별만 금빛으로 남습니다',
       body: ['수상작 별은 평소에도 더 크고 금빛으로 빛나며 Awards를 켜면 방향 키도 수상작끼리만 넘어갑니다.'],
       media: { screen: v('bk-awards', '') },
@@ -85,6 +90,7 @@ export default {
     {
       type: 'gallery',
       cols: 2,
+      kicker: 'Awards',
       title: '수상작 페이지는 상 순서대로 포스터를 세웁니다',
       body: ['최우수상과 우수상, 장려상 순서로 포스터를 놓고 포스터를 누르면 작품 창이 열립니다.'],
       images: [i('awards', ...D, '최우수상'), i('awards-2', ...D, '우수상')],
@@ -92,6 +98,7 @@ export default {
     {
       type: 'band',
       tone: 'dark',
+      kicker: 'Mobile',
       title: '휴대폰에서도 같은 하늘을 세로로 봅니다',
       body: ['좁은 화면에서는 별자리를 세로로 세우고 작품 창은 포스터 아래에 글을 이어 붙였습니다.'],
       phones: [

@@ -100,7 +100,7 @@ export default {
     },
     {
       type: 'gallery',
-      kicker: '01 메인 홈',
+      kicker: 'Main Home',
       title: '홈에는 돈과 관련된 기능만 남겼습니다',
       body: ['홈을 차지하던 비금융 정보를 지우고 잡색을 빼 파란색 하나로 통일했으며, 잔액 카드에 충전과 환불, QR 결제를 같은 크기로 배치했습니다.'],
       images: [s(12, '메인 홈 개선 전후')],
@@ -110,6 +110,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Refund',
       title: '환불 금액과 조건을 한 화면에 모았습니다',
       body: ['처음 쓰는 사람에게 단계별 안내를 붙이고, 이용내역에서 잔액과 캐시백을 나눴습니다. 환불은 조건을 채운 항목에만 버튼이 눌립니다.'],
       images: [s(13, '코치마크와 이용내역 탭'), s(14, '환불내역과 결제 매장')],
@@ -118,6 +119,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Map',
       title: '결제 매장은 지도에서 바로 고릅니다',
       body: ['업종을 누르면 지도와 목록이 바뀌고, 매장을 누르면 위치와 전화, 길 찾기가 열립니다.', '매장 홈페이지 455쪽의 매장 13,021곳을 스크립트로 모아 반영했습니다.'],
       media: { phone: v('store', '업종 고르기와 매장 열기, 실제 프로토타입 녹화') },
@@ -141,6 +143,7 @@ export default {
     },
     {
       type: 'voices',
+      kicker: 'Usability Test',
       title: '사용자 6명이 과업 5개를 모두 완료했습니다',
       body: ['4050 실사용자와 사용을 그만둔 2030, 소상공인까지 6명이 평가에 참여했습니다.'],
       quotes: [
@@ -161,6 +164,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Prototype',
       title: 'iOS와 Android 프로토타입을 웹 주소로 엽니다',
       images: [s(21, '최종 프로토타입')],
       cols: 1,

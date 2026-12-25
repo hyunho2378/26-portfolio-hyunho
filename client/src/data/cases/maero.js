@@ -58,6 +58,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Turnaround',
       title: '벡터 원본 한 장에 색과 턴어라운드를 모았습니다',
       body: ['일러스트레이터 원본 대지를 그대로 렌더했습니다. 마에로와 삐삐로를 정면과 측면, 후면으로 그렸습니다.'],
       images: [i('ai-sheet', 2400, 1697, '')],
@@ -91,6 +92,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Pose',
       title: '꽃을 건네고 그림을 그리는 포즈도 그렸습니다',
       body: ['일러스트레이터 원본에서 꽃을 든 마에로와 팔레트를 든 마에로를 그대로 옮겼습니다.'],
       images: [i('pose-flower', 1293, 1124, '꽃을 든 마에로와 삐삐로'), i('pose-painter', 1120, 974, '붓과 팔레트를 든 마에로')],
@@ -99,6 +101,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Key Takeaway',
       title: '축제는 8일이지만 마에로는 365일이라는 문장으로 맺었습니다',
       images: [s(24)],
       cols: 1,

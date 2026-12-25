@@ -46,6 +46,7 @@ export default {
     {
       type: 'split',
       bg: 'alt',
+      kicker: 'Main',
       title: nb('받고 있는 신청서를 첫 화면 맨 위에 둡니다'),
       body: [
         nb('26-1 시상식과 종강 총회 접수처럼 진행 중인 신청서에는 신청 중 표시를 붙였습니다.'),
@@ -72,6 +73,7 @@ export default {
     {
       type: 'gallery',
       full: true,
+      kicker: 'Desktop',
       title: nb('컴퓨터에서도 같은 순서의 한 줄 목록입니다'),
       body: [nb('넓은 화면에서도 가운데 한 열에 링크를 쌓아 휴대폰과 같은 순서로 읽힙니다.')],
       images: [v('dtour', '컴퓨터 화면, 공개 사이트 녹화', 1920, 1200)],

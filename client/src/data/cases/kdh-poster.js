@@ -54,6 +54,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Structure',
       title: '발표에서는 배경과 캐릭터, 오브제로 나눠 풀었습니다',
       body: ['팀 발표 자료의 포스터 분석 장에 포스터 속 상징을 세 칸으로 정리해 실었습니다.'],
       images: [i('s44', 2290, 2160, '발표 자료 44쪽 포스터 분석')],
@@ -61,6 +62,7 @@ export default {
     },
     {
       type: 'split',
+      kicker: 'Character',
       title: '루미 캐릭터 디자인에 AI를 썼습니다',
       body: ['Google Gemini로 다듬은 루미를 화면 가운데에 세우고 노란 오드아이와 얼굴의 균열 무늬로 내면의 악마를 드러냈습니다.'],
       media: { photo: i('face', 1700, 1300, '') },
@@ -69,14 +71,14 @@ export default {
       type: 'split',
       side: 'r',
       bg: 'alt',
-      kicker: '캐릭터: 분열된 정체성',
+      kicker: 'Costume',
       title: '의상 한 벌을 흰색과 검은색으로 나눴습니다',
       body: ['몸 가운데를 기준으로 흰 쪽과 검은 쪽을 이어 붙여 선과 악이 한 사람 안에 함께 있는 양면성을 그렸습니다.'],
       media: { photo: i('outfit', 2400, 1800, '') },
     },
     {
       type: 'split',
-      kicker: '오브제: 깨진 나전칠기',
+      kicker: 'Object',
       title: '가슴에는 깨진 나전칠기 장식을 달았습니다',
       body: ['균열이 간 나전칠기 사이로 빛이 새어 나오게 해 깨진 자리에서도 남는 본래의 모습을 표현했습니다.'],
       media: { photo: i('brooch', 1050, 1050, '') },
@@ -84,13 +86,14 @@ export default {
     {
       type: 'split',
       side: 'r',
-      kicker: '배경: 무너진 왕좌',
+      kicker: 'Background',
       title: '배경을 대리석과 번개로 갈랐습니다',
       body: ['무너진 왕좌가 놓인 공간을 선을 뜻하는 대리석과 악을 뜻하는 번개로 나눠 루미의 혼란한 내면을 보여 줍니다.'],
       media: { photo: i('split-bg', 2400, 983, '') },
     },
     {
       type: 'gallery',
+      kicker: 'Layout',
       title: '위에는 한 줄 문구, 아래에는 공개 정보를 뒀습니다',
       body: ['맨 위에 내면의 악마와 싸운다를 가는 글씨로 적고 맨 아래에 공개 플랫폼과 날짜, QR 코드를 한 줄로 모았습니다.'],
       images: [i('tagline', 2400, 377, '포스터 맨 위 문구'), i('release', 2400, 340, '포스터 맨 아래 공개 정보')],

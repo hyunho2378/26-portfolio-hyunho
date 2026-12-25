@@ -45,6 +45,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Layout',
       title: '위에는 날짜를 두고 아래에는 전시 이름을 크게 놓았습니다',
       body: ['06.02와 06.04 사이를 가는 선으로 잇고 아래쪽에 DAH EXHIBITION을 노란 글자로 두 줄에 걸쳐 놓았습니다.'],
       images: [i('full', 1697, 2400, '공모전 제출본, A2')],
@@ -52,6 +53,7 @@ export default {
     },
     {
       type: 'split',
+      kicker: 'Key Visual',
       title: '부모와 아이만 손을 잡고 반대로 걷습니다',
       body: ['보행자 8명이 같은 쪽으로 흐르는 횡단보도에서 두 사람만 어떤 기기도 거치지 않고 서로의 손을 잡은 채 흐름을 거슬러 걷습니다.'],
       media: { photo: i('hands', 1550, 1600, '') },
@@ -59,6 +61,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Crowd',
       title: '군중은 검은 코트에 휴대폰을 들었습니다',
       body: ['보행자 8명 모두 검은 단색 코트를 입고 휴대폰이나 헤드셋에 매여 있어 알고리즘이 요구하는 비슷함에 흡수된 도시를 보여 줍니다.'],
       media: { photo: i('walker', 1429, 1482, '휴대폰을 보며 걷는 보행자') },
@@ -66,12 +69,14 @@ export default {
     {
       type: 'split',
       bg: 'alt',
+      kicker: 'Color',
       title: '노란색은 신호색이자 어린이 보호색입니다',
       body: ['노란색은 도로 표지와 디지털 화면의 표준 신호색이면서 스쿨버스와 어린이 보호구역의 색이어서 두 사람의 옷과 전시 글자에만 썼습니다.'],
       media: { photo: i('yellow', 2400, 1026, '') },
     },
     {
       type: 'gallery',
+      kicker: 'Exploration',
       title: '일러스트레이터 대지 4개에서 글자 배치를 골랐습니다',
       body: ['대지 1과 2는 제목만 두었고 대지 3과 4는 제목을 키운 뒤 아래에 2026-1 디지털인문예술전공 프로젝트 전시회 한 줄을 더했습니다.'],
       images: [ab(1, '대지 1'), ab(2, '대지 2'), ab(3, '대지 3'), ab(4, '대지 4')],
@@ -81,12 +86,14 @@ export default {
       type: 'split',
       side: 'r',
       bg: 'deep',
+      kicker: 'Exploration',
       title: '다른 시안에서는 지운 단어로 실수를 남겼습니다',
       body: ['콘크리트 바탕에 정밀과 효율 같은 영단어 4개를 빨간 선으로 지우고 MISTAKES만 남긴 시안도 함께 만들었습니다.'],
       media: { photo: i('mistakes', 1323, 1871, '전시회포스터2.ai 대지 1') },
     },
     {
       type: 'split',
+      kicker: 'Process',
       title: '기획과 구도는 직접 정하고 베이스 사진만 생성했습니다',
       body: ['색과 배경 질감, 구도와 조리개, 셔터 속도는 AI 없이 정했고 생성한 베이스 사진을 포토샵과 일러스트레이터로 다듬었습니다.'],
       list: ['크기: A2, 420 × 594mm', '프롬프트 다듬기: Claude', '베이스 이미지: ChatGPT Image 2.0', '후보정: 포토샵과 일러스트레이터'],
@@ -95,6 +102,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Award',
       title: '최우수상을 받아 전시 공식 포스터가 됐습니다',
       body: ['디지털인문예술전공 운영위원회 LUCID가 연 전시회 포스터 공모전에서 최우수상을 받았습니다.'],
       media: { photo: i('award', 1600, 1946, '운영위원회 LUCID 수상작 발표 게시물') },
@@ -102,6 +110,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Website',
       title: '전시 웹사이트도 횡단보도 장면으로 열립니다',
       body: ['전시 이름은 제18회 디지털인문예술전공 프로젝트 전시회: Against the Flow로 정해졌고 웹사이트 첫 화면 배경에 포스터의 횡단보도 장면이 쓰였습니다.'],
       images: [{ src: '/case/against-the-flow-poster/v/site.webp', video: '/case/against-the-flow-poster/v/site.mp4', w: 1920, h: 1200, alt: '전시 웹사이트 첫 화면' }],

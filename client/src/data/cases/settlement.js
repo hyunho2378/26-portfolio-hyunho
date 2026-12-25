@@ -88,6 +88,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Dashboard',
       title: '찾은 금액과 환급 요청을 한 화면에서 봅니다',
       body: ['이번 달 찾은 금액과 월별 회수, 플랫폼별 정산 분석 결과를 모았고 환급 요청과 위험 고객 화면으로 바로 넘어갑니다.'],
       media: { photo: i('status-zoom', 1300, 1320, '이번 달 찾은 금액과 환급 요청 버튼') },
@@ -95,6 +96,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Desktop',
       title: '데스크톱에서는 환급 요청과 위험 고객까지 이어 봅니다',
       body: ['회수 현황 옆에 환급 요청 목록과 위험 고객 점수를 두었습니다.'],
       images: [s(10, '데스크톱 프로토타입')],
@@ -107,7 +109,7 @@ export default {
       kicker: 'Business Model',
       title: '회수에 성공했을 때만 수수료 15%를 받습니다',
       alt: '판매자가 환급을 조회하면 Return Hound가 플랫폼에 클레임을 내고, 회수한 돈의 85%를 판매자에게 돌려주는 흐름',
-      view: '0 0 1000 760',
+      view: '30 100 940 620',
       nodes: [
         { x: 120, y: 190, label: '판매자', at: 0 },
         { x: 500, y: 178, img: '/case/settlement/icons/logo.png', w: 290, h: 46, sub: '정산 파일 열람', subGap: 62, at: 1 },

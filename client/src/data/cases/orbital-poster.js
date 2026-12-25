@@ -41,6 +41,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: 'Key Visual',
       title: '하늘색 바탕 위에 고리 하나만 크게 놓았습니다',
       body: ['위에서 아래로 짙어지는 하늘색 바탕에 글자는 검정 하나로 맞췄고, 움직이는 포스터에서는 고리가 각도를 바꾸며 돕니다.'],
       images: [i('s-poster', 2400, 3395, 'A2 원본 포스터'), { src: '/case/orbital-poster/v/motion.webp', video: '/case/orbital-poster/v/motion.mp4', w: 800, h: 1132, alt: '움직이는 포스터' }],
@@ -49,6 +50,7 @@ export default {
     {
       type: 'split',
       bg: 'alt',
+      kicker: 'Detail',
       title: '고리 안에 빛줄기와 초록 입자를 넣었습니다',
       body: ['하얀 빛줄기와 초록 입자를 고리 속에 흩어 두어 유리 질감이 드러나게 했습니다.'],
       media: { photo: i('glass', 1540, 1973, '고리 확대') },
@@ -56,12 +58,14 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Detail',
       title: '가운데 구체 안에 지도 무늬를 넣었습니다',
       body: ['흰 선으로 그린 지도 무늬가 유리 구체 안에 떠 있습니다.'],
       media: { photo: i('sphere', 1060, 1260, '가운데 구체 확대') },
     },
     {
       type: 'gallery',
+      kicker: 'Information',
       title: '전시 날짜와 장소를 맨 위에 크게 두었습니다',
       body: ['12월 2일부터 4일까지 Campus Life Center에서 열리는 일정을 굵은 숫자로 적고 함께하는 기관 이름은 오른쪽에 작게 붙였습니다.'],
       images: [i('type-top', 2400, 606, '포스터 위쪽 일정')],
@@ -71,6 +75,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Typography',
       title: '전시 이름은 왼쪽 아래에 굵게 쌓았습니다',
       body: ['2025-2와 DAH EXHIBITION을 굵은 산세리프로 쌓고 전공 로고를 오른쪽 끝에 맞췄습니다.'],
       images: [i('s-title', 2400, 1291, '원본 PDF 아래쪽 전시 이름')],

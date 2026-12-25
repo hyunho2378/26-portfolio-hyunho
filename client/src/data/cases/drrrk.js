@@ -16,6 +16,7 @@ export default {
   id: 'drrrk',
   brand: '#30A6CB',
   theme: {
+    own: true, // 콘셉트가 따로 있는 작업이라 공통 글꼴과 배치를 쓰지 않는다
     page: '#000000', ink: '#F8F8F8', accent: '#36D2FF',
     alt: '#0E3A45', altInk: '#F8F8F8', altAccent: '#36D2FF',
     deep: '#121415', deepInk: '#F8F8F8', deepAccent: '#36D2FF',
@@ -89,7 +90,7 @@ export default {
       kicker: 'Scenario',
       title: '고민을 적으면 AI가 비슷한 방을 찾습니다',
       body: ['네이버 지식iN과 카페, 블로그에 남긴 질문과 한국어 표현을 AI가 읽고, 맞는 방이 없으면 혼자 드르륵으로 먼저 앉게 합니다.'],
-      media: { phone: v('rec-ask', '고민 입력부터 혼자 앉기까지, 실제 앱 녹화') },
+      media: { phone: { ...v('rec-ask', '고민 입력부터 혼자 앉기까지'), live: 'https://drrrk.vercel.app/?at=24' } },
     },
     {
       type: 'split',
@@ -102,7 +103,7 @@ export default {
       type: 'split',
       title: '현장 모드와 일반 모드를 오가며 이야기합니다',
       body: ['현장 모드에서는 편의점 앞 밤거리에 의자들이 둘러앉고, 일반 모드로 바꾸면 채팅 목록으로 대화를 읽습니다.'],
-      media: { phone: v('rec-room', '방 사용법과 모드 전환, 실제 앱 녹화') },
+      media: { phone: { ...v('rec-room', '방 사용법과 모드 전환'), live: 'https://drrrk.vercel.app/?at=29' } },
     },
     {
       type: 'gallery',
@@ -117,13 +118,13 @@ export default {
       side: 'r',
       title: '해가 뜨면 대화가 끝납니다',
       body: ['남은 시간을 해 뜨기까지로 보여 주고, 해가 떠오르는 영상과 함께 방이 닫힙니다.'],
-      media: { phone: v('rec-sunrise', '해 뜨기 1분 전부터 해 뜰 때까지, 실제 앱 녹화') },
+      media: { phone: { ...v('rec-sunrise', '해 뜨기 1분 전부터 해 뜰 때까지'), live: 'https://drrrk.vercel.app/?at=40' } },
     },
     {
       type: 'split',
       title: '나눈 이야기는 리포트로 남습니다',
       body: ['AI가 대화를 정리하고, 잘 들어준 의자의 엉따 온도가 오릅니다. 정해진 온도에 닿으면 새 의자가 열립니다.'],
-      media: { phone: v('rec-end', '대화 리포트와 엉따 온도, 실제 앱 녹화') },
+      media: { phone: { ...v('rec-end', '대화 리포트와 엉따 온도'), live: 'https://drrrk.vercel.app/?at=2' } },
     },
     {
       type: 'split',
@@ -131,13 +132,13 @@ export default {
       kicker: 'Expansion',
       title: '보던 클립에서 바로 드르륵에 앉습니다',
       body: ['네이버 클립 피드 사이에 드르륵 카드가 놓여, 보던 영상에서 바로 대화방으로 넘어갑니다.'],
-      media: { phone: v('rec-clip', '클립 피드, 실제 앱 녹화') },
+      media: { phone: { ...v('rec-clip', '클립 피드'), live: 'https://drrrk.vercel.app/?at=55' } },
     },
     {
       type: 'split',
       title: '사람이 없을 때는 AI 의자와 먼저 이야기합니다',
       body: ['혼자 먼저 앉아 고민을 털어놓다가 비슷한 고민의 사람이 나타나면 함께 드르륵으로 옮겨 앉습니다.'],
-      media: { phone: v('rec-solo', '혼자 드르륵, 실제 앱 녹화') },
+      media: { phone: { ...v('rec-solo', '혼자 드르륵'), live: 'https://drrrk.vercel.app/?at=41' } },
     },
     {
       type: 'gallery',

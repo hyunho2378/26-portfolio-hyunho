@@ -84,6 +84,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: 'Detail',
       title: '획 모서리마다 이슬 같은 물방울을 맺었습니다',
       images: [i('gi', 1704, 2005, '기 자 확대'), i('drop', 992, 1053, '래 자 획 위의 물방울')],
       cols: 2,

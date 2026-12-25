@@ -21,6 +21,7 @@ export default {
   id: 'vortex',
   brand: '#3C5E8B',
   theme: {
+    own: true, // 콘셉트가 따로 있는 작업이라 공통 글꼴과 배치를 쓰지 않는다
     page: '#101925', ink: '#FDFDFD', accent: '#35C8FF',
     alt: '#263E5F', altInk: '#FDFDFD', altAccent: '#35C8FF',
     deep: '#131E2C', deepInk: '#FDFDFD', deepAccent: '#35C8FF',

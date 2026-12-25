@@ -82,6 +82,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Strategy',
       title: '오프라인 자산을 디지털 진입로로 만들었습니다',
       body: ['명함에 네이버 QR을 넣어 매장 리뷰 페이지로 바로 잇고, 가격표에는 남성 시술과 최신 시술 이름을 정리해 넣었습니다.'],
       images: [s(7, '명함과 가격표 리뉴얼')],
@@ -106,6 +107,7 @@ export default {
     },
     {
       type: 'split',
+      kicker: 'Service',
       title: '사장님은 손님이 보여 준 이미지로 시술합니다',
       body: ['결과 화면에는 추천 시술 이미지와 설명이 뜨고, 이미지로 저장하거나 네이버 예약으로 바로 넘어갑니다.', '사장님은 최신 시술 이름을 몰라도 손님이 보여 준 사진으로 상담합니다.'],
       media: { phone: v('result', '추천 시술 결과 화면, 실제 서비스 녹화') },
@@ -122,6 +124,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Result',
       title: '네이버 예약을 켠 지 12시간 만에 새 손님이 왔습니다',
       body: ['플레이스 유입은 3월 75회에서 5월 511회로 늘었고, 기존 단골을 빼면 0명이던 남성 손님이 생겼습니다. 2026년 5월 9일 사장님과 6개월 유지 보수 계약을 맺었습니다.'],
       images: [s(14, '활성화 뒤 지표')],
@@ -148,6 +151,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Key Takeaway',
       title: '사장님은 이제 사진 한 장으로 손님을 맞이합니다',
       images: [s(18, '맺음 장')],
       cols: 1,

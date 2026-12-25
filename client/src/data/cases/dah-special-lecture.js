@@ -85,6 +85,7 @@ export default {
       type: 'split',
       side: 'r',
       bg: 'alt',
+      kicker: 'Mobile',
       title: '휴대폰에서도 같은 순서로 내려 봅니다',
       body: ['좁은 화면에서는 사진과 제목이 위아래로 쌓이고 구획 순서는 그대로 이어집니다.'],
       media: { phone: i('m-home', 780, 1688, '') },

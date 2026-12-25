@@ -46,12 +46,14 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Intro',
       title: '노란 휘장이 그려진 뒤 첫 화면이 열립니다',
       body: ['DAH 휘장이 노란 선으로 그려지고 사진 위로 전시 제목이 떠오릅니다. 아래로 내리면 전시 소개와 오프라인 전시, 시상식 일정이 이어집니다.'],
       media: { screen: v('ex-home', '') },
     },
     {
       type: 'split',
+      kicker: 'Filter',
       title: '왼쪽에서 수업을 고르면 수업 작품만 남습니다',
       body: ['작품 목록 왼쪽에 수업 12개와 동아리, 자율 부문 이름을 두고 하나를 고르면 수업 소개 글과 작품이 함께 바뀝니다.'],
       media: { screen: v('ex-filter', '') },
@@ -61,6 +63,7 @@ export default {
       bg: 'deep',
       full: true,
       cols: 1,
+      kicker: 'Work Detail',
       title: '작품 화면에서 포스터를 보고 결과물을 엽니다',
       body: ['상세 화면에 수업 이름과 수상 표시를 달고, 작품이 앱이나 웹이면 바로 여는 단추를 붙였습니다.'],
       images: [i('detail-zoom', 2280, 1420, '작품 상세')],
@@ -69,6 +72,7 @@ export default {
       type: 'split',
       side: 'r',
       bg: 'alt',
+      kicker: 'Contest',
       title: '전공 공모전 3개를 한 메뉴에 모았습니다',
       body: ['신규 캐릭터 공모전과 장서표 디자인 공모전, 전시회 포스터 공모전을 같은 자리에서 엽니다.'],
       media: { screen: i('contest', ...D, '') },
@@ -76,6 +80,7 @@ export default {
     {
       type: 'band',
       tone: 'dark',
+      kicker: 'Mobile',
       title: '휴대폰에서는 수업 이름이 가로로 넘어갑니다',
       body: ['좁은 화면에서는 왼쪽 수업 목록을 위쪽 가로 줄로 옮기고 작품을 한 줄에 둘씩 놓았습니다.'],
       phones: [
@@ -88,6 +93,7 @@ export default {
     {
       type: 'gallery',
       cols: 1,
+      kicker: 'Awards',
       title: '수상작은 상 이름별로 묶었습니다',
       body: ['최우수상 아래에 우수상 작품을 모아 시상식이 끝난 뒤 결과를 한 화면에서 봅니다.'],
       images: [i('award', ...D, '수상작 화면')],

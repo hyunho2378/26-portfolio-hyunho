@@ -55,6 +55,7 @@ export default {
     },
     {
       type: 'voices',
+      kicker: 'Interview',
       title: '상인과 군청, 마을 대표가 같은 방향을 말했습니다',
       body: ['처음 안은 시장 옆에 새 건물을 짓는 계획이었고, 현장 인터뷰와 전문가 피드백을 들은 뒤 건축을 뺐습니다.'],
       quotes: [
@@ -75,6 +76,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Mascot',
       title: '자작나무에서 태어난 마스코트 통통이',
       body: ['이름은 원통과 소통을 합쳤습니다. 인제 자작나무 숲의 아기 나무가 시장으로 내려왔다는 설정입니다.'],
       images: [i('mascot-poses', 2400, 895, '통통이 동작 모음')],
@@ -92,6 +94,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: 'Main',
       title: '첫 화면은 새 상점과 장날 달력으로\u00a0시작합니다',
       body: ['달력을 넘겨 다음 달 장날을 보고, 아래로 내리면 통통이와 냇강마을 소개, 시장 위치가 이어집니다.'],
       images: [v('rec-home', '첫 화면, 배포 웹 1440 폭 녹화')],
@@ -100,6 +103,7 @@ export default {
     },
     {
       type: 'split',
+      kicker: 'Mobile',
       title: '휴대폰에서도 같은 순서로 시장을\u00a0둘러봅니다',
       body: ['좁은 화면에서는 소식 카드와 달력, 마스코트 소개가 한 줄로 이어집니다.'],
       media: { phone: v('rec-mhome', '첫 화면, 배포 웹 390 폭 녹화', 780, 1688) },
@@ -107,6 +111,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Stores',
       title: '새 점포 5곳의 운영 정보를 한 페이지에\u00a0정리했습니다',
       body: ['상점소개 화면은 점포마다 사진과 소개, 운영 시간과 연락처를 한 줄씩 보여 줍니다.'],
       media: { screen: v('rec-shops', '') },

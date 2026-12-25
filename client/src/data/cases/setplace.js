@@ -45,6 +45,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Background',
       title: '춘천 중소기업 첫 직장에는 청년이 받을 돈이 있습니다',
       body: ['장려금 참여 회사에 정규직으로 2년 다니면 최대 480만 원, 다른 혜택까지 합치면 최대 760만 원입니다.'],
       images: [s(3, '질문 장')],
@@ -81,12 +82,14 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Benefits',
       title: '혜택마다 조건과 신청 시점을 함께 보여 줍니다',
       body: ['지원 내용과 확인할 조건 옆에 고용24 공식 원문 링크와 최종 확인일을 붙였습니다.', '입사 후 6개월부터 24개월까지 6개월 간격으로 확인할 혜택을 정리했습니다.'],
       media: { phone: v('benefits', '내 혜택과 신청 일정, 실제 서비스 녹화') },
     },
     {
       type: 'split',
+      kicker: 'Checklist',
       title: '첫 출근 전 확인 목록을 하나씩 체크합니다',
       body: ['근무지 주변 지도에서 필요한 장소를 고르고, 출근 시간과 연락 방법을 비롯해 준비물과 서류, 출근 경로까지 확인합니다.'],
       media: { phone: v('near', '근무지 주변과 첫 출근 체크리스트, 실제 서비스 녹화') },
@@ -94,6 +97,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Company Data',
       title: '춘천시 공개 기업 기록 1,771건을 찾아봅니다',
       body: ['산업단지 입주기업과 제조업 공장, 건설업 현황을 지도와 목록으로 보고 공식 원문으로 넘어갑니다.'],
       media: { phone: v('map', '기업 지도와 공개 원문, 실제 서비스 녹화') },
@@ -101,6 +105,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Business Model',
       title: '회사는 장려금을 지키려고 신입 1명당 30만 원을 냅니다',
       body: ['청년은 무료로 쓰고 회사는 입사 1개월 뒤 결제합니다. 첫 신입은 무료이고 7개월 안에 혜택 신청이 0건이면 환불합니다.'],
       images: [s(14, '수익 구조'), s(15, '가격')],
@@ -118,6 +123,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Expansion',
       title: '강원에는 이미 청년이 받을 혜택이 있습니다',
       images: [s(20, '맺음 장')],
       cols: 1,

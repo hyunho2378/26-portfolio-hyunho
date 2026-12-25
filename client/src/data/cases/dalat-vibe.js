@@ -51,6 +51,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Background',
       title: nb('달랏은 서늘한 기후로 한국 여행자가 늘어나는 도시입니다'),
       body: [nb('덱 첫 장에서 Eternal Spring과 Rising Star, Experiential Hub로 달랏을 소개했습니다.')],
       images: [s(2)],
@@ -58,7 +59,7 @@ export default {
     },
     {
       type: 'gallery',
-      kicker: '02. BACKGROUND',
+      kicker: 'BACKGROUND',
       title: nb('하루 사이에 사계절이 지나가 여행 계획이 자주 틀어졌습니다'),
       body: [nb('날씨가 갑자기 바뀌고 인터넷에 정보가 적어 여행자는 날씨와 지도, 교통 앱을 오갔습니다.')],
       images: [s(3)],
@@ -68,6 +69,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Problem',
       title: nb('갑자기 비가 오면 여행자는 갈 곳을 찾지 못했습니다'),
       body: [nb('3일 일정 관광객과 오토바이 여행자를 인터뷰했고 날씨를 예측하지 못하는 불안이 공통으로 나왔습니다.')],
       images: [s(4)],
@@ -75,7 +77,7 @@ export default {
     },
     {
       type: 'gallery',
-      kicker: '04. PROBLEM DEFINE',
+      kicker: 'PROBLEM DEFINE',
       title: nb('결정 하나에 앱 두 개를 확인해야 했습니다'),
       body: [nb('지도 앱은 날씨를 반영하지 않고 날씨 앱은 장소를 알려 주지 않았습니다.')],
       images: [s(6)],
@@ -85,6 +87,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Recommendation',
       title: nb('비가 오면 실내 장소가 맨 위로 올라옵니다'),
       body: [nb('OpenWeather 날씨 정보를 받아 맑은 날에는 야외 명소를, 비가 오면 로컬 식당과 실내 공간을 먼저 보여 줍니다.')],
       media: { pair: [i('pdf-clear', ...M, '맑은 날'), i('pdf-rainy', ...M, '비 오는 날')], labels: ['맑은 날', '비 오는 날'] },
@@ -92,6 +95,7 @@ export default {
     {
       type: 'split',
       bg: 'deep',
+      kicker: 'Recommendation',
       title: nb('날씨에 맞는 장소부터 보여 줍니다'),
       body: [nb('Curation 화면은 지금 달랏 날씨를 읽고 장소마다 일치도를 붙여 높은 순서로 늘어놓습니다.')],
       media: { screen: v('recs') },
@@ -100,12 +104,14 @@ export default {
       type: 'split',
       side: 'r',
       bg: 'deep',
+      kicker: 'Weather',
       title: nb('날씨 화면은 오늘 입을 옷까지 알려 줍니다'),
       body: [nb('현재 기온 옆에 겉옷과 상의, 하의를 추천하고 아래로 내리면 요일별 예보와 야외 명소가 이어집니다.')],
       media: { screen: v('weather') },
     },
     {
       type: 'split',
+      kicker: 'Dining',
       title: nb('현지인이 가는 식당을 따로 모았습니다'),
       body: [nb('Dining 화면에는 반깐과 아보카도 아이스크림처럼 달랏 사람들이 실제로 먹는 가게가 모여 있습니다.')],
       media: { screen: v('dining') },
@@ -113,13 +119,14 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'AI Guide',
       title: nb('AI 가이드는 질문한 언어로 답합니다'),
       body: [nb('한국어로 비를 피할 곳을 물으면 24시간 여는 카페를 이유와 함께 한국어로 추천합니다.')],
       media: { phone: i('pdf-chat', ...M, '') },
     },
     {
       type: 'gallery',
-      kicker: '06. PROTOTYPE',
+      kicker: 'PROTOTYPE',
       title: nb('웹과 휴대폰에서 같은 주소로 엽니다'),
       body: [nb('발표장에서는 QR 코드를 띄워 청중이 휴대폰으로 바로 열어 보게 했습니다.')],
       images: [s(8)],
@@ -128,6 +135,7 @@ export default {
     {
       type: 'band',
       tone: 'dark',
+      kicker: 'Mobile',
       title: nb('휴대폰 화면에서도 같은 기능을 씁니다'),
       body: [nb('앱을 받지 않고 주소만 열면 됩니다.')],
       phones: [
@@ -139,13 +147,14 @@ export default {
     },
     {
       type: 'split',
+      kicker: 'Community',
       title: nb('여행자 후기를 내 언어로 바꿔 읽습니다'),
       body: [nb('후기마다 번역 단추가 있어 누르면 후기 글이 제자리에서 한국어로 바뀝니다.')],
       media: { pair: [i('t-before', ...M, '원문'), i('t-1', ...M, '한국어 번역')], labels: ['원문', '한국어 번역'] },
     },
     {
       type: 'gallery',
-      kicker: '07. EXPECTED IMPACT',
+      kicker: 'EXPECTED IMPACT',
       title: nb('숨은 로컬 가게로 여행자의 발길을 나눕니다'),
       body: [nb('덱에서는 경제와 사회, 문화와 정책 효과로 나눠 달랏에 남는 변화를 정리했습니다.')],
       images: [s(9)],

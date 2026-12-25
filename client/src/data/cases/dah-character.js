@@ -50,6 +50,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Main',
       title: nb('첫 화면은 큰 영문이 회색 단계로 내려옵니다'),
       body: [nb('DIGITAL ARTS & HUMANITIES 아래로 NEW CHARACTER CONTEST가 오른쪽 정렬로 이어지고, 내려가면 전시 소개와 시상, 만든 사람이 나옵니다.')],
       media: { screen: v('ch-home', '') },
@@ -57,6 +58,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Contest',
       title: nb('공모 포스터로 3월 23일부터 출품작을 받았습니다'),
       body: [nb('포스터에 접수와 투표 기간, 시상 내역을 적었고 출품작 9점은 사이트에 번호 순서로 펼쳤습니다.')],
       images: [i('contest-poster', 2000, 1838, '공모 포스터 윗부분')],
@@ -67,6 +69,7 @@ export default {
       bg: 'deep',
       full: true,
       cols: 1,
+      kicker: 'Works',
       title: nb('작품 카드를 누르면 시안과 콘셉트가 열립니다'),
       body: [nb('작품 페이지에서 캐릭터 이름과 소개를 읽고 카드를 누르면 상세가 열립니다. 메뉴의 Award로 넘어가면 1등부터 3등까지 수상작이 놓입니다.')],
       images: [v('ch-content', '작품 목록과 상세, 수상 결과, 사이트 녹화')],
@@ -74,6 +77,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Work Detail',
       title: nb('상세 페이지에 시안과 개요, 콘셉트를 모았습니다'),
       body: [nb('출품자가 낸 시안 한 장을 크게 두고 캐릭터 개요와 콘셉트 글을 붙였습니다.')],
       media: { pair: [i('m-poster', ...M, ''), i('m-poster2', ...M, '')], labels: ['시안', '개요와 콘셉트'] },
@@ -81,6 +85,7 @@ export default {
     {
       type: 'split',
       bg: 'alt',
+      kicker: 'Awards',
       title: '투표가 끝나면 수상작 세 점을 공개합니다',
       body: [
         nb('심사 점수는 주전공 학생과 복수 전공 학생, 교수진의 투표 결과로만 매겼습니다(투표 100%).'),

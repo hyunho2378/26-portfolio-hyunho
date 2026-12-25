@@ -85,6 +85,7 @@ export default {
     },
     {
       type: 'voices',
+      kicker: 'Interview',
       title: '현장에서 만난 12명 중 미리 검색하고 온 사람은 없었습니다',
       body: ['2026년 10월 9일 황리단길 길거리 인터뷰와 운영사 인터뷰에서 들은 말입니다.'],
       quotes: [
@@ -96,6 +97,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Solution',
       title: '골목의 우연에만 기대던 첫 만남을 시간여행 승강장으로\u00a0바꿉니다',
       body: ['외국인이 혼자 시작 순서를 알고 사장님은 개발자 없이 프레임과 가격을 바꾸는 매장을 목표로 했습니다.'],
       images: [s(19), s(20)],
@@ -128,6 +130,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: 'Guide',
       title: '방마다 소품과 포즈, 이용 순서를 미리\u00a0익힙니다',
       body: ['Rooms 화면은 레트로 방의 커튼과 나무 의자, 따라 할 포즈를 보여 줍니다. How to 화면은 찾아오기와 결제, 촬영과 인화를 사진으로 안내합니다.'],
       images: [v('rec-room', 'Rooms, 배포 웹 녹화'), v('rec-guide', 'How to, 배포 웹 녹화')],
@@ -136,6 +139,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: '3D Map',
       title: '3D 지도가 골목 입구까지 안내합니다',
       body: ['Visit 화면에서 주소를 복사하거나 구글맵과 네이버 플레이스로 바로 넘어가고, 지금 영업 중인지 시간 막대로 봅니다.'],
       media: { screen: v('rec-visit', '') },

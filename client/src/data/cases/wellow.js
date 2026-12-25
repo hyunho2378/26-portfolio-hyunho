@@ -69,6 +69,7 @@ export default {
     },
     {
       type: 'voices',
+      kicker: 'Interview',
       title: '앱을 지운 이유는 루틴의 압박이었습니다',
       body: ['보고서에 옮긴 인터뷰 원문입니다.'],
       quotes: [
@@ -86,6 +87,7 @@ export default {
     },
     {
       type: 'split',
+      kicker: 'AI Routine',
       title: '오늘 상태를 고르면 AI가 30분 루틴을 추천합니다',
       body: ['컨디션과 장소, 쓸 수 있는 시간을 고르면 러닝이나 사이클처럼 지금 바로 할 수 있는 운동 2개를 제안합니다.'],
       media: { pair: [i('check', ...P, ''), i('ai', 786, 1818, '')], labels: ['오늘 나의 상태', 'AI 추천 운동'] },
@@ -93,12 +95,14 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Map',
       title: '내 주변 공원과 코트를 지도에서 찾습니다',
       body: ['러닝과 배드민턴 같은 종목을 고르면 가까운 운동 장소와 다른 사용자의 짧은 후기가 함께 나옵니다.'],
       media: { pair: [i('near', ...P, ''), i('map', ...P, '')], labels: ['장소 목록', '지도'] },
     },
     {
       type: 'split',
+      kicker: 'Record',
       title: '연속 방문과 한 주 기록으로 꾸준함을 봅니다',
       body: ['홈에서 연속 방문 일수와 오늘 목표를 확인하고 통계 화면에서 한 주 활동과 스트레스 지수를 그래프로 봅니다.'],
       media: { pair: [i('home', 786, 1948, ''), i('stats', 786, 2086, '')], labels: ['홈', '이번 주 통계'] },
@@ -106,6 +110,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Onboarding',
       title: '온보딩은 이름과 몸 정보를 한 화면에 하나씩 묻습니다',
       body: ['피그마 UI 쪽 온보딩 구역을 그대로 내보냈습니다.'],
       images: [i('fig-onboarding', 2400, 2813, '')],
@@ -113,6 +118,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: 'Crew',
       title: '함께 운동할 크루와 기록을 나눕니다',
       body: ['커뮤니티에서 크루를 모으고 아카이브 달력에 남긴 운동 사진을 다시 봅니다.'],
       images: [

@@ -41,6 +41,7 @@ export default {
     {
       type: 'split',
       bg: 'alt',
+      kicker: 'Copy',
       title: nb('첫 줄에서 피부 너머의 마음 돌봄을 말합니다'),
       body: [nb('제목 「피부를 넘어, 마음까지 케어하다」 아래에 함께 브랜드를 만들 초기 멤버를 모집한다고 적었습니다.')],
       media: { photo: i('d-headline', 2400, 939, '제목과 부제') },
@@ -49,6 +50,7 @@ export default {
       type: 'split',
       bg: 'alt',
       side: 'r',
+      kicker: 'Key Visual',
       title: nb('잎 그림자가 드리운 피부로 자연광을 보여 줍니다'),
       body: [nb('자연광과 마른 잎 그림자, 리넨 옷감의 질감으로 아로마 세러피의 차분한 분위기를 냈습니다.')],
       media: { photo: i('d-light', 1848, 2400, '빛과 그림자 세부') },
@@ -79,6 +81,7 @@ export default {
       type: 'gallery',
       bg: 'alt',
       full: true,
+      kicker: 'Typography',
       title: nb('동아리 이름을 포스터 폭 가득 넣었습니다'),
       body: [nb('GLOW IN 로고타이프를 맨 아래에 흰색으로 크게 두었습니다.')],
       images: [i('d-logo', 2400, 458, '하단 로고타이프')],
@@ -86,6 +89,7 @@ export default {
     {
       type: 'gallery',
       full: true,
+      kicker: 'Logo',
       title: nb('로고 원본은 먹색과 장밋빛, 아이보리로 나뉩니다'),
       body: [nb('로고 원본 파일을 브랜드 사이트의 아이보리와 먹색, 포스터 갈색 판 위에 놓았습니다.')],
       images: [i('logo-plates', 2400, 1500, '로고 원본 3색')],

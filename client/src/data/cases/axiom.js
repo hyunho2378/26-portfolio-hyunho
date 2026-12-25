@@ -55,6 +55,7 @@ export default {
     },
     {
       type: 'voices',
+      kicker: 'Interview',
       title: '심층 인터뷰 원문',
       quotes: [
         ['진단은 받았는데 그다음에 뭘 해야 하는지 모르겠어.', '심층 인터뷰 참여자'],
@@ -73,6 +74,7 @@ export default {
     {
       type: 'gallery',
       full: true,
+      kicker: 'User Flow',
       title: '진단부터 구매까지 외부 링크 없이 이어집니다',
       body: ['기존 서비스는 결과를 본 뒤 사용자가 다시 검색해야 했고, AXIOM은 진단과 결과, 추천 제품을 한 흐름에 놓았습니다.'],
       images: [i('strategy-flow', ...D, 'AXIOM 진단 흐름')],
@@ -97,6 +99,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: 'Result',
       title: '분석이 끝나면 피부 코드 아래로 제품 5개가 이어집니다',
       body: ['마지막 질문에 답하면 피부 데이터를 모으는 나선이 돌고, 결과 화면의 추천 보기 단추를 누르면 추천 이유를 붙인 제품 카드로 내려갑니다.'],
       images: [v('result', '마지막 질문부터 추천 제품까지, 배포 서비스 녹화')],
@@ -121,6 +124,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Exhibition',
       title: '전시 패널은 검은 바탕에 연꽃 오브제 하나만 세웠습니다',
       body: ['제18회 프로젝트 전시회 패널에는 빛나는 연꽃 아래에 Axiom 로고와 영문 슬로건, 서비스와 프로젝트 웹사이트 QR을 두었습니다.'],
       media: { photo: i('panel-full', 1698, 2400, '전시 패널 원본') },

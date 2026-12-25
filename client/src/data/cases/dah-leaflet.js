@@ -45,6 +45,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: 'Copy',
       title: '표지 영단어 10개를 전공 이름 세 단어로 줄였습니다',
       body: ['리뉴얼 전 표지는 로고 2개와 CONSILIENCE부터 DESIGN까지 영단어 10개를 쌓았고, 리뉴얼 뒤에는 새 DAH 로고와 DIGITAL ARTS HUMANITIES만 남겼습니다.'],
       images: [i('before-front', 795, 1686, '리뉴얼 전 표지'), i('after-front', 795, 1686, '리뉴얼 후 표지')],
@@ -53,6 +54,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Renewal',
       title: '인재상 이름은 한국어로 바꿨습니다',
       body: ['Digital Savvy형 인문사회학도를 디지털 실무형 인재로 바꾸고 단 제목도 경계를 허무는 융합형 인재, Mediator로 고쳤습니다.'],
       images: [i('before-mediator', 1582, 792, '리뉴얼 전 인재상 칸'), i('after-mediator', 1582, 792, '리뉴얼 후 인재상 칸')],
@@ -60,6 +62,7 @@ export default {
     },
     {
       type: 'split',
+      kicker: 'Cover',
       title: '표지에는 로고와 영문 이름만 남겼습니다',
       body: ['검은 바탕에 유리 질감의 입체 도형을 놓고 전공 로고와 DIGITAL ARTS HUMANITIES를 올렸습니다.'],
       media: { photo: i('front', 1198, 2400, '') },
@@ -74,6 +77,7 @@ export default {
     },
     {
       type: 'split',
+      kicker: 'Graphic',
       title: '인재상마다 번호와 입체 도형을 붙였습니다',
       body: ['디지털 실무형 인재와 공감형 엔지니어, 미래 디자이너를 01부터 03까지 번호를 매기고 칸마다 다른 입체 도형을 붙였습니다.'],
       media: { photo: i('mediator', 2245, 2400, '') },
@@ -89,6 +93,7 @@ export default {
     },
     {
       type: 'split',
+      kicker: 'Print',
       title: '301 × 214mm 대지에 접는 자리를 표시했습니다',
       body: ['일러스트레이터 원본 대지는 301 × 214mm이고 빨간 세로선 2개가 3단 접지 자리를 표시합니다.'],
       list: ['대지: 301 × 214mm', '접지: 3단', '면: 바깥 면과 안쪽 면'],
@@ -96,6 +101,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: '2025 Edition',
       title: '2025년판을 펼친 바깥 면과 안쪽 면입니다',
       images: [
         i('outside', 2400, 1706, '리플릿 바깥 면'),

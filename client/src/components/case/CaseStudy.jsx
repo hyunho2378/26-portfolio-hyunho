@@ -6,6 +6,8 @@ import { Link } from 'react-router-dom'
 import { ChevronLeft, ArrowUpRight } from 'lucide-react'
 import { caseCss } from './caseCss.js'
 import FlowScene from './FlowScene.jsx'
+import LivePhone from './LivePhone.jsx'
+import slideCut from '../../data/slideCut.json'
 
 // 문법 1, 2: 화면 아래쪽에 닿으면 한 번 재생. 같은 때 들어온 묶음은 stagger 간격으로 차례로 켠다.
 function useReveal(stagger = 0, parallax = 0) {
@@ -53,7 +55,7 @@ function Vid({ i }) {
   return <video ref={ref} src={i.video} poster={i.src} width={i.w} height={i.h} muted loop playsInline preload="metadata" aria-label={i.alt || undefined} />
 }
 const Pic = ({ i }) => (i.video ? <Vid i={i} /> : <img src={i.src} width={i.w} height={i.h} alt={i.alt || ''} loading="lazy" decoding="async" />)
-const Phone = ({ i }) => <div className="v-phone"><Pic i={i} /></div>
+const Phone = ({ i }) => <div className="v-phone">{i.live ? <LivePhone i={i}><Pic i={i} /></LivePhone> : <Pic i={i} />}</div>
 const Body = ({ list = [] }) => list.map((p, k) => <p key={k} className="v-body"><N t={p} /></p>)
 const Txt = ({ b }) => (
   <>
@@ -118,6 +120,20 @@ const media = (m) => {
     </div>
   )
   return null
+}
+
+// 발표 장표(16:9, /s/ 폴더)만 모인 칸인지
+const isDeck = (b) => b.images.every((g) => /\/s\//.test(g.src) && !g.video && Math.abs(g.w / g.h - 16 / 9) < 0.02)
+
+// 섹션 바탕을 첫 장표 바탕색에 맞추고, 글자와 강조색은 그 위에서 대비 4.5를 넘는 색으로 고른다.
+const lum = (h) => { const [r, g, b] = [1, 3, 5].map((k) => { const v = parseInt(h.slice(k, k + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }); return 0.2126 * r + 0.7152 * g + 0.0722 * b }
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05) }
+const deckTone = (b, t) => {
+  const bg = slideCut[b.images[0].src]?.bg
+  if (!bg) return undefined
+  const pick = (list) => list.find((c) => /^#[0-9a-f]{6}$/i.test(c || '') && ratio(c, bg) >= 4.5)
+  const ink = pick([t.ink, t.altInk, t.deepInk]) || (ratio('#FFFFFF', bg) > ratio('#111111', bg) ? '#FFFFFF' : '#111111')
+  return { background: bg, color: ink, '--brand': pick([t.accent, t.deepAccent, t.altAccent, t.bandInk]) || ink }
 }
 
 const blocks = {
@@ -202,14 +218,24 @@ const blocks = {
       <List items={b.items} />
     </section>
   ),
-  gallery: (b) => (
+  gallery: (b, t) => (isDeck(b) ? (
+    <section className="v-sec v-decksec" style={deckTone(b, t)}>
+      {(b.title || b.lead || b.body) && <div className="v-pad rv rt"><Txt b={b} /></div>}
+      <div className="v-deck" data-free>
+        {b.images.map((g, k) => {
+          const c = k === 0 && b.title ? slideCut[g.src]?.cut || 0 : 0
+          return <figure key={k} className={c ? 'cut' : undefined} style={c ? { aspectRatio: `${g.w} / ${g.h - c}` } : undefined}><Pic i={g} /></figure>
+        })}
+      </div>
+    </section>
+  ) : (
     <section className="v-sec">
       {(b.title || b.lead || b.body) && <div className="v-pad rv rt"><Txt b={b} /></div>}
       <div className={`v-gal c${b.cols || 1}${b.full ? ' full' : ''}`} data-free>
         {b.images.map((g, k) => <figure key={k} className="rv rm"><Pic i={g} />{g.alt && <figcaption className="v-cap">{g.alt}</figcaption>}</figure>)}
       </div>
     </section>
-  ),
+  )),
   demo: (b) => (
     <section className="v-sec">
       {(b.title || b.lead || b.body) && <div className="v-pad rv rt"><Txt b={b} /></div>}
@@ -252,12 +278,12 @@ const faces = (f) => (f?.faces || []).map((x) => `@font-face{font-family:'${x.fa
 export default function CaseStudy({ data }) {
   const t = data.theme || {}
   const ref = useReveal(t.motion?.stagger ?? 120, t.motion?.parallax ?? 0)
-  useFonts(t.font)
+  useFonts(t.own ? t.font : undefined)
   return (
-    <div className="cv" ref={ref} data-tx={t.motion?.text || 'rise'} data-mx={t.motion?.media || 'rise'} data-dev={t.device || 'bezel'} data-flow={t.flow || 'stagger'} data-layout={t.layout || 'left'} data-glow={t.glow ? 'on' : 'off'}>
-      <style>{faces(t.font) + caseCss(data.brand, t)}</style>
+    <div className="cv" ref={ref} data-tx={t.motion?.text || 'rise'} data-mx={t.motion?.media || 'rise'} data-dev={t.device || 'bezel'} data-flow={t.flow || 'stagger'} data-layout={(t.own && t.layout) || 'left'} data-glow={t.glow ? 'on' : 'off'}>
+      <style>{(t.own ? faces(t.font) : '') + caseCss(data.brand, t)}</style>
       <nav className="v-top"><Link to="/"><ChevronLeft size={18} aria-hidden="true" />작업 목록</Link></nav>
-      <main>{data.blocks.map((b, k) => <div key={k} className={b.bg ? `v-bg-${b.bg}` : undefined}>{blocks[b.type](b)}</div>)}</main>
+      <main>{data.blocks.map((b, k) => <div key={k} className={b.bg && !(b.type === 'gallery' && isDeck(b)) ? `v-bg-${b.bg}` : undefined}>{blocks[b.type](b, { ...t, accent: t.accent || data.brand })}</div>)}</main>
     </div>
   )
 }

@@ -116,6 +116,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'User Test',
       title: '외국인 여행자 23명이 대본 없이 써 봤습니다',
       body: ['미국과 태국, 독일 등 5개국 여행자가 구글 계정으로 들어와 배포된 서비스를 자유롭게 쓰고 의견을 남겼습니다.'],
       images: [s(11)],
@@ -141,6 +142,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Key Message',
       title: 'GTS, not GPS라는 문장으로 발표를 맺었습니다',
       images: [s(17)],
       cols: 1,

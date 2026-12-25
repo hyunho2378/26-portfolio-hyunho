@@ -40,6 +40,7 @@ export default {
     },
     {
       type: 'split',
+      kicker: 'Overview',
       title: '앱 소개 장은 칸을 넷으로 나눴습니다',
       body: ['소수 대화와 읽음 부담 없는 느낌, 프라이빗 구성, 기념하고 싶은 순간을 칸마다 적었습니다.'],
       media: { photo: c(2, '앱 소개') },
@@ -47,6 +48,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Feature',
       title: '기능 장마다 앱 화면과 장점 세 줄을 붙였습니다',
       body: ['왼쪽에 실제 앱 화면을 두고 오른쪽에 기능 이름과 장점 세 줄을 두었습니다.'],
       images: [c(3, '핑'), c(4, '같이 여는 타임캡슐')],
@@ -54,6 +56,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: '3D Object',
       title: '기능마다 3D 오브제를 하나씩 띄웠습니다',
       body: ['뿅 메시지에는 구름 고리를, 멈블박스에는 열린 선물 상자를 올렸습니다.'],
       images: [c(5, '뿅 메시지'), c(6, '멈블박스')],
@@ -63,12 +66,14 @@ export default {
       type: 'split',
       side: 'r',
       bg: 'alt',
+      kicker: 'Profile',
       title: '프로필 장은 이모티콘으로 기분을 보여 줍니다',
       body: ['상태 문구와 이모티콘 17종으로 오늘의 무드를 고르는 화면을 담았습니다.'],
       media: { photo: c(7, '오늘의 무드') },
     },
     {
       type: 'split',
+      kicker: 'Closing',
       title: '마지막 장은 한 문장과 로고만 남겼습니다',
       body: ['앞 장의 화면과 설명을 모두 걷어 내고 오늘, 누구에게 보낼까요라는 문장 하나로 끝냅니다.'],
       media: { photo: c(8, '마지막 장') },

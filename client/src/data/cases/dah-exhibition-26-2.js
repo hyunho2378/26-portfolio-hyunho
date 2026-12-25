@@ -50,6 +50,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Key Visual',
       title: '포스터의 하늘과 옥상을 사이트로 옮겼습니다',
       body: ['포스터 하늘의 청록과 구름의 살구색, 별의 금색을 화면 색으로 쓰고 소개 페이지에 원본 포스터를 실었습니다.'],
       images: [i('poster', 1400, 1980, '전시 포스터 원본'), i('about', ...D, '소개 페이지')],
@@ -58,6 +59,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Works',
       title: 'WORKS로 가면 구름이 걷히고 밤이 됩니다',
       body: ['밤에 내려다본 도시 불빛 13곳에 과목 이름을 달았고, 불빛을 누르면 카메라가 고른 지역으로 내려가 과목 작품이 놓입니다.'],
       images: [v('d2-works', '첫 화면에서 작품 상세까지, 사이트 녹화')],
@@ -67,6 +69,7 @@ export default {
     {
       type: 'split',
       bg: 'deep',
+      kicker: 'Data Visual',
       title: '작품이 많은 과목일수록 불빛이 넓게 퍼집니다',
       body: ['수업과 동아리, 자율 부문을 불빛 하나에 하나씩 놓았습니다.'],
       media: { screen: i('works-crop', 1920, 885, '') },
@@ -74,6 +77,7 @@ export default {
     {
       type: 'band',
       tone: 'dark',
+      kicker: 'Mobile',
       title: '휴대폰에서는 도시를 세로로 세웁니다',
       body: ['좁은 화면에서는 도시 사진을 90도 돌려세우고 과목 작품을 한 줄에 둘씩 놓았습니다.'],
       phones: [
@@ -85,6 +89,7 @@ export default {
     },
     {
       type: 'over',
+      kicker: 'Guide',
       title: '시상과 관람 안내를 따로 나눴습니다',
       body: ['AWARDS에서 최우수상과 우수상 작품을 보고 VISIT에서 기간과 장소, 지도를 확인합니다.'],
       screens: [i('awards', ...D, '시상'), i('visit', ...D, '관람 안내')],

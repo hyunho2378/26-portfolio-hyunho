@@ -47,6 +47,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Outside',
       title: '바깥 면은 소개와 연락처, 표지로 나눴습니다',
       images: [i('orig-out', ...F, '펼친 바깥 면 원본')],
       cols: 1,
@@ -54,6 +55,7 @@ export default {
     },
     {
       type: 'split',
+      kicker: 'Cover',
       title: '표지는 영문 이름을 크게 깔았습니다',
       body: ['영문 이름 Gangwon Design Lab을 큰 글자로 깔고 한글 이름 강원디자인랩을 위에 올렸습니다.'],
       media: { photo: i('crop-cover', 940, 2000, '표지') },
@@ -61,12 +63,14 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'CI',
       title: '소개 면에 CI 규정을 줄여 넣었습니다',
       body: ['워드마크와 로고타이프, 시그니처를 한 상자에 담고 서체 이름을 아래에 적었습니다.'],
       media: { photo: i('crop-ci', 1478, 1091, '플랫폼 상징 상자') },
     },
     {
       type: 'split',
+      kicker: 'Mascot',
       title: '서포터즈 모집 칸에 마스코트를 세웠습니다',
       body: ['모집 대상은 강원 지역에 사는 만 15세 이상 29세 이하 청년입니다.'],
       media: { photo: i('crop-mascot', 1478, 757, '서포터즈 모집 칸') },
@@ -74,6 +78,7 @@ export default {
     // 최종 원본: 안쪽 면
     {
       type: 'gallery',
+      kicker: 'Inside',
       title: '안쪽 면은 통합 이용 서비스를 소개합니다',
       images: [i('orig-in', ...F, '펼친 안쪽 면 원본')],
       cols: 1,
@@ -83,6 +88,7 @@ export default {
       type: 'gallery',
       bg: 'alt',
       icon: '/case/gangwon-design-platform/icons/ai-eyes.svg',
+      kicker: 'Detail',
       title: '강의 분야 표와 이용 방법을 크게 봅니다',
       body: [
         '강의 분야는 일반과 직장교육, 인공지능을 포함한 6개로 나눴습니다.',
@@ -97,6 +103,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Panel',
       title: '전람회 판넬에 지정 색과 인쇄 시안을 모았습니다',
       body: ['밝은 보라 #625EA8과 짙은 보라 #45499C 두 색으로 표지 바탕과 표의 머리 칸을 칠했고, 접은 모습과 펼친 모습을 판넬 아래쪽에 나란히 놓았습니다.'],
       images: [i('panel-mock', 2400, 2398, '전람회 판넬 아래쪽 원본')],

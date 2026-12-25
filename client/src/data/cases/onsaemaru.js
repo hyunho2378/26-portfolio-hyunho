@@ -45,6 +45,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Background',
       title: '고령화는 높고, 교육 거점은 멉니다',
       body: [
         '키오스크는 늘었는데 기기마다 화면이 달라 배운 내용이 남지 않습니다. 같은 기능이 교육용 앱에서는 "지우기", 동해시청 무인민원기에서는 "정정"으로 적혀 있습니다.',
@@ -56,6 +57,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Interview',
       title: '교육 현장에서 두 목소리를 들었습니다',
       body: ['복지관 예산 팀장을 면담하고 동해 배움터 강사 7~8명을 인터뷰했습니다.'],
       list: [
@@ -75,6 +77,7 @@ export default {
     },
     {
       type: 'split',
+      kicker: 'Service',
       title: '멈춘 시간이 길수록 도움이\u00a0커집니다',
       body: [
         '입력이 15초 멈추면 화면 힌트가 뜨고 25초에는 다음 행동만 안내합니다. 35초가 지나면 강사 화면에 이름이\u00a0뜹니다.',
@@ -85,6 +88,7 @@ export default {
     {
       type: 'split',
       side: 'r',
+      kicker: 'Dashboard',
       title: '막힌 참가자만 강사 화면에 붉게 뜹니다',
       body: ['단계별 도움이 먼저 걸러 주기 때문에 강사 2명이 15명을 봅니다.'],
       media: { photo: i('dash-zoom', 1206, 1127, '강사 화면') },
@@ -92,6 +96,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Prototype',
       title: '참가자와 강사, 담당자 세 화면을 개발했습니다',
       body: ['참가자는 화면에 따라 스스로 실습하고 강사는 전원의 진행 상황을 한 화면에서 보며, 담당자 화면에는 누가 언제 어떤 활동을 했는지 기록이 남습니다.'],
       images: [s(6, '세 화면')],
@@ -120,6 +125,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Partnership',
       title: '강원에는 이미 복지관과 상인회가 있습니다',
       body: ['온새마루는 복지관과 상인회 곁에 설 사람을 지역 대학에서 길러 보냅니다.'],
       images: [s(12, '맺음 장')],

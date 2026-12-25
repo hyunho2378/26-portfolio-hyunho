@@ -50,6 +50,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: 'Structure',
       title: '발표 차례 일곱 꼭지가 지면의 단 제목이 됐습니다',
       body: ['주제 선정 이유부터 종합적 해석과 결론까지 여섯 단을 포스터에 그대로 옮기고 마지막 꼭지에서 포스터를 소개했습니다.'],
       images: [s(2, '발표 차례')],
@@ -59,6 +60,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Satire',
       title: '풍자는 사회 문제를 비추는 양날의 검입니다',
       body: ['권력과 위선을 비판하는 도구가 되기도 하고 특정 계층과 성별을 희화화하면 편견을 다시 만든다는 두 측면을 나란히 놓았습니다.'],
       images: [s(4, '디지털 풍자 콘텐츠의 영향력'), s(5, '사회적 파장과 접근성')],
@@ -66,6 +68,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: 'Layout',
       title: '포스터는 신문처럼 제목 띠와 단으로 나눴습니다',
       body: ['회색 제목 띠 아래에 주제 선정 이유와 콘텐츠 설명을 단으로 나눠 글이 많은 분석을 한 면에 담았습니다.'],
       images: [i('grid-top', 2400, 740, '지면 위쪽 두 단')],
@@ -73,6 +76,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: 'Case Study',
       title: '대치동 도치맘 영상을 거울 치료 콘텐츠로 읽었습니다',
       body: ['극단적인 교육열과 명품 소비, 영어 남용을 과장한 장면이 한국 중산층 문화의 아이러니를 보여 준다고 정리했습니다.'],
       images: [s(7, '풍자로 보는 한국 사회의 단면')],
@@ -82,6 +86,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Analysis',
       title: '짧은 유행어와 빠른 편집이 시청자를 끌어들입니다',
       body: ['밈화 전략과 시청자의 능동적 참여를 묶고, 대치맘 콘텐츠가 가능한 부모라는 환상을 다시 만든다는 비판을 덧붙였습니다.'],
       images: [s(9, '시청자를 어떻게 끌어들이는가'), s(10, '대치맘 집중 분석')],
@@ -90,6 +95,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Criticism',
       title: '비판 시각은 선을 두른 단에 묶었습니다',
       body: ['풍자와 조롱을 가르는 기준과 우리가 던져야 할 질문을 오른쪽 단에 모아 다른 분석과 구분했습니다.'],
       images: [i('critique', 1869, 2341, '비판 시각 단'), i('conclusion', 1904, 1553, '종합적 해석과 결론 단')],
@@ -97,6 +103,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: 'Analysis',
       title: '사교육과 계층, 권위를 웃음으로 해체합니다',
       body: ['현실 풍자가 공감과 해방으로 이어지고 과장된 연출이 현실을 비추는 거울이 되는 흐름을 정리했습니다.'],
       images: [s(12, '유머라는 이름의 세상 읽기')],
@@ -106,6 +113,7 @@ export default {
     {
       type: 'gallery',
       bg: 'deep',
+      kicker: 'Analysis',
       title: '풍자와 조롱 사이의 경계를 따로 짚었습니다',
       body: ['구조 비판에 공감이 더해지면 풍자이고, 외형 과장과 개인 희화화에 그치면 조롱이라는 기준을 세웠습니다.'],
       images: [s(14, '대치맘 패러디 논란'), s(15, '혐오 재현 논란')],
@@ -113,6 +121,7 @@ export default {
     },
     {
       type: 'gallery',
+      kicker: 'Conclusion',
       title: '결론은 비판적 시청자의 자세로 맺었습니다',
       body: ['풍자 콘텐츠를 보는 사람에게 미디어 리터러시를, 만드는 사람에게 사회적 책임 의식을 요구했습니다.'],
       images: [s(18, '풍자 콘텐츠와 시청자의 자세')],
@@ -122,6 +131,7 @@ export default {
     {
       type: 'gallery',
       bg: 'alt',
+      kicker: 'Poster',
       title: '지면 오른쪽 아래에 홍보 포스터를 실었습니다',
       body: ['풍자? 조롱?이라는 문구를 내건 포스터로 분석 지면과 다른 톤의 볼거리를 더했습니다.'],
       images: [i('poster', 1654, 2400, '포스터 전체'), i('inner-poster', 1303, 1979, '지면 속 홍보 포스터')],

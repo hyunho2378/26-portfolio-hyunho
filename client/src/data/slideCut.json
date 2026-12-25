@@ -1,0 +1,928 @@
+{
+ "/case/dalat-vibe/s/s02.webp": {
+  "bg": "#ffffff",
+  "cut": 119
+ },
+ "/case/dalat-vibe/s/s03.webp": {
+  "bg": "#1b4589",
+  "cut": 119
+ },
+ "/case/dalat-vibe/s/s04.webp": {
+  "bg": "#ffffff",
+  "cut": 119
+ },
+ "/case/dalat-vibe/s/s06.webp": {
+  "bg": "#1b4589",
+  "cut": 208
+ },
+ "/case/dalat-vibe/s/s08.webp": {
+  "bg": "#1b4589",
+  "cut": 119
+ },
+ "/case/dalat-vibe/s/s09.webp": {
+  "bg": "#1b4589",
+  "cut": 131
+ },
+ "/case/dalat-vibe/s/s10.webp": {
+  "bg": "#1b4589"
+ },
+ "/case/donghae-sai/s/s02.webp": {
+  "bg": "#ffffff",
+  "cut": 233
+ },
+ "/case/donghae-sai/s/s05.webp": {
+  "bg": "#ffffff",
+  "cut": 236
+ },
+ "/case/donghae-sai/s/s06.webp": {
+  "bg": "#ffffff",
+  "cut": 213
+ },
+ "/case/donghae-sai/s/s07.webp": {
+  "bg": "#ffffff",
+  "cut": 204
+ },
+ "/case/donghae-sai/s/s08.webp": {
+  "bg": "#ffffff",
+  "cut": 204
+ },
+ "/case/donghae-sai/s/s10.webp": {
+  "bg": "#ffffff",
+  "cut": 243
+ },
+ "/case/donghae-sai/s/s12.webp": {
+  "bg": "#ffffff",
+  "cut": 289
+ },
+ "/case/donghae-sai/s/s13.webp": {
+  "bg": "#ffffff",
+  "cut": 216
+ },
+ "/case/donghae-sai/s/s16.webp": {
+  "bg": "#ffffff",
+  "cut": 233
+ },
+ "/case/donghae-sai/s/s18.webp": {
+  "bg": "#ffffff",
+  "cut": 256
+ },
+ "/case/donghae-sai/s/s19.webp": {
+  "bg": "#ffffff",
+  "cut": 206
+ },
+ "/case/donghae-sai/s/s21.webp": {
+  "bg": "#ffffff",
+  "cut": 260
+ },
+ "/case/donghae-sai/s/s22.webp": {
+  "bg": "#ffffff",
+  "cut": 226
+ },
+ "/case/donghae-sai/s/s23.webp": {
+  "bg": "#ffffff",
+  "cut": 334
+ },
+ "/case/donghae-sai/s/s24.webp": {
+  "bg": "#ffffff",
+  "cut": 224
+ },
+ "/case/donghae-sai/s/s25.webp": {
+  "bg": "#ffffff",
+  "cut": 162
+ },
+ "/case/donghae-sai/s/s28.webp": {
+  "bg": "#ffffff",
+  "cut": 307
+ },
+ "/case/donghae-sai/s/s29.webp": {
+  "bg": "#ffffff",
+  "cut": 239
+ },
+ "/case/donghae-sai/s/s33.webp": {
+  "bg": "#ffffff",
+  "cut": 225
+ },
+ "/case/donghae-sai/s/s35.webp": {
+  "bg": "#ffffff",
+  "cut": 246
+ },
+ "/case/donghae-sai/s/s39.webp": {
+  "bg": "#242426",
+  "cut": 314
+ },
+ "/case/gangneung-pay/s/s01.webp": {
+  "bg": "#ffffff"
+ },
+ "/case/gangneung-pay/s/s02.webp": {
+  "bg": "#ffffff",
+  "cut": 146
+ },
+ "/case/gangneung-pay/s/s03.webp": {
+  "bg": "#ffffff",
+  "cut": 146
+ },
+ "/case/gangneung-pay/s/s04.webp": {
+  "bg": "#ffffff",
+  "cut": 244
+ },
+ "/case/gangneung-pay/s/s05.webp": {
+  "bg": "#ffffff"
+ },
+ "/case/gangneung-pay/s/s06.webp": {
+  "bg": "#ffffff",
+  "cut": 172
+ },
+ "/case/gangneung-pay/s/s07.webp": {
+  "bg": "#ffffff",
+  "cut": 146
+ },
+ "/case/gangneung-pay/s/s08.webp": {
+  "bg": "#ffffff"
+ },
+ "/case/gangneung-pay/s/s09.webp": {
+  "bg": "#ffffff",
+  "cut": 162
+ },
+ "/case/gangneung-pay/s/s11.webp": {
+  "bg": "#ffffff",
+  "cut": 173
+ },
+ "/case/gangneung-pay/s/s12.webp": {
+  "bg": "#ffffff"
+ },
+ "/case/gangneung-pay/s/s13.webp": {
+  "bg": "#ffffff"
+ },
+ "/case/gangneung-pay/s/s15.webp": {
+  "bg": "#ffffff",
+  "cut": 213
+ },
+ "/case/gangneung-pay/s/s17.webp": {
+  "bg": "#ffffff",
+  "cut": 146
+ },
+ "/case/gangneung-pay/s/s18.webp": {
+  "bg": "#ffffff",
+  "cut": 197
+ },
+ "/case/gangneung-pay/s/s19.webp": {
+  "bg": "#ffffff"
+ },
+ "/case/gangneung-pay/s/s20.webp": {
+  "bg": "#ffffff",
+  "cut": 146
+ },
+ "/case/gangneung-pay/s/s21.webp": {
+  "bg": "#ffffff"
+ },
+ "/case/gts/s/s02.webp": {
+  "bg": "#ffffff",
+  "cut": 286
+ },
+ "/case/gts/s/s03.webp": {
+  "bg": "#ffffff",
+  "cut": 181
+ },
+ "/case/gts/s/s04.webp": {
+  "bg": "#ffffff",
+  "cut": 266
+ },
+ "/case/gts/s/s05.webp": {
+  "bg": "#ffffff",
+  "cut": 294
+ },
+ "/case/gts/s/s07.webp": {
+  "bg": "#ffffff",
+  "cut": 232
+ },
+ "/case/gts/s/s08.webp": {
+  "bg": "#ffffff",
+  "cut": 215
+ },
+ "/case/gts/s/s10.webp": {
+  "bg": "#ffffff",
+  "cut": 212
+ },
+ "/case/gts/s/s11.webp": {
+  "bg": "#141316",
+  "cut": 170
+ },
+ "/case/gts/s/s12.webp": {
+  "bg": "#141316",
+  "cut": 226
+ },
+ "/case/gts/s/s15.webp": {
+  "bg": "#ffffff",
+  "cut": 190
+ },
+ "/case/gts/s/s17.webp": {
+  "bg": "#141316",
+  "cut": 340
+ },
+ "/case/hotissue-infographic/s/s02.webp": {
+  "bg": "#f6f6f6"
+ },
+ "/case/hotissue-infographic/s/s04.webp": {
+  "bg": "#f6f6f6"
+ },
+ "/case/hotissue-infographic/s/s05.webp": {
+  "bg": "#f6f6f6"
+ },
+ "/case/hotissue-infographic/s/s07.webp": {
+  "bg": "#f6f6f6"
+ },
+ "/case/hotissue-infographic/s/s09.webp": {
+  "bg": "#f6f6f6"
+ },
+ "/case/hotissue-infographic/s/s10.webp": {
+  "bg": "#f6f6f6"
+ },
+ "/case/hotissue-infographic/s/s12.webp": {
+  "bg": "#f6f6f6"
+ },
+ "/case/hotissue-infographic/s/s14.webp": {
+  "bg": "#f6f6f6",
+  "cut": 136
+ },
+ "/case/hotissue-infographic/s/s15.webp": {
+  "bg": "#f6f6f6",
+  "cut": 136
+ },
+ "/case/hotissue-infographic/s/s18.webp": {
+  "bg": "#f6f6f6"
+ },
+ "/case/jeongseon-arirang/s/s02.webp": {
+  "bg": "#fafafa",
+  "cut": 265
+ },
+ "/case/jeongseon-arirang/s/s03.webp": {
+  "bg": "#ffffff",
+  "cut": 285
+ },
+ "/case/jeongseon-arirang/s/s05.webp": {
+  "bg": "#fefefe",
+  "cut": 246
+ },
+ "/case/jeongseon-arirang/s/s06.webp": {
+  "bg": "#fefefe",
+  "cut": 213
+ },
+ "/case/jeongseon-arirang/s/s07.webp": {
+  "bg": "#fafafa",
+  "cut": 180
+ },
+ "/case/jeongseon-arirang/s/s08.webp": {
+  "bg": "#ffffff",
+  "cut": 285
+ },
+ "/case/jeongseon-arirang/s/s10.webp": {
+  "bg": "#fefefe",
+  "cut": 152
+ },
+ "/case/jeongseon-arirang/s/s11.webp": {
+  "bg": "#1a1a1a",
+  "cut": 282
+ },
+ "/case/jeongseon-arirang/s/s12.webp": {
+  "bg": "#fefefe",
+  "cut": 266
+ },
+ "/case/jeongseon-arirang/s/s13.webp": {
+  "bg": "#ffffff",
+  "cut": 192
+ },
+ "/case/jeongseon-arirang/s/s14.webp": {
+  "bg": "#141316",
+  "cut": 156
+ },
+ "/case/jeongseon-arirang/s/s15.webp": {
+  "bg": "#fefefe",
+  "cut": 198
+ },
+ "/case/jeongseon-arirang/s/s18.webp": {
+  "bg": "#ffffff",
+  "cut": 146
+ },
+ "/case/jeongseon-arirang/s/s19.webp": {
+  "bg": "#ffffff",
+  "cut": 152
+ },
+ "/case/jeongseon-arirang/s/s22.webp": {
+  "bg": "#fefefe",
+  "cut": 292
+ },
+ "/case/jeongseon-arirang/s/s23.webp": {
+  "bg": "#ffffff",
+  "cut": 216
+ },
+ "/case/jeongseon-arirang/s/s24.webp": {
+  "bg": "#ffffff",
+  "cut": 208
+ },
+ "/case/jeongseon-arirang/s/s28.webp": {
+  "bg": "#141316",
+  "cut": 375
+ },
+ "/case/kcef-symposium/s/s02.webp": {
+  "bg": "#ffffff",
+  "cut": 166
+ },
+ "/case/kcef-symposium/s/s04.webp": {
+  "bg": "#ffffff",
+  "cut": 134
+ },
+ "/case/kcef-symposium/s/s07.webp": {
+  "bg": "#ffffff",
+  "cut": 164
+ },
+ "/case/kcef-symposium/s/s08.webp": {
+  "bg": "#ffffff",
+  "cut": 113
+ },
+ "/case/kcef-symposium/s/s09.webp": {
+  "bg": "#ffffff",
+  "cut": 183
+ },
+ "/case/kcef-symposium/s/s13.webp": {
+  "bg": "#ffffff",
+  "cut": 98
+ },
+ "/case/kcef-symposium/s/s14.webp": {
+  "bg": "#ffffff",
+  "cut": 98
+ },
+ "/case/kcef-symposium/s/s15.webp": {
+  "bg": "#111111"
+ },
+ "/case/kcef-symposium/s/s19.webp": {
+  "bg": "#ffffff",
+  "cut": 132
+ },
+ "/case/kcef-symposium/s/s20.webp": {
+  "bg": "#ffffff",
+  "cut": 98
+ },
+ "/case/kcef-symposium/s/s21.webp": {
+  "bg": "#111111"
+ },
+ "/case/kcef-symposium/s/s22.webp": {
+  "bg": "#ffffff"
+ },
+ "/case/kcef-symposium/s/s25.webp": {
+  "bg": "#141316",
+  "cut": 275
+ },
+ "/case/kcef-symposium/s/s28.webp": {
+  "bg": "#111111"
+ },
+ "/case/kcef-symposium/s/s29.webp": {
+  "bg": "#ffffff",
+  "cut": 139
+ },
+ "/case/kcef-symposium/s/s30.webp": {
+  "bg": "#111111",
+  "cut": 220
+ },
+ "/case/kcef-symposium/s/s32.webp": {
+  "bg": "#ffffff",
+  "cut": 98
+ },
+ "/case/kcef-symposium/s/s33.webp": {
+  "bg": "#ffffff",
+  "cut": 98
+ },
+ "/case/kcef-symposium/s/s34.webp": {
+  "bg": "#121416"
+ },
+ "/case/maero/s/s06.webp": {
+  "bg": "#fafafa"
+ },
+ "/case/maero/s/s07.webp": {
+  "bg": "#fafafa",
+  "cut": 218
+ },
+ "/case/maero/s/s08.webp": {
+  "bg": "#fafafa",
+  "cut": 228
+ },
+ "/case/maero/s/s09.webp": {
+  "bg": "#fafafa",
+  "cut": 256
+ },
+ "/case/maero/s/s10.webp": {
+  "bg": "#fafafa",
+  "cut": 209
+ },
+ "/case/maero/s/s14.webp": {
+  "bg": "#fafafa",
+  "cut": 216
+ },
+ "/case/maero/s/s24.webp": {
+  "bg": "#201c1b",
+  "cut": 336
+ },
+ "/case/memory-perfume-typo/s/s02.webp": {
+  "bg": "#0f0519",
+  "cut": 254
+ },
+ "/case/memory-perfume-typo/s/s03.webp": {
+  "bg": "#0f0519",
+  "cut": 126
+ },
+ "/case/memory-perfume-typo/s/s04.webp": {
+  "bg": "#0f0519",
+  "cut": 185
+ },
+ "/case/memory-perfume-typo/s/s06.webp": {
+  "bg": "#0f0519"
+ },
+ "/case/memory-perfume-typo/s/s07.webp": {
+  "bg": "#0f0519",
+  "cut": 169
+ },
+ "/case/memory-perfume-typo/s/s08.webp": {
+  "bg": "#0f0519",
+  "cut": 162
+ },
+ "/case/memory-perfume-typo/s/s09.webp": {
+  "bg": "#0f0519",
+  "cut": 134
+ },
+ "/case/miri/s/s02.webp": {
+  "bg": "#f3f5f7",
+  "cut": 209
+ },
+ "/case/miri/s/s03.webp": {
+  "bg": "#f3f5f7",
+  "cut": 281
+ },
+ "/case/miri/s/s04.webp": {
+  "bg": "#f3f5f7",
+  "cut": 251
+ },
+ "/case/miri/s/s05.webp": {
+  "bg": "#f3f5f7",
+  "cut": 209
+ },
+ "/case/miri/s/s06.webp": {
+  "bg": "#f3f5f7",
+  "cut": 226
+ },
+ "/case/miri/s/s07.webp": {
+  "bg": "#f3f5f7",
+  "cut": 210
+ },
+ "/case/miri/s/s11.webp": {
+  "bg": "#f3f5f7",
+  "cut": 210
+ },
+ "/case/miri/s/s12.webp": {
+  "bg": "#f3f5f7",
+  "cut": 242
+ },
+ "/case/miri/s/s13.webp": {
+  "bg": "#f3f5f7",
+  "cut": 207
+ },
+ "/case/miri/s/s14.webp": {
+  "bg": "#f3f5f7",
+  "cut": 219
+ },
+ "/case/miri/s/s15.webp": {
+  "bg": "#f3f5f7",
+  "cut": 219
+ },
+ "/case/miri/s/s16.webp": {
+  "bg": "#f3f5f7",
+  "cut": 210
+ },
+ "/case/miri/s/s17.webp": {
+  "bg": "#f3f5f7",
+  "cut": 209
+ },
+ "/case/miri/s/s18.webp": {
+  "bg": "#f3f5f7",
+  "cut": 210
+ },
+ "/case/miri/s/s19.webp": {
+  "bg": "#f3f5f7",
+  "cut": 210
+ },
+ "/case/miri/s/s30.webp": {
+  "bg": "#f3f5f7",
+  "cut": 187
+ },
+ "/case/miri/s/s31.webp": {
+  "bg": "#f3f5f7",
+  "cut": 216
+ },
+ "/case/numer9/s/s01.webp": {
+  "bg": "#fafafa",
+  "cut": 116
+ },
+ "/case/numer9/s/s02.webp": {
+  "bg": "#fafafa",
+  "cut": 294
+ },
+ "/case/numer9/s/s03.webp": {
+  "bg": "#fafafa",
+  "cut": 288
+ },
+ "/case/numer9/s/s05.webp": {
+  "bg": "#fafafa",
+  "cut": 244
+ },
+ "/case/numer9/s/s06.webp": {
+  "bg": "#fafafa",
+  "cut": 232
+ },
+ "/case/numer9/s/s07.webp": {
+  "bg": "#141316",
+  "cut": 164
+ },
+ "/case/numer9/s/s08.webp": {
+  "bg": "#fafafa",
+  "cut": 181
+ },
+ "/case/numer9/s/s09.webp": {
+  "bg": "#ffffff",
+  "cut": 170
+ },
+ "/case/numer9/s/s10.webp": {
+  "bg": "#fafafa",
+  "cut": 217
+ },
+ "/case/numer9/s/s12.webp": {
+  "bg": "#fafafa",
+  "cut": 166
+ },
+ "/case/numer9/s/s13.webp": {
+  "bg": "#fafafa",
+  "cut": 193
+ },
+ "/case/numer9/s/s14.webp": {
+  "bg": "#141316",
+  "cut": 155
+ },
+ "/case/numer9/s/s15.webp": {
+  "bg": "#fafafa",
+  "cut": 216
+ },
+ "/case/numer9/s/s16.webp": {
+  "bg": "#fafafa",
+  "cut": 181
+ },
+ "/case/numer9/s/s18.webp": {
+  "bg": "#141316",
+  "cut": 375
+ },
+ "/case/oliveyoung-mens/s/s02.webp": {
+  "bg": "#f6f6f6",
+  "cut": 215
+ },
+ "/case/oliveyoung-mens/s/s04.webp": {
+  "bg": "#f6f6f6",
+  "cut": 220
+ },
+ "/case/oliveyoung-mens/s/s08.webp": {
+  "bg": "#f6f6f6",
+  "cut": 248
+ },
+ "/case/oliveyoung-mens/s/s09.webp": {
+  "bg": "#f6f6f6"
+ },
+ "/case/oliveyoung-mens/s/s10.webp": {
+  "bg": "#f6f6f6",
+  "cut": 146
+ },
+ "/case/oliveyoung-mens/s/s11.webp": {
+  "bg": "#f6f6f6",
+  "cut": 146
+ },
+ "/case/oliveyoung-mens/s/s12.webp": {
+  "bg": "#f6f6f6",
+  "cut": 146
+ },
+ "/case/oliveyoung-mens/s/s13.webp": {
+  "bg": "#f6f6f6",
+  "cut": 205
+ },
+ "/case/oliveyoung-mens/s/s14.webp": {
+  "bg": "#f6f6f6",
+  "cut": 151
+ },
+ "/case/oliveyoung-mens/s/s15.webp": {
+  "bg": "#f6f6f6",
+  "cut": 124
+ },
+ "/case/oliveyoung-mens/s/s16.webp": {
+  "bg": "#f6f6f6",
+  "cut": 186
+ },
+ "/case/oliveyoung-mens/s/s19.webp": {
+  "bg": "#ffffff",
+  "cut": 146
+ },
+ "/case/oliveyoung-mens/s/s20.webp": {
+  "bg": "#f6f6f6",
+  "cut": 150
+ },
+ "/case/oliveyoung-mens/s/s21.webp": {
+  "bg": "#f6f6f6",
+  "cut": 116
+ },
+ "/case/oliveyoung-mens/s/s22.webp": {
+  "bg": "#f6f6f6"
+ },
+ "/case/oliveyoung-mens/s/s23.webp": {
+  "bg": "#f6f6f6",
+  "cut": 143
+ },
+ "/case/oliveyoung-mens/s/s24.webp": {
+  "bg": "#f6f6f6",
+  "cut": 154
+ },
+ "/case/onsaemaru/s/s05.webp": {
+  "cut": 194
+ },
+ "/case/onsaemaru/s/s12.webp": {
+  "bg": "#2a2a2a",
+  "cut": 331
+ },
+ "/case/setplace/s/s01.webp": {
+  "bg": "#ffffff"
+ },
+ "/case/setplace/s/s03.webp": {
+  "bg": "#121e53",
+  "cut": 375
+ },
+ "/case/setplace/s/s04.webp": {
+  "bg": "#ffffff",
+  "cut": 246
+ },
+ "/case/setplace/s/s05.webp": {
+  "bg": "#ffffff",
+  "cut": 265
+ },
+ "/case/setplace/s/s06.webp": {
+  "bg": "#ffffff",
+  "cut": 246
+ },
+ "/case/setplace/s/s07.webp": {
+  "bg": "#ffffff",
+  "cut": 312
+ },
+ "/case/setplace/s/s08.webp": {
+  "bg": "#121e53",
+  "cut": 282
+ },
+ "/case/setplace/s/s09.webp": {
+  "bg": "#ffffff",
+  "cut": 193
+ },
+ "/case/setplace/s/s10.webp": {
+  "bg": "#ffffff",
+  "cut": 195
+ },
+ "/case/setplace/s/s14.webp": {
+  "bg": "#ffffff",
+  "cut": 181
+ },
+ "/case/setplace/s/s15.webp": {
+  "bg": "#ffffff",
+  "cut": 179
+ },
+ "/case/setplace/s/s16.webp": {
+  "bg": "#ffffff",
+  "cut": 184
+ },
+ "/case/setplace/s/s17.webp": {
+  "bg": "#ffffff",
+  "cut": 201
+ },
+ "/case/setplace/s/s18.webp": {
+  "bg": "#ffffff",
+  "cut": 228
+ },
+ "/case/setplace/s/s20.webp": {
+  "bg": "#121e53",
+  "cut": 333
+ },
+ "/case/settlement/s/s01.webp": {
+  "bg": "#141316",
+  "cut": 120
+ },
+ "/case/settlement/s/s02.webp": {
+  "bg": "#141316",
+  "cut": 338
+ },
+ "/case/settlement/s/s03.webp": {
+  "bg": "#141316",
+  "cut": 209
+ },
+ "/case/settlement/s/s06.webp": {
+  "bg": "#141316",
+  "cut": 265
+ },
+ "/case/settlement/s/s07.webp": {
+  "bg": "#141316",
+  "cut": 168
+ },
+ "/case/settlement/s/s08.webp": {
+  "bg": "#141316",
+  "cut": 261
+ },
+ "/case/settlement/s/s09.webp": {
+  "bg": "#141316"
+ },
+ "/case/settlement/s/s10.webp": {
+  "bg": "#141316",
+  "cut": 201
+ },
+ "/case/settlement/s/s11.webp": {
+  "bg": "#141316",
+  "cut": 202
+ },
+ "/case/settlement/s/s12.webp": {
+  "bg": "#141316",
+  "cut": 140
+ },
+ "/case/settlement/s/s13.webp": {
+  "bg": "#141316",
+  "cut": 216
+ },
+ "/case/settlement/s/s15.webp": {
+  "bg": "#141316",
+  "cut": 172
+ },
+ "/case/special-ed/s/s02.webp": {
+  "bg": "#ffffff"
+ },
+ "/case/special-ed/s/s04.webp": {
+  "bg": "#ffffff",
+  "cut": 158
+ },
+ "/case/special-ed/s/s05.webp": {
+  "bg": "#ffffff",
+  "cut": 172
+ },
+ "/case/urbanedge/s/s02.webp": {
+  "bg": "#ffffff",
+  "cut": 143
+ },
+ "/case/urbanedge/s/s05.webp": {
+  "bg": "#ffffff",
+  "cut": 150
+ },
+ "/case/urbanedge/s/s06.webp": {
+  "bg": "#ffffff",
+  "cut": 150
+ },
+ "/case/urbanedge/s/s07.webp": {
+  "bg": "#ffffff",
+  "cut": 143
+ },
+ "/case/urbanedge/s/s08.webp": {
+  "bg": "#ffffff",
+  "cut": 143
+ },
+ "/case/urbanedge/s/s09.webp": {
+  "bg": "#ffffff",
+  "cut": 143
+ },
+ "/case/urbanedge/s/s13.webp": {
+  "bg": "#ffffff",
+  "cut": 226
+ },
+ "/case/urbanedge/s/s14.webp": {
+  "bg": "#ffffff",
+  "cut": 216
+ },
+ "/case/urbanedge/s/s15.webp": {
+  "bg": "#ffffff",
+  "cut": 226
+ },
+ "/case/urbanedge/s/s16.webp": {
+  "bg": "#ffffff",
+  "cut": 203
+ },
+ "/case/urbanedge/s/s19.webp": {
+  "bg": "#ffffff",
+  "cut": 219
+ },
+ "/case/urbanedge/s/s20.webp": {
+  "bg": "#ffffff",
+  "cut": 112
+ },
+ "/case/urbanedge/s/s21.webp": {
+  "bg": "#ffffff",
+  "cut": 146
+ },
+ "/case/urbanedge/s/s22.webp": {
+  "bg": "#ffffff",
+  "cut": 155
+ },
+ "/case/urbanedge/s/s24.webp": {
+  "bg": "#ffffff",
+  "cut": 148
+ },
+ "/case/urbanedge/s/s25.webp": {
+  "bg": "#ffffff",
+  "cut": 149
+ },
+ "/case/urbanedge/s/s26.webp": {
+  "bg": "#ffffff",
+  "cut": 152
+ },
+ "/case/urbanedge/s/s27.webp": {
+  "bg": "#ffffff",
+  "cut": 143
+ },
+ "/case/urbanedge/s/s28.webp": {
+  "bg": "#ffffff",
+  "cut": 143
+ },
+ "/case/urbanedge/s/s29.webp": {
+  "bg": "#ffffff",
+  "cut": 143
+ },
+ "/case/urbanedge/s/s30.webp": {
+  "bg": "#ffffff",
+  "cut": 152
+ },
+ "/case/urbanedge/s/s33.webp": {
+  "bg": "#ffffff",
+  "cut": 143
+ },
+ "/case/urbanedge/s/s35.webp": {
+  "bg": "#ffffff",
+  "cut": 143
+ },
+ "/case/urbanedge/s/s36.webp": {
+  "bg": "#ffffff",
+  "cut": 143
+ },
+ "/case/volume-up/s/s02.webp": {
+  "bg": "#fefefe",
+  "cut": 246
+ },
+ "/case/volume-up/s/s03.webp": {
+  "bg": "#fefefe",
+  "cut": 290
+ },
+ "/case/volume-up/s/s05.webp": {
+  "bg": "#fefefe",
+  "cut": 266
+ },
+ "/case/volume-up/s/s06.webp": {
+  "bg": "#fefefe",
+  "cut": 213
+ },
+ "/case/volume-up/s/s08.webp": {
+  "bg": "#fefefe",
+  "cut": 200
+ },
+ "/case/volume-up/s/s09.webp": {
+  "bg": "#fefefe",
+  "cut": 195
+ },
+ "/case/volume-up/s/s10.webp": {
+  "bg": "#fefefe",
+  "cut": 204
+ },
+ "/case/volume-up/s/s11.webp": {
+  "bg": "#fefefe",
+  "cut": 198
+ },
+ "/case/volume-up/s/s12.webp": {
+  "bg": "#fefefe",
+  "cut": 198
+ },
+ "/case/volume-up/s/s13.webp": {
+  "bg": "#fefefe",
+  "cut": 146
+ },
+ "/case/volume-up/s/s14.webp": {
+  "bg": "#fefefe",
+  "cut": 292
+ },
+ "/case/volume-up/s/s15.webp": {
+  "bg": "#1a1a1a",
+  "cut": 375
+ },
+ "/case/wontong-market/s/s02.webp": {
+  "bg": "#e1e6e4"
+ },
+ "/case/wontong-market/s/s03.webp": {
+  "bg": "#e1e6e4",
+  "cut": 249
+ },
+ "/case/wontong-market/s/s04.webp": {
+  "bg": "#e1e6e4",
+  "cut": 238
+ },
+ "/case/wontong-market/s/s05.webp": {
+  "bg": "#e1e6e4",
+  "cut": 222
+ }
+}
