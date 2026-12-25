@@ -26,7 +26,41 @@ export default {
     device: 'bare',
     layout: 'center',
     glow: true,
-    bgImage: '/case/drrrk/3d/sky.webp', bgSize: 'cover', bgRepeat: 'no-repeat',
+    
+  },
+  // 전용 페이지(DrrrkCase.jsx) 원고. blocks는 목록과 검수 스크립트가 쓰는 요약본이다.
+  page: {
+    sub: '1020이 고민을 바로 털어놓는 네이버 실시간 대화 서비스',
+    lead: '고민을 입력하면 비슷한 고민을 가진 사람과 바로 마주 앉아 이야기하는 네이버 안의 1020 고민 서비스를 기획했습니다.',
+    dl: [['기간', '2026'], ['형태', 'KDM+ 네이버 산학 프로젝트, 4명 팀'], ['내 역할', 'UX/UI 디자인']],
+    links,
+    truth: { k: 'Background', t: '1020은 편의점 앞 의자를 진실의 의자라고 부릅니다', b: '의자에 앉으면 진실만 말하게 된다는 뜻입니다. 서비스 이름은 플라스틱 의자를 꺼낼 때 나는 드르륵 소리에서 따왔습니다.' },
+    talk: {
+      k: 'In-depth Interview', t: '인간관계 고민은 사람에게 털어놓고 싶어 했습니다', b: '1020 심층 인터뷰에서 나온 고민 83건을 유형별로 나눴고 인간관계 고민이 28건으로 가장 많았습니다.',
+      q: [['저를 위한 답변을 듣고 싶은데 AI는 맞는 말만 하기 때문에 열이 받습니다.', '26세 참여자'], ['계속 볼 애들인데 괜히 말했다가 저를 피할 수도 있으니까..', '18세 참여자'], ['친구들은 그런 일을 겪어본 경우도 많고 저와 같은 관심사를 가지고 있으니까 공감이 더 잘돼요.', '24세 참여자']],
+    },
+    way: {
+      k: 'Insight', t: '내 이야기 같은 글을 보고도 대화는 네이버 밖에서 했습니다', b: '지식iN은 답이 달리기까지 몇 시간에서 며칠이 걸리고, 콘텐츠 댓글은 대화로 이어지지 않았습니다.',
+      steps: ['네이버에서 콘텐츠를 마주쳐요', '“이거 내 얘기 같은데?”', '더 이야기하고 싶은데..'], out: '네이버 밖, 다른 플랫폼으로 떠나요', in: '네이버 안에서 대화 상대를 찾아요',
+    },
+    concept: {
+      k: 'Concept', t: '편의점 앞 의자가 고민마다 다른 얼굴로 나옵니다', b: '앱 안 의자는 모두 3D로 만들어 방마다 다른 의자에 앉게 했습니다.',
+      chairs: [['B-chair-sofa', '가죽 소파'], ['B-chair-stool', '나무 스툴'], ['B-chair-blue', '진실의 의자'], ['B-chair-lime', '연두 의자'], ['B-chair-swivel', '회전의자'], ['B-chair-box', '택배 상자']],
+    },
+    scen: {
+      k: 'Scenario', t: '고민 입력부터 대화까지 화면을 직접 눌러 볼 수 있습니다',
+      steps: [
+        { title: '고민을 적으면 AI가 비슷한 방을 찾습니다', body: '네이버 지식iN과 카페, 블로그에 남긴 질문과 한국어 표현을 AI가 읽습니다.', chair: 'B-chair-blue', media: { ...v('rec-ask', '고민 입력'), live: 'https://drrrk.vercel.app/?at=24' } },
+        { title: '방을 고르면 의자를 끌어다 앉습니다', body: '방에 들어설 때 의자를 끄는 장면이 재생됩니다.', chair: 'B-chair-lime', media: v('room-enter-ssang', '방 입장 영상', 640, 1148) },
+        { title: '현장 모드와 일반 모드를 오가며 이야기합니다', body: '현장 모드에서는 밤거리에 의자들이 둘러앉고, 일반 모드로 바꾸면 채팅 목록으로 대화를 읽습니다.', chair: 'B-chair-swivel', media: { ...v('rec-room', '방 사용법과 모드 전환'), live: 'https://drrrk.vercel.app/?at=28' } },
+        { title: '사람이 없을 때는 AI 의자와 먼저 이야기합니다', body: '혼자 앉아 고민을 털어놓다가 비슷한 고민의 사람이 나타나면 함께 드르륵으로 옮겨 앉습니다.', chair: 'B-chair-stool', media: { ...v('rec-solo', '혼자 드르륵'), live: 'https://drrrk.vercel.app/?at=43' } },
+      ],
+    },
+    icons: { k: 'Reaction', t: '말이 부담스러우면 이모지와 주전부리로 답합니다', b: '이모지를 보내거나 편의점 주전부리를 테이블에 올려 반응을 대신합니다.' },
+    sun: { t: '해가 뜨면 대화가 끝납니다', b: '남은 시간을 해 뜨기까지로 보여 주고, 해가 떠오르는 영상과 함께 방이 닫힙니다.' },
+    report: { k: 'Report', t: '나눈 이야기는 리포트로 남습니다', b: 'AI가 대화를 정리하고, 잘 들어준 의자의 엉따 온도가 오릅니다. 정해진 온도에 닿으면 새 의자가 열립니다.', media: { ...v('rec-end', '대화 리포트와 엉따 온도'), live: 'https://drrrk.vercel.app/?at=2' } },
+    clip: { k: 'Expansion', t: '보던 클립에서 바로 드르륵에 앉습니다', b: '네이버 클립 피드 사이에 드르륵 카드가 놓여, 보던 영상에서 바로 대화방으로 넘어갑니다.', media: { ...v('rec-clip', '클립 피드'), live: 'https://drrrk.vercel.app/?at=55' } },
+    end: { lead: 'KDM+ 네이버 산학 프로젝트로 만들었고, 웹 프로토타입과 스위프트 iOS 앱으로 구현했습니다.', dl: [['기간', '2026'], ['팀', '4명'], ['내 역할', 'UX/UI 디자인']], links: [...links, { label: '깃허브', url: 'https://github.com/hyunho2378/drrrk-swift' }, { label: '발표 자료 PDF', url: '/pdf/drrrk.pdf' }] },
   },
   blocks: [
     {

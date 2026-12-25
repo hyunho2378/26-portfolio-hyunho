@@ -7,6 +7,8 @@ import { ChevronLeft, ArrowUpRight } from 'lucide-react'
 import { caseCss } from './caseCss.js'
 import FlowScene from './FlowScene.jsx'
 import LivePhone from './LivePhone.jsx'
+import DrrrkCase from './DrrrkCase.jsx'
+import { cv } from '../../tokens.js'
 import slideCut from '../../data/slideCut.json'
 
 // 문법 1, 2: 화면 아래쪽에 닿으면 한 번 재생. 같은 때 들어온 묶음은 stagger 간격으로 차례로 켠다.
@@ -59,11 +61,15 @@ const Phone = ({ i }) => <div className="v-phone">{i.live ? <LivePhone i={i}><Pi
 const Body = ({ list = [] }) => list.map((p, k) => <p key={k} className="v-body"><N t={p} /></p>)
 const Txt = ({ b }) => (
   <>
-    {b.kicker && <p className="v-kick">{b.kicker}</p>}
-    {b.icon && <img className="v-ico" src={b.icon} alt="" aria-hidden="true" />}
-    {b.title && <h2 className="v-title">{b.title}</h2>}
-    {b.lead && <p className="v-lead"><N t={b.lead} /></p>}
-    <Body list={b.body} />
+    {(b.kicker || b.icon || b.title) && <div className="v-th">
+      {b.kicker && <p className="v-kick">{b.kicker}</p>}
+      {b.icon && <img className="v-ico" src={b.icon} alt="" aria-hidden="true" />}
+      {b.title && <h2 className="v-title">{b.title}</h2>}
+    </div>}
+    {(b.lead || b.body) && <div className="v-tb">
+      {b.lead && <p className="v-lead"><N t={b.lead} /></p>}
+      <Body list={b.body} />
+    </div>}
   </>
 )
 const Links = ({ list }) => (
@@ -128,12 +134,40 @@ const isDeck = (b) => b.images.every((g) => /\/s\//.test(g.src) && !g.video && M
 // 섹션 바탕을 첫 장표 바탕색에 맞추고, 글자와 강조색은 그 위에서 대비 4.5를 넘는 색으로 고른다.
 const lum = (h) => { const [r, g, b] = [1, 3, 5].map((k) => { const v = parseInt(h.slice(k, k + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }); return 0.2126 * r + 0.7152 * g + 0.0722 * b }
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05) }
-const deckTone = (b, t) => {
-  const bg = slideCut[b.images[0].src]?.bg
-  if (!bg) return undefined
-  const pick = (list) => list.find((c) => /^#[0-9a-f]{6}$/i.test(c || '') && ratio(c, bg) >= 4.5)
+const HEX = /^#[0-9a-f]{6}$/i
+const near = (a, b) => HEX.test(a || '') && HEX.test(b || '') && [1, 3, 5].every((k) => Math.abs(parseInt(a.slice(k, k + 2), 16) - parseInt(b.slice(k, k + 2), 16)) <= 10)
+const paint = (bg, t) => {
+  const pick = (list) => list.find((c) => HEX.test(c || '') && ratio(c, bg) >= 4.5)
   const ink = pick([t.ink, t.altInk, t.deepInk]) || (ratio('#FFFFFF', bg) > ratio('#111111', bg) ? '#FFFFFF' : '#111111')
-  return { background: bg, color: ink, '--brand': pick([t.accent, t.deepAccent, t.altAccent, t.bandInk]) || ink }
+  const accent = pick([t.accent, t.altAccent, t.deepAccent, t.bandInk]) || ink
+  return { '--page': bg, '--ink': ink, '--brand': accent, '--alt-accent': accent, '--deep-ink': ink, '--deep-accent': accent, '--band-ink': ink }
+}
+// 페이지 전체 바탕 흐름을 정한다.
+// 1) 장표 바탕이 페이지색과 거의 같으면 페이지색을 장표색으로 바꿔 한 색으로 만든다.
+// 2) 색 지정이 없는 글 칸은 바로 앞 장표의 마지막 색을 이어받는다.
+// 3) 그림 없이 글만 있는 칸은 바탕을 바꾸지 않는다. 좁은 색 띠가 얼룩처럼 보이기 때문이다.
+// 4) 색이 달라지는 자리에는 앞 색에서 뒤 색으로 넘어가는 이음 구간을 둔다.
+const flowTones = (list, t) => {
+  const isD = (b) => b.type === 'gallery' && isDeck(b)
+  const slides = list.filter(isD).flatMap((b) => b.images.map((g) => slideCut[g.src]?.bg)).filter(Boolean)
+  const count = (c) => slides.filter((x) => x === c).length
+  const page = [...new Set(slides)].filter((c) => near(c, t.page)).sort((a, b) => count(b) - count(a))[0] || t.page
+  const snap = (c) => (near(c, page) ? page : c)
+  let prev = page, carry = page
+  return { page, tones: list.map((b) => {
+    let bg, out
+    if (isD(b)) {
+      bg = snap(slideCut[b.images[0].src]?.bg || carry); out = snap(slideCut[b.images[b.images.length - 1].src]?.bg || bg); carry = out
+    } else {
+      const art = b.img || b.images || b.media || b.phones || b.screens || b.frames
+      const own = art && (b.type === 'band' ? (b.tone === 'brand' ? t.band : t.deep) : t[b.bg])
+      bg = own || (b.type === 'hero' || b.type === 'lead' ? page : carry)
+      if (own) carry = page
+      bg = out = snap(bg || page)
+    }
+    const from = prev; prev = out
+    return { bg, from, join: from !== bg, deck: isD(b), out }
+  }) }
 }
 
 const blocks = {
@@ -218,8 +252,8 @@ const blocks = {
       <List items={b.items} />
     </section>
   ),
-  gallery: (b, t) => (isDeck(b) ? (
-    <section className="v-sec v-decksec" style={deckTone(b, t)}>
+  gallery: (b) => (isDeck(b) ? (
+    <section className="v-sec v-decksec">
       {(b.title || b.lead || b.body) && <div className="v-pad rv rt"><Txt b={b} /></div>}
       <div className="v-deck" data-free>
         {b.images.map((g, k) => {
@@ -266,6 +300,21 @@ function List({ items }) {
   )
 }
 
+// 작업 목록 단추는 내려 읽는 동안 숨고, 위로 올리면 다시 나온다.
+function useTopBar(ref) {
+  useEffect(() => {
+    const nav = ref.current?.querySelector('.v-top')
+    let last = 0
+    const on = () => {
+      const y = Math.max(window.scrollY, document.body.scrollTop, document.documentElement.scrollTop)
+      if (Math.abs(y - last) < 6) return
+      nav?.classList.toggle('hide', y > last && y > 120); last = y
+    }
+    document.addEventListener('scroll', on, { passive: true, capture: true })
+    return () => document.removeEventListener('scroll', on, { capture: true })
+  }, [ref])
+}
+
 // 글꼴: 프로젝트 원본에서 쓴 서체를 theme.font.css(웹폰트 주소)나 theme.font.faces(public 안 파일)로 불러온다.
 function useFonts(f) {
   useEffect(() => {
@@ -279,11 +328,27 @@ export default function CaseStudy({ data }) {
   const t = data.theme || {}
   const ref = useReveal(t.motion?.stagger ?? 120, t.motion?.parallax ?? 0)
   useFonts(t.own ? t.font : undefined)
+  const tt = { page: cv.page, ink: cv.text, deep: cv.dark, deepInk: cv.onDark, band: data.brand, ...t, accent: t.accent || data.brand }
+  tt.alt = t.alt || tt.page
+  const { page, tones } = flowTones(data.blocks, tt)
+  useTopBar(ref)
   return (
     <div className="cv" ref={ref} data-tx={t.motion?.text || 'rise'} data-mx={t.motion?.media || 'rise'} data-dev={t.device || 'bezel'} data-flow={t.flow || 'stagger'} data-layout={(t.own && t.layout) || 'left'} data-glow={t.glow ? 'on' : 'off'}>
-      <style>{(t.own ? faces(t.font) : '') + caseCss(data.brand, t)}</style>
+      <style>{(t.own ? faces(t.font) : '') + caseCss(data.brand, { ...t, page })}</style>
       <nav className="v-top"><Link to="/"><ChevronLeft size={18} aria-hidden="true" />작업 목록</Link></nav>
-      <main>{data.blocks.map((b, k) => <div key={k} className={b.bg && !(b.type === 'gallery' && isDeck(b)) ? `v-bg-${b.bg}` : undefined}>{blocks[b.type](b, { ...t, accent: t.accent || data.brand })}</div>)}</main>
+      {data.page ? <DrrrkCase d={data.page} /> : (
+        <main style={paint(page, tt)}>
+          {data.blocks.map((b, k) => {
+            const n = tones[k], next = tones[k + 1]
+            return (
+              <div key={k} className={`v-tone ${b.type}${n.deck ? ' deck' : ''}${n.join ? ' join' : ''}${next?.join ? ' last' : ''}`} style={{ ...paint(n.bg, tt), '--from': n.from }}>
+                {n.join && <div className="v-join" aria-hidden="true" />}
+                {blocks[b.type](b, tt)}
+              </div>
+            )
+          })}
+        </main>
+      )}
     </div>
   )
 }

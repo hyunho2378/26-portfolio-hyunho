@@ -20,6 +20,8 @@ export const caseCss = (brand, theme = {}) => {
 
 .v-top{position:fixed;z-index:40;top:0;left:0;padding:16px var(--edge);pointer-events:none}
 .v-top a{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;min-height:${cv.touch};${T('label')}padding:0 14px 0 8px;background:var(--page);text-decoration:none}
+.v-top{transition:transform 260ms ${cv.ease}}
+.v-top.hide{transform:translateY(-110%)}
 .v-top a:hover{text-decoration:underline}
 
 /* 글자 단계: musinsa 119.8 / 59.9 / 33.7 / 15 */
@@ -33,22 +35,21 @@ export const caseCss = (brand, theme = {}) => {
 .cv .v-item .v-ico{width:clamp(32px,2.6vw,48px);margin-bottom:10px}
 .v-logo{width:auto;height:clamp(40px,4.4vw,84px);margin:0 var(--edge) clamp(20px,2vw,36px)}
 .v-logo img{height:100%;width:auto}
-/* 문법 9: 장마다 바탕색을 바로 바꾼다(보간 없음) */
-.v-bg-alt{background:var(--alt);color:var(--alt-ink);padding:${cv.gap.inset} 0}
-.v-bg-alt .v-link{color:var(--alt-accent) !important}
-.v-bg-alt > .v-sec{margin-top:0}
-.v-bg-alt + .v-bg-alt{margin-top:0}
-.v-bg-alt{margin-top:${cv.gap.section}}
-.v-bg-deep{background:var(--deep);color:var(--deep-ink);padding:${cv.gap.inset} 0;margin-top:${cv.gap.section}}
-.v-bg-deep > .v-sec{margin-top:0}
-.v-bg-deep + .v-bg-deep,.v-bg-alt + .v-bg-deep,.v-bg-deep + .v-bg-alt{margin-top:0}
-.v-bg-deep .v-num,.v-bg-deep .v-item dt,.v-bg-deep .v-voice figcaption{color:var(--deep-accent)}
-.v-bg-deep .v-link{color:var(--deep-accent) !important}
-
+/* 페이지 바탕 흐름: 칸마다 바탕색을 갖고, 색이 바뀌는 자리는 앞 색에서 뒤 색으로 넘어간다. 바탕색 계산은 CaseStudy.jsx flowTones */
+.v-tone{background:var(--page);color:var(--ink);padding-top:${cv.gap.section}}
+.v-tone.hero{padding-top:0}
+.v-tone.join{padding-top:0}
+.v-tone.last:not(.deck){padding-bottom:clamp(56px,5vw,96px)}
+.v-tone > .v-sec{margin-top:0}
+.v-tone > .v-decksec{padding-top:0}
+.v-join{height:clamp(140px,17vw,320px);background:linear-gradient(in oklab,var(--from),var(--page))}
 .v-lead{${T('lead')}max-width:38em}
 .v-body{${T('body')}max-width:${cv.measure}}
 .v-body + .v-body{margin-top:12px}
-.v-title + .v-body,.v-title + .v-lead,.v-lead + .v-body{margin-top:${cv.gap.titleBody}}
+.v-lead + .v-body{margin-top:${cv.gap.titleBody}}
+.v-th + .v-tb{margin-top:${cv.gap.titleBody}}
+/* 비핸스 KDM+ 작업의 글 띠: 왼쪽에 제목, 오른쪽에 설명을 한 줄에 놓는다 */
+@media (min-width:${cv.bp}px){.cv[data-layout=left] .v-pad:has(> .v-th):has(> .v-tb){display:grid;grid-template-columns:7fr 5fr;column-gap:var(--edge);align-items:end}.cv[data-layout=left] .v-pad > .v-th + .v-tb{margin-top:0}}
 .v-cap{${T('label')}margin-top:14px}
 .v-brand{color:var(--brand)}
 
@@ -113,11 +114,7 @@ export const caseCss = (brand, theme = {}) => {
 .v-split li::before{content:counter(n, decimal-leading-zero);font-weight:700;color:var(--brand)}
 
 /* airpremia 6 어두운 바탕 인셋, lpoint1 파란 바탕 결론 */
-.v-band{padding:${cv.gap.inset} 0}
-.v-band.dark{background:var(--deep);color:var(--deep-ink)}
-.v-band.brand{background:var(--band);color:var(--band-ink)}
 .v-band.brand .v-num{color:var(--band-ink);text-decoration:underline;text-underline-offset:0.18em}
-.v-band.v-sec + .v-band.v-sec{margin-top:0}
 .v-band .v-inset{margin:${cv.gap.textMedia} var(--edge) 0}
 .v-band .v-inset img{border-radius:${cv.radius.m}}
 .v-band .v-inset + .v-inset{margin-top:${cv.gap.media}}
@@ -283,6 +280,7 @@ export const caseCss = (brand, theme = {}) => {
 .v-hero.kv .v-kvbg{position:absolute;inset:0;z-index:0}
 .v-hero.kv .v-kvbg video,.v-hero.kv .v-kvbg img{width:100%;height:100%;object-fit:cover}
 .v-hero.kv[data-kvfit=contain] .v-kvbg video,.v-hero.kv[data-kvfit=contain] .v-kvbg img{object-fit:contain;object-position:center 35%}
+.v-hero.kv .v-kvbg::after{content:'';position:absolute;inset:62% 0 0;background:linear-gradient(transparent,var(--page))}
 .v-hero.kv[data-kvblend=screen] .v-kvbg{mix-blend-mode:screen}
 .v-hero.kv > :not(.v-kvbg){position:relative;z-index:1}
 
