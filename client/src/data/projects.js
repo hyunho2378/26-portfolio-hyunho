@@ -22,7 +22,7 @@ export const projects = [
     accent: '#1E6EF4',
     thumbnail: '/thumbs/miri.webp',
     contribution: '리서치와 서비스 기획, UX와 UI 디자인, 개발 전 과정(1인)',
-    outcome: '2026 AI 디지털 기반 사회문제 해결 챌린지 서비스 개발 부문 본선 진출',
+    outcome: '2026 AI 디지털 기반 사회문제 해결 챌린지 서비스 개발 부문 특별상 (한국클라우드컴퓨팅연구조합 이사장상)',
     links: [
       { label: '서비스', url: 'https://miri-indol.vercel.app' },
       { label: '시연 영상', url: 'https://youtu.be/lfojAwQRqic' },
@@ -67,7 +67,7 @@ export const projects = [
     accent: '#04C45C',
     thumbnail: '/thumbs/numer9.webp',
     contribution: 'PM, UX Research 25%, Service Design 90%, Frontend 100%',
-    outcome: '네이버 플레이스 유입 3월 75회에서 5월 511회(7월 누적 849회), 네이버 예약 신규 15건(9월 29일 기준), AI 맞춤 서비스 총 118회 이용, 신규 남성 손님 0명에서 17명, 3개월 연속 재방문 고객 발생, 6개월 유지보수 계약 체결(5월 9일), 후평동 상인회 협업 공식 매뉴얼 제작 및 디지털 리터러시 강연 진행 예정',
+    outcome: '네이버 플레이스 유입 3월 75회에서 5월 511회(7월 누적 849회), 네이버 예약 신규 15건(9월 29일 기준), AI 맞춤 서비스 총 118회 이용, 신규 남성 손님 0명에서 17명, 3개월 연속 재방문 고객 발생, 6개월 유지보수 계약 체결(5월 9일), 후평동 상인회 협업 공식 매뉴얼 제작 및 상인회 AI 교육 7회 진행(2026.7.21~8.28)',
     textColor: '#141416',
     links: [
       { label: 'AI 진단 서비스', url: 'https://numer9-ai-service.vercel.app/' },
@@ -788,7 +788,7 @@ export const projects = [
     category: 'GRAPHIC',
     period: '2025.10',
     accent: '#A3CAEA',
-    thumbnail: '/thumbs/orbital-poster.gif',
+    thumbnail: '/thumbs/orbital-poster-motion.webp',
     role: '단독 기획/제작',
     contribution: '단독 기획 및 제작 (100%)',
     objective: '2025-2 디지털인문예술 전공 프로젝트 전시회 홍보 및 안내를 위한 메인 포스터 제작',
@@ -968,7 +968,7 @@ export const projects = [
     category: 'PROMOTION',
     period: '2025.11',
     accent: '#000000',
-    thumbnail: '/thumbs/dah-leaflet.png',
+    thumbnail: '/thumbs/dah-leaflet.webp',
     role: 'Graphic Design / Personal Project',
     contribution: 'Graphic Design 100%',
     objective: '디지털인문예술전공의 정체성과 커리큘럼을 효과적으로 전달하는 공식 홍보 리플렛 리뉴얼', // TODO 다듬기
@@ -977,7 +977,7 @@ export const projects = [
     tools: ['Adobe Illustrator'], // TODO 확인
     links: [],
     pdfUrl: '/pdf/dah-leaflet.pdf',
-    gallery: [{ src: '/thumbs/dah-leaflet-1.webp' }, { src: '/thumbs/dah-leaflet-2.webp' }],
+    gallery: [],
     summary: '디지털인문예술전공 공식 리플렛 리뉴얼',
   },
 ]

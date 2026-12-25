@@ -76,6 +76,9 @@ export const profile = {
   ],
 
   awards: [
+    { year: '2026', text: '제19회 디지털인문예술전공 프로젝트 전시회 ‘코레일톡 UI 리디자인’ 우수상', tier: 'normal' },
+    { year: '2026', text: '제19회 디지털인문예술전공 프로젝트 전시회 ‘NEW! 육림랜드’ 우수상', tier: 'normal' },
+    { year: '2026', text: '2026 AI·디지털 기반 사회문제 해결 챌린지 사회 현안 서비스 개발 부문 ‘미리: 재난취약자 사전 이송 배정 서비스’ 특별상(한국클라우드컴퓨팅연구조합 이사장상)', tier: 'star', project: 'miri' },
     { year: '2026', text: '한림 G-Lab@정선 지역문제 해결 정책 제안 ‘어여우라지: 정선아리랑 가사 속 정선을 실제 여행길로 옮기는 NFC 여행 안내 서비스 디자인’ 금상(정선군수상)', tier: 'star', project: 'jeongseon-arirang' },
     { year: '2026', text: '세계경주포럼 UIA 임팩톤 @경주 ‘경주 황리단길 무인 셀프 사진관 UrbanEdge CX 디자인’ 최우수상', tier: 'star', project: 'urbanedge' },
     { year: '2026', text: '한림대학교 로컬 창업 아이디어톤 ‘온새마루: 강원 대학생이 찾아가 가르치고, 막힌 지점을 기록하는 디지털 교육 서비스’ 최우수상(총장상)', tier: 'star', project: 'onsaemaru' },
@@ -106,7 +109,8 @@ export const profile = {
   ],
 
   experience: [
-    { year: '2026', text: '모두의 창업 2기 로컬트랙 ‘축제에 녹아드는 여정을 담은 캐릭터 IP 비즈니스: 마에로와 삐삐로’ 1라운드 선정', tier: 'normal' },
+    { year: '2026', text: '사회연대경제박람회 University Impact Alliance(UIA) 특별관 부스 기획/디자인/개발/운영', tier: 'star', accent: true },
+    { year: '2026', text: '모두의 창업 2기 로컬트랙 ‘축제에 녹아드는 여정을 담은 캐릭터 IP 비즈니스: 마에로와 삐삐로’ 1라운드 선정, 2라운드 진출', tier: 'normal' },
     { year: '2026', text: '모두의 창업 2기 일반/기술트랙 ‘온새마루: 강원 대학생이 찾아가 가르치고, 막힌 지점을 기록하는 디지털 교육 서비스’ 1라운드 선정', tier: 'normal' },
     { year: '2026', text: 'KCEF(한국지역사회교육재단) 심포지엄 ‘AI로 사람과 세대를 잇다’ 세션 발표 및 패널 토의', tier: 'normal' },
     { year: '2026', text: '자유전공학부 전공 나침반: 디지털인문예술전공 소개 및 멘토링 특강 진행', tier: 'normal' },
@@ -115,6 +119,7 @@ export const profile = {
     { year: '2026', text: '한림 G-Lab@동해 & 로컬창업큐브 동해시 AI 전환 포럼 프로젝트 발표', tier: 'normal' },
     { year: '2026', text: 'AI 활용 대학생로컬 임팩트 포럼 프로젝트 발표', tier: 'normal' },
     { year: '2026', text: '디지털인문예술전공 AX 전환', tier: 'star', accent: true },
+    { year: '2026', text: '2026 디지털인문예술전공 디지털 애뉴얼 리포트 웹사이트 제작', tier: 'star', accent: true },
     { year: '2026', text: '2026-2 디지털인문예술전공 프로젝트 전시회 웹사이트 제작', tier: 'star', accent: true },
     { year: '2026', text: '2026-2 디지털인문예술전공 프로젝트 전시회 포스터 공모전 웹사이트 제작', tier: 'star', accent: true },
     { year: '2026', text: '2026-1 디지털인문예술전공 프로젝트 전시회 웹사이트 제작', tier: 'star', accent: true },
@@ -128,7 +133,6 @@ export const profile = {
     { year: '2026', text: 'N9 1인 미용실 무간섭 서비스 디자인', tier: 'normal' },
     { year: '2026', text: 'AI 기반 판매자 정산 누락 자동 탐지 및 클레임 대행 서비스 디자인', tier: 'normal' },
     { year: '2026', text: '20대 한국인/외국인 혼밥러를 위한 로컬 식당 탐색 및 공간 서비스 CX 디자인', tier: 'normal' },
-    { year: '2026', text: '2026 AI·디지털 기반 사회문제 해결 챌린지 사회 현안 서비스 개발 ‘미리: 재난취약자 사전 이송 배정 서비스’', tier: 'normal' },
     { year: '2026', text: 'KDM+ 통합 산학 프로젝트: 1020세대 유입 및 체류시간 증대를 위한 네이버 신규 서비스 기획', tier: 'normal' },
     { year: '2026', text: '디지털인문예술전공 전공박람회 부스 운영', tier: 'normal' },
     { year: '2026', text: '동해시 AX 전환 연구 과제 with 김성우 교수', tier: 'normal' },
