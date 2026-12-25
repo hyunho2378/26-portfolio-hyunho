@@ -191,6 +191,28 @@ export const caseCss = (brand, t = {}) => `
 /* musinsa 18 크레디트 */
 .v-end{padding-bottom:${cv.gap.section}}
 
+/* 스크롤 장면: 그림은 화면에 붙어 있고 글만 지나간다. */
+.v-fl{display:grid;grid-template-columns:7fr 5fr;column-gap:var(--edge);padding:0 var(--edge);margin-top:${cv.gap.textMedia}}
+.v-fl-stage{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.v-fl-stage svg{display:block;width:100%;height:auto;max-height:86vh;overflow:visible}
+.v-fl-step{min-height:78vh;display:flex;align-items:center}
+.cv .v-fl-steps{list-style:none;padding:11vh 0}
+.v-fl-off,.v-fl-on{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.v-fl-off{stroke:color-mix(in srgb, var(--ink) 26%, var(--page))}
+.v-fl-on{stroke:var(--brand)}
+.v-fl text{fill:var(--ink);text-anchor:middle;font-family:var(--fb)}
+.v-fl-name{font-size:40px;font-weight:700;letter-spacing:-0.02em}
+.v-fl-sub{font-size:24px;font-weight:500;letter-spacing:-0.01em}
+.v-fl-big{font-size:58px;font-weight:800;letter-spacing:-0.03em}
+.v-fl-node text{transition:fill 300ms ${cv.ease}}
+.v-fl-node.on .v-fl-name{fill:var(--brand)}
+.v-fl-coin circle{fill:var(--brand)}
+.v-fl .v-fl-coin text{fill:var(--page);font-size:27px;font-weight:800}
+.v-fl-ring{opacity:0}
+.v-fl-arc{fill:none;stroke:var(--brand);stroke-width:30}
+.v-fl-arc.fee{stroke:var(--ink)}
+@media ${M}{.v-fl{display:block;padding:0}.v-fl-stage{height:52vh;top:0;z-index:2;background:var(--page);padding:56px var(--edge) 0}.v-fl-stage svg{max-height:100%}.v-fl-step{min-height:62vh;padding:0 var(--edge)}.cv .v-fl-steps{padding:0 0 10vh}.v-fl-sub{font-size:36px}.v-fl-name{font-size:48px}}
+@media (prefers-reduced-motion:reduce){.v-fl-step{min-height:0;padding-bottom:48px}}
 /* 등장 연출: 글(rt)과 그림(rm)을 따로, 프로젝트마다 data-tx, data-mx로 고른다. 모두 한 번만 재생한다(플러스엑스 문법 1, 2, 7, 8). */
 .rv{transition:opacity var(--dur) ${cv.ease},transform var(--dur) ${cv.ease},filter var(--dur) ${cv.ease},clip-path var(--dur) ${cv.ease}}
 .cv[data-tx=rise] .rt{opacity:0;transform:translateY(60px)}

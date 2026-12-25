@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronLeft, ArrowUpRight } from 'lucide-react'
 import { caseCss } from './caseCss.js'
+import FlowScene from './FlowScene.jsx'
 
 // 문법 1, 2: 화면 아래쪽에 닿으면 한 번 재생. 같은 때 들어온 묶음은 stagger 간격으로 차례로 켠다.
 function useReveal(stagger = 0, parallax = 0) {
@@ -215,6 +216,7 @@ const blocks = {
       <div className={`v-demo-wrap ${b.kind || 'screen'} rv rm`}><Demo frames={b.frames} kind={b.kind} /></div>
     </section>
   ),
+  flowscene: (b) => <FlowScene b={b}><div className="v-pad rv rt"><Txt b={b} /></div></FlowScene>,
   credits: (b) => (
     <section className="v-sec v-end">
       <div className="v-lead2 rv rt">
