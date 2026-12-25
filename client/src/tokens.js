@@ -182,7 +182,7 @@ export const cv = {
     measure: '30em',
     radius: { m: 'clamp(10px, 1vw, 20px)', phone: 'clamp(24px, 3.2vw, 56px)' },
     phonePad: 'clamp(5px, 0.55vw, 10px)',
-    shadow: { phone: '0 30px 80px rgba(0,0,0,0.28)', screen: '0 24px 70px rgba(0,0,0,0.16)' },
+    shadow: { phone: 'none', screen: 'none' },
     overlap: 'clamp(-170px, -8.4vw, -40px)',
     ease: 'cubic-bezier(0.215, 0.61, 0.355, 1)',
     reveal: { dur: '900ms', dist: '48px' },

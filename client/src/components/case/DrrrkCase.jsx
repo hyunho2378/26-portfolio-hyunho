@@ -1,8 +1,8 @@
-// 드르륵 전용 페이지. 페이지 전체가 하늘 하나로 이어진다: 밤(위) -> 해 뜨기 -> 아침(아래).
-// 하늘색은 앱에 들어 있는 해 뜨는 영상(sunrise-ssang.mp4) 프레임에서 뽑은 값이고, 밤 구간의 청록은 피그마 brand/deep(#0E3A45)이다.
-// 섹션마다 시작색(from)과 끝색(to)을 갖고, 앞 섹션의 끝색이 다음 섹션의 시작색이 된다.
+// 드르륵 전용 페이지. 단색 바탕이 밤(검정) -> 편의점 앞(남색) -> 해 뜨기 -> 아침(하늘색) 순서로 바뀐다.
+// 장 넘김은 피그마 최종발표 페이지의 설정을 따른다: 0.5초 뒤 1.25초 스마트 애니메이트, 디졸브 0.4초.
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import Dev from './Device.jsx'
 import LivePhone from './LivePhone.jsx'
 import { cv } from '../../tokens.js'
 
@@ -25,8 +25,8 @@ const Stars = () => (
   </svg>
 )
 
-const Sky = ({ from, to, stars, className = '', children, style }) => (
-  <section className={`dk-s ${className}`} style={{ background: `linear-gradient(${from}, ${to})`, ...style }}>{stars && <Stars />}{children}</section>
+const Sky = ({ bg, stars, className = '', children, style }) => (
+  <section className={`dk-s ${className}`} style={{ background: bg, ...style }}>{stars && <Stars />}{children}</section>
 )
 const Head = ({ k, t, b, big }) => (
   <div className={`dk-h rv rt${big ? ' big' : ''}`}>{k && <p className="v-kick">{k}</p>}<h2>{t}</h2>{b && <p className="dk-b">{b}</p>}</div>
@@ -60,19 +60,52 @@ function Scenario({ steps }) {
       <div className="dk-stage">
         {steps.map((x, k) => <img key={k} className={`dk-peek${k === n ? ' on' : ''}`} src={`${P}3d/${x.chair}.webp`} alt="" aria-hidden="true" width="1254" height="1254" loading="lazy" />)}
         <div className="dk-phone">
-          {s.media.live ? <LivePhone key={n} i={s.media}><Clip i={s.media} /></LivePhone> : <div className="v-live"><Clip key={n} i={s.media} /></div>}
+          <Dev>{s.media.live ? <LivePhone key={s.media.live} i={s.media}><Clip i={s.media} /></LivePhone> : <Clip key={n} i={s.media} />}</Dev>
         </div>
       </div>
       <ol className="dk-steps">
-        {steps.map((x, k) => <li key={k} className={`dk-step${k === n ? ' on' : ''}`}><div><h3>{x.title}</h3><p className="dk-b">{x.body}</p></div></li>)}
+        {steps.map((x, k) => <li key={k} className={`dk-step${k === n ? ' on' : ''}`}><div><h3>{x.title}</h3>{x.body && <p className="dk-b">{x.body}</p>}</div></li>)}
       </ol>
     </div>
   )
 }
 
+// 원본 발표 장이 제자리에서 넘어간다. 스크롤한 만큼 다음 장으로 바뀐다.
+function Turn({ n, alts }) {
+  const ref = useRef(null)
+  const [k, setK] = useState(0)
+  useEffect(() => onScroll(() => {
+    const r = ref.current.getBoundingClientRect(), H = window.innerHeight
+    setK(Math.min(n - 1, Math.max(0, Math.floor((-r.top / Math.max(1, r.height - H)) * n))))
+  }), [n])
+  return (
+    <section className="dk-turn" ref={ref} style={{ height: `${100 + n * 55}svh`, background: ['#000000', '#101315', '#111416', '#060708'][k] }}>
+      <div>{alts.map((a, j) => <img key={j} className={j === k ? 'on' : j < k ? 'past' : ''} src={`${P}turn/${j + 1}.webp`} width="2400" height="1350" alt={a} aria-hidden={j !== k} loading="lazy" />)}</div>
+    </section>
+  )
+}
+
+// 원본 덱의 Concept 장처럼 의자가 화면을 가로지르고, 지나간 자리에 편의점 앞 밤 장면이 열린다.
+function Pass({ children }) {
+  const ref = useRef(null)
+  useEffect(() => onScroll(() => {
+    const el = ref.current, r = el.getBoundingClientRect(), H = window.innerHeight
+    const p = still() ? 1 : Math.min(1, Math.max(0, -r.top / Math.max(1, (r.height - H) * 0.8)))
+    el.style.setProperty('--p', p.toFixed(4))
+  }), [])
+  return (
+    <section className="dk-pass" ref={ref}>
+      <div>
+        <img className="bg" src={`${P}night.webp`} width="2596" height="1907" alt="편의점 앞에 의자들이 둘러앉은 밤 장면" loading="lazy" />
+        <img className="ch" src={`${P}3d/B-chair-blue.webp`} width="1254" height="1254" alt="" aria-hidden="true" loading="lazy" />
+        {children}
+      </div>
+    </section>
+  )
+}
+
 // 해 뜨는 장면: 스크롤한 만큼 앱 영상 프레임이 넘어가고, 화면 양옆과 위아래 하늘색도 같은 프레임 색을 따라간다.
 const FR = 16
-const TOP = [[0, 0, 0], [16, 19, 25], [34, 40, 52], [54, 65, 82], [77, 88, 112], [93, 109, 133], [111, 128, 152], [124, 143, 166], [140, 159, 184], [153, 175, 197], [161, 185, 207], [174, 199, 217], [178, 205, 223], [182, 212, 229], [187, 217, 232], [190, 220, 235]]
 const MID = [[15, 34, 84], [40, 54, 97], [69, 74, 111], [97, 99, 126], [129, 123, 143], [152, 146, 157], [169, 163, 169], [180, 175, 179], [194, 191, 196], [204, 203, 208], [214, 210, 218], [220, 220, 222], [220, 224, 228], [221, 227, 234], [226, 230, 235], [226, 232, 236]]
 const rgb = (c) => `rgb(${c.join(' ')})`
 function Sunrise({ children }) {
@@ -92,10 +125,9 @@ function Sunrise({ children }) {
       const q = Math.min(1, Math.max(0, (p - 0.12) / 0.62))
       want = Math.round(q * (FR - 1))
       if (want !== last) draw(want)
-      el.style.setProperty('--t', rgb(TOP[want])); el.style.setProperty('--m', rgb(MID[want]))
+      el.style.setProperty('--m', rgb(MID[want]))
       const [lr, lg, lb] = MID[want].map((v) => (v / 255) ** 2.2)
       el.style.setProperty('--tx', 0.2126 * lr + 0.7152 * lg + 0.0722 * lb > 0.31 ? '#0B0B0D' : '#F8F8F8') // 하늘 밝기에 따라 대비가 큰 쪽
-      el.style.setProperty('--night', String(Math.min(1, Math.max(0, 1 - q * 3)))); el.style.setProperty('--day', String(Math.min(1, Math.max(0, (q - 0.8) * 5))))
     }
     return onScroll(step)
   }, [])
@@ -116,28 +148,27 @@ export default function DrrrkCase({ d }) {
   return (
     <main className="dk">
       <style>{css}</style>
-      <Sky from="#000000" to="#0A2229" stars className="dk-hero">
+      <Sky bg="#000000" stars className="dk-hero">
         <h1><img src={`${P}logo.svg`} alt="Drrrk 드르륵" width="91" height="34" /></h1>
         <img className="dk-hero-chair" src={`${P}3d/B-chair-blue.webp`} alt="" aria-hidden="true" width="1254" height="1254" />
+        <span className="dk-say a" aria-hidden="true">나만 예민한 거 아니지?</span>
+        <span className="dk-say b" aria-hidden="true">나도 비슷한 일 있었음..</span>
         <p className="dk-sub">{d.sub}</p>
       </Sky>
 
-      <Sky from="#0A2229" to="#000000" className="dk-lead">
+      <Sky bg="#000000" className="dk-lead">
         <p className="v-lead rv rt">{d.lead}</p>
         <div className="rv rt"><Dl list={d.dl} /><Links list={d.links} /></div>
       </Sky>
 
-      <div className="dk-truth">
-        <img src={`${P}truth.webp`} width="2880" height="1620" alt="밤거리에 놓인 플라스틱 의자" loading="lazy" />
-        <Head k={d.truth.k} t={d.truth.t} b={d.truth.b} big />
-      </div>
+      <Turn n={4} alts={['밤거리에 놓인 플라스틱 의자', '드르륵, 칵! 진실의 의자를 아시나요?', '드르륵 칵 의자의 유래', '서로의 고민을 털어놓으며 고민을 해결하는 긍정적인 해소 경험을 의미하는 의자']} />
 
-      <Sky from="#000000" to="#0E3A45" className="dk-talk">
+      <Sky bg="#000000" className="dk-talk">
         <Head k={d.talk.k} t={d.talk.t} b={d.talk.b} />
         <div className="dk-q">{d.talk.q.map(([q, w]) => <figure key={w} className="rv rt"><blockquote>{q}</blockquote><figcaption>{w}</figcaption></figure>)}</div>
       </Sky>
 
-      <Sky from="#0E3A45" to="#04060C" className="dk-way">
+      <Sky bg="#000000" className="dk-way">
         <Head k={d.way.k} t={d.way.t} b={d.way.b} />
         <div className="dk-fork rv rm">
           <ol>{d.way.steps.map((s) => <li key={s}>{s}</li>)}</ol>
@@ -146,21 +177,18 @@ export default function DrrrkCase({ d }) {
         </div>
       </Sky>
 
-      <div className="dk-kv">
-        <Head k={d.concept.k} t={d.concept.t} b={d.concept.b} big />
-        <img src={`${P}night.webp`} width="2596" height="1907" alt="편의점 앞에 의자들이 둘러앉은 밤 장면" loading="lazy" />
-      </div>
+      <Pass><Head k={d.concept.k} t={d.concept.t} b={d.concept.b} big /></Pass>
 
-      <Sky from="#0B1836" to="#0F2254" stars className="dk-row">
+      <Sky bg="#0F2254" stars className="dk-row">
         <div className="dk-chairs rv rm">{d.concept.chairs.map(([n, a]) => <img key={n} src={`${P}3d/${n}.webp`} alt={a} width="1254" height="1254" loading="lazy" />)}</div>
       </Sky>
 
-      <Sky from="#0F2254" to="#0A1430" className="dk-scen">
+      <Sky bg="#0F2254" className="dk-scen">
         <Head k={d.scen.k} t={d.scen.t} b={d.scen.b} />
         <Scenario steps={d.scen.steps} />
       </Sky>
 
-      <Sky from="#0A1430" to="#000000" stars className="dk-icons">
+      <Sky bg="#000000" stars className="dk-icons">
         <Head k={d.icons.k} t={d.icons.t} b={d.icons.b} />
         <img className="rv rm" src={`${P}fig-icons.webp`} width="2400" height="631" alt="앱 아이콘과 이모지 전체" loading="lazy" />
       </Sky>
@@ -169,21 +197,18 @@ export default function DrrrkCase({ d }) {
         <Head t={d.sun.t} b={d.sun.b} big />
       </Sunrise>
 
-      <Sky from="#BEDCEB" to="#E2E8EC" className="dk-day dk-report">
+      <Sky bg="#BEDCEB" className="dk-day dk-report">
         <div className="dk-two">
-          <Head k={d.report.k} t={d.report.t} b={d.report.b} />
-          <div className="dk-phone rv rm"><LivePhone i={d.report.media}><Clip i={d.report.media} /></LivePhone></div>
+          {[d.report, d.clip].map((x) => (
+            <div key={x.k} className="dk-pair">
+              <div className="dk-phone rv rm"><Dev><LivePhone i={x.media}><Clip i={x.media} /></LivePhone></Dev></div>
+              <Head k={x.k} t={x.t} b={x.b} />
+            </div>
+          ))}
         </div>
       </Sky>
 
-      <Sky from="#E2E8EC" to="#FFFFFF" className="dk-day dk-clip">
-        <div className="dk-two r">
-          <Head k={d.clip.k} t={d.clip.t} b={d.clip.b} />
-          <div className="dk-phone rv rm"><LivePhone i={d.clip.media}><Clip i={d.clip.media} /></LivePhone></div>
-        </div>
-      </Sky>
-
-      <Sky from="#FFFFFF" to="#36D2FF" className="dk-day dk-end">
+      <Sky bg="#36D2FF" className="dk-day dk-end">
         <img className="dk-end-logo" src={`${P}logo-ink.svg`} alt="Drrrk" width="91" height="34" loading="lazy" />
         <div className="dk-lead">
           <p className="v-lead rv rt">{d.end.lead}</p>
@@ -201,7 +226,7 @@ const css = `
 .dk{color:#F8F8F8;overflow:clip}
 .dk-s{position:relative}
 .dk-s > *{position:relative}
-.dk-s > .dk-stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 78%,transparent)}
+.dk-s > .dk-stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .dk h2,.dk h3{font-family:var(--ft);font-weight:800;letter-spacing:-0.02em;line-height:1.35;font-size:${cv.t.title}}
 .dk h3{font-size:${cv.t.sub}}
 .dk .big h2{font-size:clamp(28px,3.7vw,64px);line-height:1.28}
@@ -210,19 +235,33 @@ const css = `
 .dk .v-top{mix-blend-mode:difference}
 
 .dk-hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;padding-top:clamp(84px,11svh,130px);overflow:hidden}
-.dk-hero::before{content:'';position:absolute;left:50%;top:52%;width:76vw;height:76vw;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgb(54 210 255 / .26),transparent)}
 .dk-hero h1{width:min(54vw,94svh);z-index:0}
 .cv .dk-hero h1 img{width:100%;height:auto}
-.cv .dk-hero .dk-hero-chair{width:min(46vw,60svh);height:auto;margin-top:calc(min(54vw,94svh) * -.095);z-index:1;-webkit-mask-image:linear-gradient(#000 62%,transparent 92%);mask-image:linear-gradient(#000 62%,transparent 92%);animation:dk-sit 900ms ${cv.ease} both}
+.cv .dk-hero .dk-hero-chair{width:min(46vw,54svh);height:auto;margin-top:calc(min(54vw,94svh) * -.095);z-index:1;animation:dk-sit 900ms ${cv.ease} both,dk-tilt 1250ms cubic-bezier(.16,1,.3,1) 900ms forwards}
 .dk-sub{position:absolute !important;left:0;right:0;bottom:clamp(32px,6svh,64px);text-align:center;font-size:${cv.t.lead};font-weight:600;padding:0 24px;z-index:2}
 @keyframes dk-sit{from{transform:translateY(90px);opacity:0}}
 
 .dk-lead{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--edge);padding:${pad} var(--edge)}
 .dk-lead .v-lead{max-width:26em}
 
-.dk-truth{position:relative;background:#000}
-.cv .dk-truth > img{width:100%;height:clamp(560px,62vw,1200px);object-fit:cover;object-position:40% 50%;-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 62%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 62%,transparent)}
-.dk-truth .dk-h{position:absolute;right:0;bottom:8%;width:54%}
+.dk-turn{position:relative;transition:background-color 400ms ease-in-out}
+.dk-turn > div{position:sticky;top:0;height:100svh;overflow:hidden}
+.cv .dk-turn img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateX(6vw);transition:opacity 400ms ease-in-out,transform 1250ms cubic-bezier(.16,1,.3,1)}
+.cv .dk-turn img:first-child{object-fit:cover}
+.cv .dk-turn img.on{opacity:1;transform:none}
+.cv .dk-turn img.past{transform:translateX(-6vw)}
+.dk-pass{position:relative;height:240svh;background:#000;--p:0}
+.dk-pass > div{position:sticky;top:0;height:100svh;overflow:hidden}
+.cv .dk-pass .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 88%;clip-path:inset(0 calc(100% - var(--p) * 100%) 0 0)}
+.cv .dk-pass .ch{position:absolute;width:86svh;max-width:none;height:auto;top:14svh;left:0;transform:translateX(calc(-62svh + var(--p) * (100vw + 80svh))) rotate(calc(-16deg + var(--p) * 40deg))}
+.dk-pass .dk-h{position:absolute;left:0;right:0;top:9svh;text-align:center;z-index:2}
+.cv .dk-pass h2{max-width:11.5em;margin-left:auto;margin-right:auto;text-wrap:balance}
+.dk-pass .dk-b{margin-left:auto !important;margin-right:auto !important}
+.dk-say{position:absolute !important;z-index:2;padding:12px 18px;border-radius:14px;font-weight:700;font-size:${cv.t.body};animation:dk-say 500ms ${cv.ease} both}
+.dk-say.a{left:60%;top:47%;background:#36D2FF;color:#0B0B0D;animation-delay:1500ms}
+.dk-say.b{right:64%;top:60%;background:#1D2226;color:#F8F8F8;animation-delay:1900ms}
+@keyframes dk-say{from{opacity:0;transform:translateY(18px)}}
+@keyframes dk-tilt{to{transform:rotate(-12deg)}}
 
 .dk-talk{padding:clamp(56px,6vw,110px) 0 ${pad}}
 .dk-q{display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(28px,4vw,72px);padding:0 var(--edge);margin-top:clamp(48px,5vw,92px)}
@@ -246,10 +285,6 @@ const css = `
 .dk-ends .in{top:81.9%}
 .cv .dk-ends img{width:clamp(130px,13vw,220px);height:auto;margin-bottom:10px}
 
-.dk-kv{position:relative;background:linear-gradient(#04060C,#0B1836);padding-top:clamp(40px,5vw,90px)}
-.dk-kv .dk-h{position:relative;z-index:1;text-align:center}
-.dk-kv .dk-b{margin-left:auto !important;margin-right:auto !important}
-.cv .dk-kv > img{width:100%;height:auto;margin-top:-9vw;-webkit-mask-image:linear-gradient(transparent 2%,#000 30%,#000 70%,transparent 98%);mask-image:linear-gradient(transparent 2%,#000 30%,#000 70%,transparent 98%)}
 
 .dk-row{padding:0 0 clamp(60px,7vw,130px)}
 .dk-chairs{display:flex;justify-content:center;align-items:flex-end;margin:0 -3vw}
@@ -262,8 +297,7 @@ const css = `
 .dk-step{min-height:78svh;display:flex;align-items:center}
 .dk-step > div{transition:opacity 400ms ${cv.ease};opacity:.35}
 .dk-step.on > div{opacity:1}
-.dk-phone{width:min(400px,40svh,78vw);position:relative;z-index:1;border-radius:clamp(26px,3vw,46px);overflow:hidden;box-shadow:0 0 clamp(40px,6vw,110px) rgb(54 210 255 / .34)}
-.cv .dk-phone video{width:100%;height:100%;object-fit:cover;object-position:top}
+.dk-phone{width:min(400px,41svh,78vw);position:relative;z-index:1}
 .dk-stage .dk-peek{position:absolute;right:-13vw;bottom:2svh;width:36vw;height:auto;opacity:0;transform:translateX(12vw) rotate(8deg);transition:opacity 500ms ${cv.ease},transform 700ms ${cv.ease}}
 .cv .dk-stage .dk-peek{width:36vw}
 .dk-stage .dk-peek.on{opacity:1;transform:none}
@@ -271,20 +305,17 @@ const css = `
 .dk-icons{padding:clamp(60px,7vw,130px) 0 clamp(40px,5vw,90px)}
 .cv .dk-icons > img{width:100%;height:auto;margin-top:clamp(36px,4vw,72px);mix-blend-mode:screen}
 
-.dk-sun{position:relative;height:330svh;--t:#000;--m:rgb(15 34 84);--night:1;--day:0;background:linear-gradient(#000,#000 40%,#BEDCEB 90%)}
-.dk-sun-in{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(var(--t),var(--m) 46%,color-mix(in srgb,var(--m) 50%,rgb(35 90 150)) 100%)}
-.dk-sun canvas{position:absolute;right:0;bottom:-46svh;width:max(62vw,88svh);height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
-.dk-sun-in::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(#000,transparent 34%);opacity:var(--night)}
-.dk-sun-in::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 62%,#BEDCEB);opacity:var(--day)}
+.dk-sun{position:relative;height:330svh;--m:rgb(15 34 84);background:var(--m)}
+.dk-sun-in{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--m)}
+.dk-sun canvas{position:absolute;right:0;bottom:0;width:52vw;height:100%;object-fit:cover;object-position:50% 62%}
 .dk-sun-t{position:absolute;inset:0;max-width:52vw;z-index:2;display:flex;align-items:center;color:var(--tx,#F8F8F8);transition:color 240ms linear}
 
 .dk-day{color:#0B0B0D}
 .dk-day .v-kick,.dk-day .v-link{color:#0B5A74 !important}
-.dk-two{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 var(--edge)}
-.dk-two .dk-h{padding:0}
-.dk-two .dk-phone{justify-self:center;box-shadow:0 30px 80px rgb(11 90 116 / .28)}
-.dk-two.r .dk-h{order:2}
-.dk-report,.dk-clip{padding:clamp(60px,7vw,130px) 0}
+.dk-two{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,4vw,72px);padding:0 var(--edge)}
+.dk-pair{display:grid;grid-template-columns:min(47%,38svh) 1fr;column-gap:clamp(20px,2.4vw,44px);align-items:end}
+.dk-pair .dk-phone{width:100%}.dk-pair .dk-h{padding:0 0 2svh}.cv .dk-pair h2{font-size:${cv.t.sub}}
+.dk-report{padding:clamp(60px,7vw,130px) 0}
 .dk-end{padding-top:${pad};overflow:hidden}
 .cv .dk-end .dk-end-logo{width:min(60vw,820px);height:auto;margin:0 var(--edge)}
 .dk-end .dk-lead{padding-top:clamp(48px,5vw,92px);padding-bottom:clamp(60px,6vw,110px)}
@@ -296,23 +327,23 @@ ${M}{
 .dk-hero h1{width:84vw}.cv .dk-hero .dk-hero-chair{width:92vw;margin-top:-8vw}
 .dk-hero{padding-top:20svh}
 .dk-lead,.dk-two{grid-template-columns:1fr;row-gap:40px}
-.dk-two.r .dk-h{order:0}
-.dk-truth .dk-h{position:relative;width:auto;bottom:auto;margin-top:-90px}
+.dk-pair{grid-template-columns:1fr;row-gap:24px;justify-items:center;margin-bottom:32px}.dk-pair .dk-phone{width:72vw}.dk-pair .dk-h{order:-1;width:100%}
+.dk-say.a{left:auto;right:18px;top:38%}.dk-say.b{right:auto;left:18px;top:74%}
+.cv .dk-pass .ch{width:64svh;transform:translateX(calc(-64svh + var(--p) * (100vw + 66svh))) rotate(calc(-16deg + var(--p) * 40deg))}
 .dk-q{grid-template-columns:1fr;row-gap:36px}
 .dk-fork{grid-template-columns:1fr}.cv .dk-fork ol{grid-template-columns:1fr;row-gap:22px;padding-left:36px}
 .dk-fork ol::before{left:8px;right:auto;top:8px;bottom:-40px;width:4px;height:auto;margin:0}
 .dk-fork li{transform:none;padding:0}.dk-fork li::after{left:-36px;top:6px;bottom:auto}
 .dk-fork svg{display:none}.dk-ends{height:auto;padding:52px 0 0 36px}.dk-ends p{position:relative;left:0;transform:none;top:auto !important}.dk-ends .in{margin-top:28px}
-.cv .dk-kv > img{width:150%;max-width:none;margin:-4vw 0 0 -25%}
 .dk-chairs{flex-wrap:wrap;margin:0}.cv .dk-chairs img{width:34vw;margin:0 -1vw}
 .dk-chairs.end{flex-wrap:nowrap}.cv .dk-chairs.end img{width:32vw}
 .dk-sc{display:block;padding:0}.dk-stage{height:66svh;top:0;z-index:2;align-items:flex-end;padding-bottom:12px}
 .dk-stage .dk-phone{width:min(29svh,60vw)}.cv .dk-stage .dk-peek{width:56vw;right:-22vw}
 .cv .dk-steps{padding:0 24px 8svh}.dk-step{min-height:56svh}
 .cv .dk-icons > img{width:220%;max-width:none}.dk-icons{overflow:hidden}
-.dk-sun canvas{width:max(100vw,60svh);bottom:auto;top:0;right:50%;transform:translateX(50%);-webkit-mask-image:none;mask-image:none}
-.dk-scen{background:linear-gradient(#0F2254 calc(100% - 8svh),#0A1430) !important}.dk-stage{background:linear-gradient(#0F2254 95%,transparent)}
+.dk-sun canvas{width:100%}
+.dk-stage{background:#0F2254}
 .dk-sun-t{align-items:flex-start;padding-top:12svh;max-width:none}
 }
-@media (prefers-reduced-motion:reduce){.cv .dk-hero .dk-hero-chair{animation:none}.dk-sun{height:100svh}}
+@media (prefers-reduced-motion:reduce){.cv .dk-hero .dk-hero-chair{animation:none}.dk-say{animation:none}.dk-sun,.dk-pass{height:100svh}}
 `

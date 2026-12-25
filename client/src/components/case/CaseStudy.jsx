@@ -7,7 +7,14 @@ import { ChevronLeft, ArrowUpRight } from 'lucide-react'
 import { caseCss } from './caseCss.js'
 import FlowScene from './FlowScene.jsx'
 import LivePhone from './LivePhone.jsx'
+import Dev from './Device.jsx'
+import DeckView from './DeckView.jsx'
+import { compose, isDeck } from './compose.js'
+import Proto from './Proto.jsx'
+import { liveOf } from '../../data/live.js'
 import DrrrkCase from './DrrrkCase.jsx'
+import Stage, { stageCss } from './Stage.jsx'
+import EmbedCase, { embedCss } from './EmbedCase.jsx'
 import { cv } from '../../tokens.js'
 import slideCut from '../../data/slideCut.json'
 
@@ -56,8 +63,11 @@ function Vid({ i }) {
   }, [])
   return <video ref={ref} src={i.video} poster={i.src} width={i.w} height={i.h} muted loop playsInline preload="metadata" aria-label={i.alt || undefined} />
 }
-const Pic = ({ i }) => (i.video ? <Vid i={i} /> : <img src={i.src} width={i.w} height={i.h} alt={i.alt || ''} loading="lazy" decoding="async" />)
-const Phone = ({ i }) => <div className="v-phone">{i.live ? <LivePhone i={i}><Pic i={i} /></LivePhone> : <Pic i={i} />}</div>
+const Still = ({ i }) => (i.video ? <Vid i={i} /> : <img src={i.src} width={i.w} height={i.h} alt={i.alt || ''} loading="lazy" decoding="async" />)
+const Pic = ({ i }) => { const url = liveOf(i); return url ? <LivePhone i={i} url={url}><Still i={i} /></LivePhone> : <Still i={i} /> }
+const Phone = ({ i }) => (i.w / i.h > 0.36 && i.w / i.h < 0.5 ? <Dev><Pic i={i} /></Dev> : <div className="v-plain"><Pic i={i} /></div>)
+// 실제 앱을 끼운 자리의 설명에서는 '녹화' 표기를 뺀다.
+const cap = (i) => (liveOf(i) ? (i.alt || '').replace(/,?\s*[^,]*녹화$/, '') : i.alt)
 const Body = ({ list = [] }) => list.map((p, k) => <p key={k} className="v-body"><N t={p} /></p>)
 const Txt = ({ b }) => (
   <>
@@ -83,7 +93,7 @@ const Meta = ({ b }) => (
     {b.links && <Links list={b.links} />}
   </div>
 )
-const Shot = ({ i }) => <figure className="v-screen rv rm"><Pic i={i} />{i.alt && <figcaption className="v-cap">{i.alt}</figcaption>}</figure>
+const Shot = ({ i }) => <figure className="v-screen rv rm"><Pic i={i} />{cap(i) && <figcaption className="v-cap">{cap(i)}</figcaption>}</figure>
 
 
 // 검수 3차 1항 (3): 실제 캡처 여러 장을 같은 자리에서 차례로 바꿔 흐름을 저절로 보여 준다. 화면에 들어오면 재생, 나가면 정지.
@@ -109,7 +119,7 @@ function Demo({ frames, kind }) {
   )
   return (
     <figure ref={ref} className={`v-demo ${kind || 'screen'}`} data-free>
-      {kind === 'phone' ? <div className="v-phone">{stack}</div> : <div className="v-screen">{stack}</div>}
+      {kind === 'phone' ? <Dev>{stack}</Dev> : <div className="v-screen">{stack}</div>}
       <figcaption className="v-cap" aria-live="off">{frames[n].alt}</figcaption>
     </figure>
   )
@@ -118,6 +128,7 @@ function Demo({ frames, kind }) {
 const media = (m) => {
   if (m.demo) return <div className={`v-split-m ${m.kind === 'phone' ? 'phone' : 'screen'} rv rm`}><Demo frames={m.demo} kind={m.kind} /></div>
   if (m.screen) return <div className="v-split-m screen rv rm"><Shot i={m.screen} /></div>
+  if (m.proto) return <div className="v-split-m phone rv rm"><Dev><Proto p={m.proto} /></Dev></div>
   if (m.photo) return <figure className="v-split-m photo rv rm"><Pic i={m.photo} />{m.photo.alt && <figcaption>{m.photo.alt}</figcaption>}</figure>
   if (m.phone) return <figure className="v-split-m phone rv rm"><Phone i={m.phone} /></figure>
   if (m.pair) return (
@@ -128,8 +139,6 @@ const media = (m) => {
   return null
 }
 
-// 발표 장표(16:9, /s/ 폴더)만 모인 칸인지
-const isDeck = (b) => b.images.every((g) => /\/s\//.test(g.src) && !g.video && Math.abs(g.w / g.h - 16 / 9) < 0.02)
 
 // 섹션 바탕을 첫 장표 바탕색에 맞추고, 글자와 강조색은 그 위에서 대비 4.5를 넘는 색으로 고른다.
 const lum = (h) => { const [r, g, b] = [1, 3, 5].map((k) => { const v = parseInt(h.slice(k, k + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }); return 0.2126 * r + 0.7152 * g + 0.0722 * b }
@@ -146,9 +155,9 @@ const paint = (bg, t) => {
 // 1) 장표 바탕이 페이지색과 거의 같으면 페이지색을 장표색으로 바꿔 한 색으로 만든다.
 // 2) 색 지정이 없는 글 칸은 바로 앞 장표의 마지막 색을 이어받는다.
 // 3) 그림 없이 글만 있는 칸은 바탕을 바꾸지 않는다. 좁은 색 띠가 얼룩처럼 보이기 때문이다.
-// 4) 색이 달라지는 자리에는 앞 색에서 뒤 색으로 넘어가는 이음 구간을 둔다.
+// 4) 색이 달라지는 자리는 그라데이션 없이 단색으로 바로 바꾼다.
 const flowTones = (list, t) => {
-  const isD = (b) => b.type === 'gallery' && isDeck(b)
+  const isD = (b) => b.type === 'deck' || isDeck(b)
   const slides = list.filter(isD).flatMap((b) => b.images.map((g) => slideCut[g.src]?.bg)).filter(Boolean)
   const count = (c) => slides.filter((x) => x === c).length
   const page = [...new Set(slides)].filter((c) => near(c, t.page)).sort((a, b) => count(b) - count(a))[0] || t.page
@@ -159,7 +168,7 @@ const flowTones = (list, t) => {
     if (isD(b)) {
       bg = snap(slideCut[b.images[0].src]?.bg || carry); out = snap(slideCut[b.images[b.images.length - 1].src]?.bg || bg); carry = out
     } else {
-      const art = b.img || b.images || b.media || b.phones || b.screens || b.frames
+      const art = b.items && b.media || b.img || b.images || b.media || b.phones || b.screens || b.frames
       const own = art && (b.type === 'band' ? (b.tone === 'brand' ? t.band : t.deep) : t[b.bg])
       bg = own || (b.type === 'hero' || b.type === 'lead' ? page : carry)
       if (own) carry = page
@@ -168,6 +177,15 @@ const flowTones = (list, t) => {
     const from = prev; prev = out
     return { bg, from, join: from !== bg, deck: isD(b), out }
   }) }
+}
+
+// 문장(~다, ~요)으로 끝나는 글에는 항상 마침표를 찍는다. 그림 설명과 주소는 건드리지 않는다.
+const SKIP = ['src', 'video', 'alt', 'url', 'label', 'live', 'img', 'type', 'bg', 'logo', 'icon']
+const stop = (v, k) => {
+  if (typeof v === 'string') return SKIP.includes(k) || !/[가-힣]{1,}[다요][”"']?$/.test(v.trim()) || v.length < 8 ? v : v.trim().replace(/([”"']?)$/, '.$1')
+  if (Array.isArray(v)) return v.map((x) => stop(x, k))
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([n, x]) => [n, n === 'proto' ? x : stop(x, n)]))
+  return v
 }
 
 const blocks = {
@@ -203,9 +221,35 @@ const blocks = {
       {(b.title || b.lead || b.body) && <div className={`${b.word || b.img ? 'v-after ' : ''}v-pad rv rt`}><Txt b={b} /></div>}
     </section>
   ),
-  split: (b) => (
+  // 휴대폰 여러 대를 한 화면에 나란히. 글은 자기 휴대폰 바로 위에 붙인다.
+  phones: (b) => (
     <section className="v-sec">
-      <div className={`v-split${b.side === 'r' ? ' r' : ''}${b.media.screen || b.media.pair || (b.media.demo && b.media.kind !== 'phone') ? ' wide' : ''}`}>
+      <div className={`v-row n${b.items.length}${b.pairs ? ' pairs' : ''}`} data-free>
+        {b.items.map((x, k) => <div key={k} className="v-cell"><div className="v-cell-t rv rt"><Txt b={x} /></div>{media(x.media)}</div>)}
+      </div>
+    </section>
+  ),
+  // 가로 화면 2~3장, 또는 가로 화면과 휴대폰을 같은 높이로.
+  set: (b) => {
+    const tall = b.items.every((x) => { const g = x.media.photo || x.media.screen; return g && g.h >= g.w })
+    return (
+      <section className="v-sec">
+        <div className={`v-set n${b.items.length}${b.duo ? ' duo' : ''}${tall ? ' tall' : ''}`} data-free>
+          {b.items.map((x, k) => <div key={k} className={`v-cell${x.media.phone || x.media.proto ? ' ph' : ''}`}>{media(x.media)}<div className="v-cell-t rv rt"><Txt b={x} />{x.list && <ol>{x.list.map((c, j) => <li key={j}>{c}</li>)}</ol>}</div></div>)}
+        </div>
+      </section>
+    )
+  },
+  stage: (b) => <Stage id={b.id} title={b.title} />,
+  deck: (b) => <DeckSec b={b} />,
+  split: (b) => (b.solo && ((!b.media.phone && !b.media.proto && !b.media.photo) || (!b.body && !b.list && String(b.title || '').length < 24)) ? (
+    <section className="v-sec v-solo">
+      <div className="v-pad rv rt"><Txt b={b} />{b.list && <ol>{b.list.map((c, k) => <li key={k}>{c}</li>)}</ol>}</div>
+      <div className={`v-solo-m${b.media.photo ? ' ph' : b.media.phone || b.media.proto ? ' one' : ''}`}>{media(b.media)}</div>
+    </section>
+  ) : (
+    <section className="v-sec">
+      <div className={`v-split${b.solo || b.media.pair ? ' solo' : ''}${b.side === 'r' ? ' r' : ''}${b.media.screen || b.media.pair || (b.media.demo && b.media.kind !== 'phone') ? ' wide' : ''}`}>
         <div className="v-split-t rv rt">
           <Txt b={b} />
           {b.list && <ol>{b.list.map((c, k) => <li key={k}>{c}</li>)}</ol>}
@@ -213,12 +257,12 @@ const blocks = {
         {media(b.media)}
       </div>
     </section>
-  ),
+  )),
   band: (b) => (
     <section className={`v-sec v-band v-on ${b.tone || 'dark'}`}>
       <div className={b.statement ? 'v-state rv rt' : 'v-pad rv rt'}><Txt b={b} /></div>
       {(b.screens || []).map((s, k) => <div key={k} className="v-inset"><Shot i={s} /></div>)}
-      {b.phones && <div className="v-flow" tabIndex={0} aria-label="화면 목록" data-free>{b.phones.map((p, k) => <figure key={k} className="rv rm"><Phone i={p} /><figcaption>{p.alt}</figcaption></figure>)}</div>}
+      {b.phones && <div className="v-flow" style={{ '--n': b.phones.length }} tabIndex={0} aria-label="화면 목록" data-free>{b.phones.map((p, k) => <figure key={k} className="rv rm"><Phone i={p} /><figcaption>{p.alt}</figcaption></figure>)}</div>}
       {b.items && <List items={b.items} />}
       {b.links && <div className="v-pad"><Links list={b.links} /></div>}
     </section>
@@ -234,7 +278,7 @@ const blocks = {
   flow: (b) => (
     <section className="v-sec">
       <div className="v-pad rv rt"><Txt b={b} /></div>
-      <div className="v-flow" tabIndex={0} aria-label="화면 목록" data-free>{b.phones.map((p, k) => <figure key={k} className="rv rm"><Phone i={p} /><figcaption>{p.alt}</figcaption></figure>)}</div>
+      <div className="v-flow" style={{ '--n': b.phones.length }} tabIndex={0} aria-label="화면 목록" data-free>{b.phones.map((p, k) => <figure key={k} className="rv rm"><Phone i={p} /><figcaption>{p.alt}</figcaption></figure>)}</div>
     </section>
   ),
   voices: (b) => (
@@ -254,19 +298,14 @@ const blocks = {
   ),
   gallery: (b) => (isDeck(b) ? (
     <section className="v-sec v-decksec">
-      {(b.title || b.lead || b.body) && <div className="v-pad rv rt"><Txt b={b} /></div>}
-      <div className="v-deck" data-free>
-        {b.images.map((g, k) => {
-          const c = k === 0 && b.title ? slideCut[g.src]?.cut || 0 : 0
-          return <figure key={k} className={c ? 'cut' : undefined} style={c ? { aspectRatio: `${g.w} / ${g.h - c}` } : undefined}><Pic i={g} /></figure>
-        })}
-      </div>
+      <div className="v-deck" data-free>{b.images.map((g, k) => <figure key={k}><Pic i={{ ...g, alt: g.alt || b.title }} /></figure>)}</div>
+      <div className="v-dv-t">{b.title && <h2>{b.title}</h2>}<Body list={b.body} /></div>
     </section>
   ) : (
     <section className="v-sec">
       {(b.title || b.lead || b.body) && <div className="v-pad rv rt"><Txt b={b} /></div>}
-      <div className={`v-gal c${b.cols || 1}${b.full ? ' full' : ''}`} data-free>
-        {b.images.map((g, k) => <figure key={k} className="rv rm"><Pic i={g} />{g.alt && <figcaption className="v-cap">{g.alt}</figcaption>}</figure>)}
+      <div className={`v-gal c${b.cols || 1}${b.full ? ' full' : ''}${b.images.every((g) => g.h > g.w * 1.1) ? ' tall' : ''}`} data-free>
+        {b.images.map((g, k) => <figure key={k} className="rv rm"><Pic i={g} />{cap(g) && <figcaption className="v-cap">{cap(g)}</figcaption>}</figure>)}
       </div>
     </section>
   )),
@@ -285,6 +324,13 @@ const blocks = {
       </div>
     </section>
   ),
+}
+
+// 넘겨 보는 동안 섹션 바탕도 보고 있는 장의 바탕색으로 바뀐다.
+function DeckSec({ b }) {
+  const ref = useRef(null)
+  const turn = (k) => { const c = slideCut[b.slides[k].src]?.bg, el = ref.current?.closest('.v-tone'); if (c && el) { el.style.setProperty('--page', c); const [r, g, z] = [1, 3, 5].map((j) => parseInt(c.slice(j, j + 2), 16)); el.style.setProperty('--ink', 0.299 * r + 0.587 * g + 0.114 * z > 140 ? '#111111' : '#FFFFFF') } }
+  return <section className="v-sec v-decksec" ref={ref}><DeckView slides={b.slides} onTurn={turn} /></section>
 }
 
 function List({ items }) {
@@ -330,19 +376,19 @@ export default function CaseStudy({ data }) {
   useFonts(t.own ? t.font : undefined)
   const tt = { page: cv.page, ink: cv.text, deep: cv.dark, deepInk: cv.onDark, band: data.brand, ...t, accent: t.accent || data.brand }
   tt.alt = t.alt || tt.page
-  const { page, tones } = flowTones(data.blocks, tt)
+  const list = compose(stop(data.blocks || []))
+  const { page, tones } = flowTones(list, tt)
   useTopBar(ref)
   return (
     <div className="cv" ref={ref} data-tx={t.motion?.text || 'rise'} data-mx={t.motion?.media || 'rise'} data-dev={t.device || 'bezel'} data-flow={t.flow || 'stagger'} data-layout={(t.own && t.layout) || 'left'} data-glow={t.glow ? 'on' : 'off'}>
-      <style>{(t.own ? faces(t.font) : '') + caseCss(data.brand, { ...t, page })}</style>
-      <nav className="v-top"><Link to="/"><ChevronLeft size={18} aria-hidden="true" />작업 목록</Link></nav>
-      {data.page ? <DrrrkCase d={data.page} /> : (
+      <style>{(t.own ? faces(t.font) : '') + caseCss(data.brand, { ...t, page }) + stageCss + embedCss}</style>
+      {!data.embed && <nav className="v-top"><Link to="/"><ChevronLeft size={18} aria-hidden="true" />작업 목록</Link></nav>}
+      {data.embed ? <EmbedCase d={data.embed} /> : data.page ? <DrrrkCase d={data.page} /> : (
         <main style={paint(page, tt)}>
-          {data.blocks.map((b, k) => {
+          {list.map((b, k) => {
             const n = tones[k], next = tones[k + 1]
             return (
-              <div key={k} className={`v-tone ${b.type}${n.deck ? ' deck' : ''}${n.join ? ' join' : ''}${next?.join ? ' last' : ''}`} style={{ ...paint(n.bg, tt), '--from': n.from }}>
-                {n.join && <div className="v-join" aria-hidden="true" />}
+              <div key={k} className={`v-tone ${b.type}${n.deck ? ' deck' : ''}${n.join ? ' join' : ''}${next?.join ? ' last' : ''}`} style={paint(n.bg, tt)}>
                 {blocks[b.type](b, tt)}
               </div>
             )

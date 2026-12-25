@@ -21,15 +21,14 @@ export default {
   blocks: [
     {
       type: 'hero',
-      title: 'SOOM',
-      sub: '발달장애 아동이 스스로 감정을 가라앉힐 시간을 지키는 특수교사 기다림 지탱 시스템',
+      title: 'Soom',
+      sub: "발달장애 아동의 감정 조절 능력 회복을 위한 관찰 기록 기반 특수교사 지탱 시스템",
       // 표지: SOOM Stone 제품 렌더(사용자 지정 2026. 12. 10., KDM+ 사전과제 Stoneinside.png, 오른쪽 아래 표식 잘라냄).
       cover: i('stone', 2304, 1286, 'SOOM Stone'),
     },
     {
       type: 'lead',
-      lead: '아이에게 반응하지 않는 오브제가 발성과 압력, 움직임을 원본 그대로 기록하고, 교사는 상황이 끝난 뒤 직접 해석해 다음 기다림의 근거로 쌓습니다.',
-      body: ['아이가 감정 폭발을 외부 개입 없이 스스로 지나갈 때 자기 조절 능력이 자랍니다. 옆에서 개입하지 않고 기다리는 사람이 특수교사라는 점에서 출발했습니다.'],
+      lead: "기술이 감정 폭발을 즉시 해소하는 사이 발달장애 아동이 스스로 겪어야 할 경험이 사라지고 있습니다. 아이에게 반응하지 않는 오브제 SOOM Stone이 발성과 압력, 움직임을 원본 그대로 기록하고, 종료 후 교사가 직접 해석하고 기록하는 리뷰 구조로 교사의 기다림이 객관적 근거를 갖고 이어지도록 설계했습니다.",
       dl: [
         ['기간', '2026'],
         ['형태', '개인 프로젝트'],
@@ -39,52 +38,26 @@ export default {
     },
     {
       type: 'gallery',
-      kicker: 'Overview',
-      title: '기술이 빨리 달랠수록 아이가 배울 기회는\u00a0줄어듭니다',
-      body: [
-        'AI 보조 개입은 과제를 빨리 끝내게 돕지만 즉각 보상이 자기 조절을 배울 기회를 대신합니다. 출처: Gupta 외 IJERPH(2022)와 Klavina 외 Digital Health(2024).',
-        '외부 개입 없이 감정 폭발을 스스로 지날 때 감정 조절 회로가 작동합니다. 출처: Ochsner와 Gross, Nature Reviews Neuroscience(2005).',
-      ],
       images: [s(2)],
       cols: 1,
       full: true,
     },
-    {
-      type: 'chapter',
-      bg: 'alt',
-      kicker: 'Problem',
-      title: '생활지도 스트레스가 기다림을\u00a0멈춥니다',
-      body: [
-        '특수교사 스트레스는 생활지도가 2.92점으로 행정업무와 교과지도보다 높았습니다. 출처: 교육부와 국립특수교육원, 2025 특수교육 종단조사.',
-        '개입 시점을 판단할 근거가 없고 방임으로 오해받을 수 있다는 압박이 교사의 기다림을 멈추게 합니다.',
-      ],
-    },
+    
     {
       type: 'gallery',
-      kicker: 'User Research & IDI Analysis',
-      title: '인지부터 사후 회고까지 교사의 마음을\u00a0따라갔습니다',
-      body: ['기다리기로 결정한 뒤 외부 시선을 견디는 구간에서 막막함이 가장 컸고, 사후에 기록을 확인할 때 전문성 확신이 생겼습니다.'],
+      title: 'User Research & IDI Analysis',
       images: [i('experience-map', 2400, 632, '교사 경험 지도')],
       cols: 1,
       full: true,
     },
     {
       type: 'gallery',
-      kicker: 'Experience Restoration Design',
-      title: '반응하지 않는 오브제가 교사에게 해석할 자리를\u00a0남깁니다',
-      body: [
-        'SOOM Stone은 빛과 소리, 진동이 없고 460~520g 의료용 실리콘이라 감각이 예민한 아이도 양손으로 쥘 수 있습니다. MEMS 마이크 2개와 관성 센서(IMU)가 발성과 압력, 움직임을 가공 없이 기록합니다.',
-        '리뷰 앱은 교사의 관찰 입력을 먼저 받고 그다음 원본 신호 타임라인을 보여 줍니다. AI 분석과 진단 없이 교사가 직접 해석합니다.',
-      ],
       images: [s(4)],
       cols: 1,
       full: true,
     },
     {
       type: 'gallery',
-      kicker: 'Service Impact Projection',
-      title: '교사의 기다림 시간과 아이의 자발적 진정을 함께\u00a0봅니다',
-      body: ['특수교사 5인과 8주 동안 같은 아동을 4회 이상 관찰해 기다림 지속 시간과 판단 확신의 변화를 측정하는 검증 계획을 세웠습니다.'],
       images: [s(5)],
       cols: 1,
       full: true,
@@ -92,8 +65,7 @@ export default {
     {
       type: 'credits',
       bg: 'alt',
-      title: 'SOOM',
-      body: ['SOOM의 목표는 SOOM이 필요 없는 교사입니다.'],
+      title: 'Soom',
       dl: [['기간', '2026'], ['형태', '개인 프로젝트']],
       links: [{ label: '발표 자료 PDF', url: '/pdf/special-ed.pdf' }],
     },

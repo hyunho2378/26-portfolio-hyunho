@@ -74,7 +74,7 @@ export default function FlowScene({ b, children }) {
           </svg>
         </div>
         <ol className="v-fl-steps">
-          {b.steps.map((s) => <li key={s.title} className="v-fl-step"><div><h3 className="v-title">{s.title}</h3><p className="v-body">{s.body}</p></div></li>)}
+          {b.steps.map((s) => <li key={s.title} className="v-fl-step"><div><h3 className="v-title">{s.title}</h3>{s.body && <p className="v-body">{s.body}</p>}</div></li>)}
         </ol>
       </div>
     </section>

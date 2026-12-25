@@ -28,16 +28,12 @@ export default {
     {
       type: 'hero',
       title: "418: I'M A TEAPOT",
-      sub: '전공 전시회 홍보 포스터 공모전 웹사이트',
+      sub: "전공 전시회 포스터 공모전 큐레이션 웹사이트",
       screen: v('tp-home', ''),
     },
     {
       type: 'lead',
-      lead: '공모 안내와 출품작 19점, 수상작과 전시 현장 사진을 한 사이트에 모았습니다.',
-      body: [
-        '공모전 주제는 디지털 시대에도 지워지지 않는 사람의 흔적인 Human Touch였습니다.',
-        '제목 418 I’m a teapot은 1998년 만우절 농담에서 나온 웹 응답 코드로, 커피를 내리라는 명령에 서버가 찻주전자라서 못 내린다고 답하는 상황을 뜻합니다.',
-      ],
+      lead: "제4회 디지털인문예술전공 프로젝트 전시회 홍보 포스터 디자인 공모전 웹사이트 제작",
       dl: [
         ['기간', '2026. 5., 1주일'],
         ['공모', '2026. 5. 25.~6. 5., 한림대학교 인문사회 융합인재양성사업단(L-HUSS)과 디지털인문예술전공'],
@@ -51,32 +47,27 @@ export default {
       bg: 'deep',
       full: true,
       cols: 1,
-      kicker: 'Works',
-      title: '포스터를 누르면 큰 그림과 작품 소개가 열립니다',
-      body: ['출품작 19점을 번호 순서로 넷씩 세우고, 상세 화면 왼쪽에 포스터를 크게 두고 오른쪽에 작가가 쓴 작품 소개를 붙였습니다. 수상작 화면은 최우수작 아래에 우수상과 장려상을 잇습니다.'],
+      title: 'Works',
       images: [v('tp-content', '출품작 목록과 상세, 수상작, 사이트 녹화')],
     },
     {
       type: 'gallery',
       side: 'r',
-      kicker: 'Exhibition',
-      title: '출품 포스터는 전시장 복도의 이젤에 세웠습니다',
+      title: 'Exhibition',
       images: [i('photo-7190', 1500, 2000, '전시장 이젤 위 최우수작'), i('photo-7181', 1500, 2000, '복도를 따라 세운 출품 포스터')],
       cols: 2,
     },
     {
       type: 'split',
       bg: 'alt',
-      kicker: 'Gallery',
-      title: '현장 사진은 갤러리에서 넘겨 봅니다',
-      body: ['사진 아래 점을 누르면 다음 사진으로 미끄러져 넘어갑니다.'],
+      title: 'Gallery',
       media: { screen: v('tp-gallery', '') },
     },
     {
       type: 'band',
       tone: 'dark',
       kicker: 'Mobile',
-      title: '휴대폰에서는 포스터를 한 줄에 둘씩 놓습니다',
+      title: '모바일 화면',
       phones: [
         i('m-home', ...P, '첫 화면'),
         i('m-content', ...P, '출품작 목록'),
@@ -87,7 +78,6 @@ export default {
     {
       type: 'credits',
       title: "418: I'M A TEAPOT",
-      body: ['디지털인문예술전공 프로젝트 전시회 홍보 포스터 공모전 웹사이트'],
       dl: [['기간', '2026. 5., 1주일'], ['작업', '1인']],
       links,
     },
