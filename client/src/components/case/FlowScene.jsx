@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 
 const clamp = (v) => Math.min(1, Math.max(0, v))
 
-export default function FlowScene({ b, children }) {
+export default function FlowScene({ b, children, auto }) {
   const root = useRef(null)
   useEffect(() => {
     const el = root.current
@@ -31,8 +31,16 @@ export default function FlowScene({ b, children }) {
       fee.style.strokeDashoffset = -C * b.split[0] * g
       nodes.forEach((x, i) => x.classList.toggle('on', p >= b.nodes[i].at))
     }
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(lines.length + 1); return }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(lines.length + 1); steps.forEach((s) => s.classList.add('on')); return }
     let raf = 0
+    if (auto) { // 넘김 화면: 장이 보이면 단계를 차례로 재생한다
+      const n = steps.length
+      let t0 = 0
+      const run = (t) => { t0 = t0 || t; const p = Math.min(n, (t - t0 - 500) / 1300); draw(Math.max(0, p)); steps.forEach((s, i) => s.classList.toggle('on', p >= i)); if (p < n) raf = requestAnimationFrame(run) }
+      const io = new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); t0 = 0; if (e.isIntersecting) raf = requestAnimationFrame(run) }, { threshold: 0.5 })
+      io.observe(el)
+      return () => { cancelAnimationFrame(raf); io.disconnect() }
+    }
     const tick = () => {
       const stage = el.querySelector('.v-fl-stage').getBoundingClientRect()
       const wide = window.innerWidth >= 900
@@ -46,7 +54,7 @@ export default function FlowScene({ b, children }) {
     document.addEventListener('scroll', on, { passive: true, capture: true })
     window.addEventListener('resize', on)
     return () => { cancelAnimationFrame(raf); document.removeEventListener('scroll', on, { capture: true }); window.removeEventListener('resize', on) }
-  }, [b])
+  }, [b, auto])
   return (
     <section className="v-sec">
       {children}

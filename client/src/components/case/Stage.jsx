@@ -6,7 +6,7 @@ import boxes from '../../data/stageBoxes.json'
 const pad = (n) => String(n).padStart(2, '0')
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-function Slide({ src, s, on, past, alt }) {
+export function Slide({ src, s, on, past, alt }) {
   const pos = ([x, y, w, h]) => ({
     left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%`,
     backgroundImage: `url(${src})`, backgroundSize: `${10000 / w}% ${10000 / h}%`,

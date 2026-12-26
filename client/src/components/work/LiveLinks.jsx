@@ -1,4 +1,3 @@
-import { ExternalLink } from 'lucide-react'
 import { color, type as typeToken, space, layout, font, tracking, motion } from '../../tokens.js'
 
 export default function LiveLinks({ links }) {
@@ -36,7 +35,6 @@ export default function LiveLinks({ links }) {
             onMouseEnter={(e) => { e.currentTarget.style.opacity = '0.7' }}
             onMouseLeave={(e) => { e.currentTarget.style.opacity = '1' }}
           >
-            <ExternalLink size={16} aria-hidden="true" />
             {label}
           </a>
         )

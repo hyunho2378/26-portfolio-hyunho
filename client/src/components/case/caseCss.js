@@ -215,7 +215,7 @@ export const caseCss = (brand, theme = {}) => {
 .v-proto-s button:focus-visible{outline:3px solid #1866F0}
 .v-split-m.phone .v-phone:has(.v-proto){width:min(360px,72%,40svh)}
 .v-live button{position:absolute;inset:0;width:100%;background:none;border:0;cursor:pointer}
-.v-live button span{opacity:0;transition:opacity 200ms ${cv.ease};position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;min-height:36px;padding:0 16px;display:flex;align-items:center;border-radius:8px;background:#111;color:#fff;${T('label')}font-weight:700}
+.v-live button.off{inset:auto 0 0 0;height:0;z-index:3}.v-live button span{opacity:0;transition:opacity 200ms ${cv.ease};position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;min-height:36px;padding:0 16px;display:flex;align-items:center;border-radius:8px;background:#111;color:#fff;${T('label')}font-weight:700}
 
 .v-live:hover button span,.v-live button:focus-visible span{opacity:1}
 @media (hover:none){.v-live button span{opacity:1}}

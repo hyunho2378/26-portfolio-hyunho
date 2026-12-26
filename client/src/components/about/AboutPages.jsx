@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { color, type as typeToken, space, layout, font } from '../../tokens.js'
 import { profile } from '../../data/profile.js'
 import SectionLabel from '../ui/SectionLabel.jsx'
@@ -94,7 +94,7 @@ function Gpa() {
 
 function Row({ year, text, tier }) {
   return (
-    <li style={{ display: 'flex', gap: space[4], paddingTop: space[2], paddingBottom: space[2], breakInside: 'avoid' }}>
+    <li className="about-row" style={{ display: 'flex', gap: space[4] }}>
       <span style={{ width: space[10], flexShrink: 0, fontSize: typeToken.caption.size, paddingTop: space[1], fontFamily: font.body, color: color.muted }}>
         {year}
       </span>
@@ -114,7 +114,7 @@ export function ProfilePage() {
   return (
     <div className="about-profile">
       <Photo />
-      <div style={{ display: 'flex', flexDirection: 'column', gap: space[8], minWidth: 0 }}>
+      <div className="about-col">
         <Block label="ABOUT">
           <p style={{ fontSize: typeToken.bodyLg.size, fontFamily: font.body, color: color.paper, lineHeight: typeToken.bodyLg.lh }}>
             {profile.intro}
@@ -136,7 +136,7 @@ export function ProfilePage() {
           </ul>
         </Block>
       </div>
-      <div className="about-profile-tools" style={{ display: 'flex', flexDirection: 'column', gap: space[8], minWidth: 0 }}>
+      <div className="about-profile-tools about-col">
         <Block label="GPA"><Gpa /></Block>
         <Block label="TOOLS"><SkillBar skills={profile.skills} skillTags={profile.skillTags} /></Block>
       </div>
@@ -144,17 +144,46 @@ export function ProfilePage() {
   )
 }
 
-// 2~4페이지: 목록 하나만 한 화면에 다단으로 채운다.
+// 폭에 맞는 단 수. 좁으면 1단, 태블릿 2단, 큰 화면은 지정한 단 수.
+function useCols(max) {
+  const calc = () => (window.innerWidth < layout.breakpoints.md ? 1 : window.innerWidth < layout.breakpoints.xl ? Math.min(2, max) : max)
+  const [n, setN] = useState(calc)
+  useEffect(() => {
+    const f = () => setN(calc())
+    window.addEventListener('resize', f)
+    return () => window.removeEventListener('resize', f)
+  })
+  return n
+}
+
+// 순서를 지키면서 단마다 줄 수가 비슷하도록 나눈다. 글이 길어 2줄, 3줄이 되는 항목을 함께 센다.
+function split(list, n) {
+  const w = list.map((it) => 0.9 + Math.ceil(it.text.length / (n === 3 ? 30 : 42)))
+  const cut = (max) => list.reduce((a, it, i) => {
+    if (a.sum + w[i] > max && a.out.at(-1).length) { a.out.push([]); a.sum = 0 }
+    a.out.at(-1).push(it); a.sum += w[i]
+    return a
+  }, { out: [[]], sum: 0 }).out
+  let max = w.reduce((a, b) => a + b, 0) / n
+  while (cut(max).length > n) max += 0.2
+  return cut(max)
+}
+
+// 2~4페이지: 목록 하나를 다단으로 나눠 화면 높이에 맞춰 편다.
 export function ListPage({ label, items, cols }) {
+  const n = useCols(cols)
+  const groups = split(sortByYear(items), n)
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: space[6] }}>
+    <div className="about-list">
       <div className="about-list-head" style={{ display: 'flex', alignItems: 'baseline', gap: space[3] }}>
         <SectionLabel>{label}</SectionLabel>
         <span style={{ fontSize: typeToken.small.size, fontFamily: font.body, color: color.muted }}>{items.length}</span>
       </div>
-      <ul className="about-cols" style={{ '--cols-md': cols.md, '--cols-xl': cols.xl, listStyle: 'none', padding: 0 }}>
-        {sortByYear(items).map((it, i) => <Row key={`${it.year}-${i}`} {...it} />)}
-      </ul>
+      <div className="about-cols">
+        {groups.map((g, c) => (
+          <ul key={c}>{g.map((it, i) => <Row key={`${it.year}-${i}`} {...it} />)}</ul>
+        ))}
+      </div>
     </div>
   )
 }

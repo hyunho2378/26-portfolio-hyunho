@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { X, ArrowUpRight } from 'lucide-react'
+import { X } from 'lucide-react'
 import { profile } from '../../data/profile.js'
 import { color, type as typeToken, space, layout, font, tracking, motion, carousel } from '../../tokens.js'
 import { contrastText, readableAccent } from '../../lib/contrastText.js'
@@ -114,7 +114,7 @@ function ToolChip({ children }) {
   )
 }
 
-function LinkBtn({ href, children, accent, same }) {
+function LinkBtn({ href, children, accent, same, main }) {
   const hoverText = contrastText(accent)
   return (
     <a
@@ -133,7 +133,8 @@ function LinkBtn({ href, children, accent, same }) {
         fontWeight: typeToken.label.weight,
         fontFamily: font.body,
         letterSpacing: tracking.md,
-        color: accent,
+        color: main ? hoverText : accent,
+        backgroundColor: main ? accent : 'transparent',
         textDecoration: 'none',
         marginRight: space[3],
         marginBottom: space[3],
@@ -142,26 +143,36 @@ function LinkBtn({ href, children, accent, same }) {
       onMouseEnter={(e) => {
         e.currentTarget.style.backgroundColor = accent
         e.currentTarget.style.color = hoverText
-        const arrow = e.currentTarget.querySelector('svg')
-        if (arrow) arrow.style.transform = 'translate(2px, -2px)'
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.backgroundColor = 'transparent'
-        e.currentTarget.style.color = accent
-        const arrow = e.currentTarget.querySelector('svg')
-        if (arrow) arrow.style.transform = 'translate(0px, 0px)'
+        e.currentTarget.style.backgroundColor = main ? accent : 'transparent'
+        e.currentTarget.style.color = main ? hoverText : accent
       }}
     >
       {children}
-      <ArrowUpRight size={15} aria-hidden="true" style={{ transition: 'transform 180ms ease' }} />
     </a>
+  )
+}
+
+// 첫 줄은 포트폴리오와 Case Study, 다음 줄은 서비스와 프로토타입 링크. 모든 작업이 같은 배치를 쓴다.
+function Links({ id, links, accent }) {
+  return (
+    <div style={{ marginBottom: space[6] }}>
+      {cases[id] && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: space[4], marginBottom: space[3] }}>
+          <span style={{ fontSize: typeToken.body.size, fontWeight: 700, fontFamily: font.body, color: color.paper }}>포트폴리오</span>
+          <span style={{ display: 'inline-flex', marginBottom: `-${space[3]}` }}><LinkBtn href={`/work/${id}`} accent={accent} main>Case Study</LinkBtn></span>
+        </div>
+      )}
+      {links.length > 0 && <div style={{ display: 'flex', flexWrap: 'wrap' }}>{links.map((l) => <LinkBtn key={l.label} href={l.url} accent={accent}>{l.label}</LinkBtn>)}</div>}
+    </div>
   )
 }
 
 // ── 타입별 콘텐츠 ──────────────────────────────────────────────
 // dev/ux 공통 — PDF 버튼 + 라이브 링크
 function WorkContent({ project }) {
-  const { outcome, links, pdfUrl, contribution } = project
+  const { outcome, links, contribution } = project
   const accent = readableAccent(project.accent)
   const awards = profile.awards.filter((a) => a.project === project.id)
   const liveLinks = (links || []).filter((l) => l.url)
@@ -170,25 +181,19 @@ function WorkContent({ project }) {
       {contribution && <Block label="CONTRIBUTION" accent={accent}><BodyText>{contribution}</BodyText></Block>}
       {outcome && <Block label="OUTCOME" accent={accent}><BodyText>{outcome}</BodyText></Block>}
       <AwardList awards={awards} accent={accent} />
-      {(pdfUrl || liveLinks.length > 0 || cases[project.id]) && (
-        <Block label="LINKS" accent={accent}>
-          <div style={{ display: 'flex', flexWrap: 'wrap' }}>
-            {cases[project.id] && <LinkBtn href={`/work/${project.id}`} accent={accent} same>케이스 스터디</LinkBtn>}
-            {pdfUrl && <LinkBtn href={pdfUrl} accent={accent}>{project.pdfLabel || 'PDF 보기'}</LinkBtn>}
-            {liveLinks.map((l) => <LinkBtn key={l.label} href={l.url} accent={accent}>{l.label}</LinkBtn>)}
-          </div>
-        </Block>
+      {(liveLinks.length > 0 || cases[project.id]) && (
+        <Links id={project.id} links={liveLinks} accent={accent} />
       )}
     </>
   )
 }
 
 function VisualContent({ project }) {
-  const { objective, strategy, outcome, tools, links, pdfUrl, pdfLabel } = project
+  const { objective, strategy, outcome, tools, links } = project
   const accent = readableAccent(project.accent)
   const awards = profile.awards.filter((a) => a.project === project.id)
   const liveLinks = (links || []).filter((l) => l.url)
-  const hasLinks = pdfUrl || liveLinks.length > 0
+  const hasLinks = liveLinks.length > 0 || cases[project.id]
   return (
     <>
       {objective && <Block label="OBJECTIVE" accent={accent}><BodyText>{objective}</BodyText></Block>}
@@ -203,12 +208,7 @@ function VisualContent({ project }) {
         </Block>
       )}
       {hasLinks && (
-        <Block label="LINKS" accent={accent}>
-          <div style={{ display: 'flex', flexWrap: 'wrap' }}>
-            {pdfUrl && <LinkBtn href={pdfUrl} accent={accent}>{pdfLabel || 'PDF 보기'}</LinkBtn>}
-            {liveLinks.map((l) => <LinkBtn key={l.label} href={l.url} accent={accent}>{l.label}</LinkBtn>)}
-          </div>
-        </Block>
+        <Links id={project.id} links={liveLinks} accent={accent} />
       )}
     </>
   )

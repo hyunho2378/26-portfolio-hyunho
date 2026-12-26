@@ -20,5 +20,5 @@ export default {
     device: 'bare', flow: 'stagger',
     layout: 'offset',
   },
-  embed: { title: 'VORTEX', src: '/embed/vortex/index.html', deck: true, bg: '#101010', ink: '#FDFDFD', links },
+  embed: { title: 'VORTEX', src: '/embed/vortex/index.html', deck: true, pages: 17, shots: '/case/vortex/s/s', bg: '#101010', ink: '#FDFDFD', links },
 }

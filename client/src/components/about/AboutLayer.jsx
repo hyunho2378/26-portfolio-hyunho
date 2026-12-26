@@ -12,9 +12,9 @@ const SWIPE_MIN = 50
 // 한 화면에 한 섹션. 넘겨가며 본다.
 const PAGES = [
   { id: 'profile', label: 'PROFILE', render: () => <ProfilePage /> },
-  { id: 'award', label: 'AWARD', count: profile.awards.length, render: () => <ListPage label="AWARD" items={profile.awards} cols={{ md: 2, xl: 2 }} /> },
-  { id: 'activities', label: 'ACTIVITIES', count: profile.activities.length, render: () => <ListPage label="LEADERSHIP & ACTIVITIES" items={profile.activities} cols={{ md: 2, xl: 2 }} /> },
-  { id: 'experience', label: 'EXPERIENCE', count: profile.experience.length, render: () => <ListPage label="EXPERIENCE" items={profile.experience} cols={{ md: 2, xl: 3 }} /> },
+  { id: 'award', label: 'AWARD', count: profile.awards.length, render: () => <ListPage label="AWARD" items={profile.awards} cols={2} /> },
+  { id: 'activities', label: 'ACTIVITIES', count: profile.activities.length, render: () => <ListPage label="LEADERSHIP & ACTIVITIES" items={profile.activities} cols={2} /> },
+  { id: 'experience', label: 'EXPERIENCE', count: profile.experience.length, render: () => <ListPage label="EXPERIENCE" items={profile.experience} cols={3} /> },
 ]
 
 // 큰 화면(1440x900 초과)에서는 레이어 전체를 비율대로 키워 한 화면을 채운다.
@@ -140,9 +140,22 @@ export default function AboutLayer({ open, onClose }) {
         <span className="about-current" aria-hidden="true" style={{ fontSize: typeToken.label.size, fontWeight: typeToken.label.weight, fontFamily: font.body, letterSpacing: tracking.xl, color: color.accent }}>
           {current.label}{current.count ? ' ' + current.count : ''}
         </span>
-        <IconButton label="닫기" onClick={onClose} data-autofocus>
-          <X size={18} aria-hidden="true" />
-        </IconButton>
+        <div style={{ display: 'flex', alignItems: 'center', gap: space[2] }}>
+          <div className="about-pager" style={{ alignItems: 'center' }}>
+            <IconButton label="이전 섹션" bordered={false} onClick={() => setPage((p) => Math.max(p - 1, 0))} disabled={page === 0}>
+              <ChevronLeft size={18} aria-hidden="true" />
+            </IconButton>
+            <span role="status" aria-live="polite" style={{ textAlign: 'center', fontSize: typeToken.small.size, fontFamily: font.body, color: color.muted }}>
+              {page + 1} / {PAGES.length}
+            </span>
+            <IconButton label="다음 섹션" bordered={false} onClick={() => setPage((p) => Math.min(p + 1, last))} disabled={page === last}>
+              <ChevronRight size={18} aria-hidden="true" />
+            </IconButton>
+          </div>
+          <IconButton label="닫기" onClick={onClose} data-autofocus>
+            <X size={18} aria-hidden="true" />
+          </IconButton>
+        </div>
       </header>
 
       {/* 본문: 한 화면 */}
@@ -160,7 +173,8 @@ export default function AboutLayer({ open, onClose }) {
           style={{
             height: '100%',
             overflowY: 'auto',
-            padding: `${space[4]} ${padX} ${space[6]}`,
+            // 본문은 화면 끝까지 쓰고, 탭바 높이만큼만 아래를 비운다
+            padding: `${space[4]} ${padX} calc(${ios.tabBar.space} / ${zoom} + ${space[4]})`,
             animation: reduced ? 'none' : `page-in ${motion.base} ${motion.ease}`,
           }}
         >
@@ -168,52 +182,34 @@ export default function AboutLayer({ open, onClose }) {
         </div>
       </div>
 
-      {/* 하단: 이전 / 현재 위치 / 다음 */}
-      <footer
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: space[6],
-          flexShrink: 0,
-          padding: `${space[3]} ${padX} calc(${space[2]} + ${ios.tabBar.space} / ${zoom})`,
-        }}
-      >
-        <IconButton label="이전 섹션" onClick={() => setPage((p) => Math.max(p - 1, 0))} disabled={page === 0}>
-          <ChevronLeft size={18} aria-hidden="true" />
-        </IconButton>
-        <span
-          role="status"
-          aria-live="polite"
-          style={{ minWidth: space[16], textAlign: 'center', fontSize: typeToken.small.size, fontFamily: font.body, color: color.muted }}
-        >
-          {String(page + 1).padStart(2, '0')} / {String(PAGES.length).padStart(2, '0')}
-        </span>
-        <IconButton label="다음 섹션" onClick={() => setPage((p) => Math.min(p + 1, last))} disabled={page === last}>
-          <ChevronRight size={18} aria-hidden="true" />
-        </IconButton>
-      </footer>
-
       <style>{`
         .about-current { display: inline; }
         .about-list-head { display: none !important; }
         .about-tabs { display: none !important; }
+        .about-pager { display: flex; }
+        .about-row { padding: ${space[2]} 0; }
         .about-profile { display: grid; gap: ${space[8]}; grid-template-columns: minmax(0, 1fr); align-content: start; }
-        .about-cols { column-count: 1; column-gap: ${space[12]}; }
+        .about-col { display: flex; flex-direction: column; gap: ${space[8]}; min-width: 0; }
+        .about-list { display: flex; flex-direction: column; gap: ${space[6]}; }
+        .about-cols { display: flex; gap: ${space[12]}; }
+        .about-cols > ul { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; list-style: none; padding: 0; }
         @media (min-width: ${layout.breakpoints.md}px) {
           .about-current { display: none; }
+          .about-pager { display: none; }
           .about-list-head { display: flex !important; }
           .about-tabs { display: flex !important; }
           .about-profile { grid-template-columns: auto minmax(0, 1fr); gap: ${space[10]}; }
           .about-profile-tools { grid-column: 2; }
-          .about-cols { column-count: var(--cols-md); }
+          /* 항목 수가 달라도 첫 줄은 위, 마지막 줄은 아래에 맞춘다 */
+          .about-list { min-height: 100%; }
+          .about-cols { flex: 1; }
+          .about-cols > ul { justify-content: space-between; }
+          .about-cols .about-row { padding: ${space[1]} 0; }
         }
         @media (min-width: ${layout.breakpoints.lg}px) {
-          .about-profile { grid-template-columns: auto minmax(0, 1.1fr) minmax(0, 1fr); gap: ${space[12]}; }
+          .about-profile { grid-template-columns: auto minmax(0, 1.1fr) minmax(0, 1fr); gap: ${space[12]}; min-height: 100%; align-content: stretch; }
           .about-profile-tools { grid-column: auto; }
-        }
-        @media (min-width: ${layout.breakpoints.xl}px) {
-          .about-cols { column-count: var(--cols-xl); }
+          .about-col { justify-content: space-between; }
         }
       `}</style>
     </div>
