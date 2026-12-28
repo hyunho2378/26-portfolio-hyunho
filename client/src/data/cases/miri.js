@@ -1,4 +1,4 @@
-// 미리. 사용자 지시(2026. 12. 25.)로 발표 PPT 대신 케이스 스터디 페이지(miri-case.vercel.app, 저장소 miri의 case-live)를 그대로 띄운다.
+// 미리. 케이스 스터디 페이지(저장소 miri의 case-live)를 public/embed/miri에 복사해 띄운다. 원래 사이트가 닫혀도 열린다. 다시 옮기는 법은 scripts/miri-embed.mjs.
 const links = [
   { label: '서비스 열기', url: 'https://miri-indol.vercel.app' },
   { label: '도우미 휴대폰 화면', url: 'https://miri-indol.vercel.app/m/h/demo' },
@@ -21,5 +21,5 @@ export default {
     layout: 'left',
     motion: { text: 'mask', media: 'side', stagger: 90, parallax: 0.05, dur: 900 },
   },
-  embed: { title: '미리', src: 'https://miri-case.vercel.app/', bg: '#FFFFFF', ink: '#111111', links },
+  embed: { title: '미리', src: '/embed/miri/index.html', pages: 45, shots: '/case/miri/d/', bg: '#FFFFFF', ink: '#111111', links },
 }

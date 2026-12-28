@@ -6,6 +6,7 @@ import { contrastText, readableAccent } from '../../lib/contrastText.js'
 import PosterCard from './PosterCard.jsx'
 import { cases } from '../../data/cases/index.js'
 import Lightbox from './Lightbox.jsx'
+import { Zoom, zoomCss } from '../case/PhoneList.jsx'
 
 // ── 우측 정보 stagger 래퍼 ─────────────────────────────────────
 function Fade({ show, delay = 0, reduced, children, style }) {
@@ -63,7 +64,7 @@ function BodyText({ children }) {
       fontFamily: font.body,
       color: color.paper,
       lineHeight: 1.65,
-      wordBreak: 'keep-all',
+      wordBreak: 'keep-all', textWrap: 'pretty',
       overflowWrap: 'break-word',
     }}>
       {children}
@@ -114,7 +115,7 @@ function ToolChip({ children }) {
   )
 }
 
-function LinkBtn({ href, children, accent, same, main }) {
+function LinkBtn({ href, children, accent, same, main, even }) {
   const hoverText = contrastText(accent)
   return (
     <a
@@ -139,6 +140,7 @@ function LinkBtn({ href, children, accent, same, main }) {
         marginRight: space[3],
         marginBottom: space[3],
         transition: 'background-color 180ms ease, color 180ms ease',
+        ...(even && { justifyContent: 'center', textAlign: 'center', margin: 0, minHeight: 48, padding: `0 ${space[2]}`, wordBreak: 'keep-all' }),
       }}
       onMouseEnter={(e) => {
         e.currentTarget.style.backgroundColor = accent
@@ -155,7 +157,17 @@ function LinkBtn({ href, children, accent, same, main }) {
 }
 
 // 첫 줄은 포트폴리오와 Case Study, 다음 줄은 서비스와 프로토타입 링크. 모든 작업이 같은 배치를 쓴다.
-function Links({ id, links, accent }) {
+// 휴대폰은 모든 버튼을 같은 크기로 한 묶음에 놓는다.
+function Links({ id, links, accent, even }) {
+  if (even) {
+    const all = [cases[id] && { label: 'Case Study', url: `/work/${id}`, main: true }, ...links].filter(Boolean)
+    const cols = all.length === 1 ? 1 : all.length === 3 && all.every((l) => l.label.length <= 10) ? 3 : 2
+    return (
+      <div style={{ display: 'grid', gridAutoRows: '1fr', gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap: space[2] }}>
+        {all.map((l) => <LinkBtn key={l.label} href={l.url} accent={accent} main={l.main} even>{l.label}</LinkBtn>)}
+      </div>
+    )
+  }
   return (
     <div style={{ marginBottom: space[6] }}>
       {cases[id] && (
@@ -171,7 +183,7 @@ function Links({ id, links, accent }) {
 
 // ── 타입별 콘텐츠 ──────────────────────────────────────────────
 // dev/ux 공통 — PDF 버튼 + 라이브 링크
-function WorkContent({ project }) {
+function WorkContent({ project, noLinks }) {
   const { outcome, links, contribution } = project
   const accent = readableAccent(project.accent)
   const awards = profile.awards.filter((a) => a.project === project.id)
@@ -181,14 +193,14 @@ function WorkContent({ project }) {
       {contribution && <Block label="CONTRIBUTION" accent={accent}><BodyText>{contribution}</BodyText></Block>}
       {outcome && <Block label="OUTCOME" accent={accent}><BodyText>{outcome}</BodyText></Block>}
       <AwardList awards={awards} accent={accent} />
-      {(liveLinks.length > 0 || cases[project.id]) && (
+      {!noLinks && (liveLinks.length > 0 || cases[project.id]) && (
         <Links id={project.id} links={liveLinks} accent={accent} />
       )}
     </>
   )
 }
 
-function VisualContent({ project }) {
+function VisualContent({ project, noLinks }) {
   const { objective, strategy, outcome, tools, links } = project
   const accent = readableAccent(project.accent)
   const awards = profile.awards.filter((a) => a.project === project.id)
@@ -207,7 +219,7 @@ function VisualContent({ project }) {
           </div>
         </Block>
       )}
-      {hasLinks && (
+      {!noLinks && hasLinks && (
         <Links id={project.id} links={liveLinks} accent={accent} />
       )}
     </>
@@ -240,11 +252,17 @@ export default function ProjectDetail({ project, rect, number, onClose }) {
   const srcCx = rect.left + rect.width / 2
   const srcCy = rect.top + rect.height / 2
 
+  // 휴대폰: 그림을 화면 폭에 맞춰 위에 놓고 글이 바로 아래에 붙는다. 그림과 글이 함께 스크롤된다.
+  const [ratio, setRatio] = useState(flipWide ? 1.6 : 2 / 3)
+  const pad = 20, shotTop = 80
+  const shotH = Math.min((vw - pad * 2) / ratio, vh * 0.4), shotW = shotH * ratio
+  const lift = useRef(null)
+
   let dockedScale, dockedCx, dockedCy
   if (isMobile) {
-    dockedScale = Math.min((vw * 0.66) / rect.width, (vh * 0.44) / rect.height)
+    dockedScale = Math.min((vw * 0.5) / rect.width, (vh * 0.3) / rect.height)
     dockedCx = vw / 2
-    dockedCy = vh * 0.26
+    dockedCy = shotTop + shotH / 2
   } else {
     dockedScale = Math.min((vw * 0.34) / rect.width, (vh * 0.8) / rect.height)
     // 가로 펼침은 좌측 이미지 영역(좌패딩 4% ~ 47%) 중앙(≈vw*0.255)에 맞춰 카드를 약간 오른쪽으로
@@ -256,7 +274,7 @@ export default function ProjectDetail({ project, rect, number, onClose }) {
 
   // 가로 펼침 박스 — 폭 vw*0.43(우측 끝 47% < 정보 50%), 높이 vh*0.72. contain이라 어떤 비율도
   // 박스 안에서 자동 맞춤(잘림·박스 없음). 컨테이너가 dockedScale로 확대되므로 /dockedScale로 상쇄.
-  const wideBox = { width: `${(vw * 0.43) / dockedScale}px`, height: `${(vh * 0.72) / dockedScale}px` }
+  const wideBox = isMobile ? { width: `${shotW / dockedScale}px`, height: `${shotH / dockedScale}px` } : { width: `${(vw * 0.43) / dockedScale}px`, height: `${(vh * 0.72) / dockedScale}px` }
 
   const transforms = {
     from: 'translate(0px, 0px) scale(1)',
@@ -304,6 +322,7 @@ export default function ProjectDetail({ project, rect, number, onClose }) {
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur()
     if (reduced) { onCloseRef.current(); return }
     // 진입의 역방향: 정보 fade out과 플립 해제 → 포스터가 카드 자리로 한 번에 복귀 → 딤 fade
+    if (lift.current) { lift.current.style.transition = `transform 200ms ${motion.ease}`; lift.current.style.transform = 'none' }
     setClosing(true)
     setFlipped(false)
     setInfoVisible(false)
@@ -318,7 +337,7 @@ export default function ProjectDetail({ project, rect, number, onClose }) {
   )
 
   const infoBox = isMobile
-    ? { left: 0, top: '46%', width: '100%', height: '54%' }
+    ? { left: 0, top: 0, width: '100%', height: '100%' }
     : { left: '50%', top: 0, width: '50%', height: '100%' }
 
   return (
@@ -340,6 +359,7 @@ export default function ProjectDetail({ project, rect, number, onClose }) {
       />
 
       {/* warp 포스터 — visual은 뒤집혀 작품 이미지로, dev/ux는 앞면 유지. 이미지는 우측에. */}
+      <div ref={lift} style={{ position: 'absolute', inset: 0, zIndex: 2, pointerEvents: 'none' }}>
       <div
         aria-hidden="true"
         style={{
@@ -375,7 +395,7 @@ export default function ProjectDetail({ project, rect, number, onClose }) {
               <PosterCard project={project} index={number} active={false} />
             </div>
             {/* 뒷면 — 작품 이미지. flipWide(가로)는 박스 없이 사진만 contain(좌패딩·정보 50% 고려) */}
-            <div style={flipWide ? {
+            <div style={flipWide || isMobile ? {
               // 가로: 이미지 영역 중앙(카드 중심)에 박스 없이 contain. 검은 박스·그림자 제거.
               position: 'absolute',
               top: '50%', left: '50%',
@@ -394,6 +414,7 @@ export default function ProjectDetail({ project, rect, number, onClose }) {
               <img
                 src={flipImage}
                 alt={project.title}
+                onLoad={(e) => { const { naturalWidth: w, naturalHeight: h } = e.currentTarget; if (isMobile && w && h) setRatio(w / h) }}
                 onClick={(e) => { e.stopPropagation(); setLightboxOpen(true) }}
                 style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', display: 'block', borderRadius: layout.radius.card, cursor: 'zoom-in', pointerEvents: 'auto' }}
               />
@@ -403,19 +424,24 @@ export default function ProjectDetail({ project, rect, number, onClose }) {
           <PosterCard project={project} index={number} active={false} />
         )}
       </div>
+      </div>
 
       {/* 우측 정보 */}
       <div
+        onScroll={isMobile ? (e) => { lift.current.style.transform = `translateY(${-e.currentTarget.scrollTop}px)` } : undefined}
         style={{
           position: 'absolute', ...infoBox, zIndex: 3,
           overflowY: 'auto',
           padding: isMobile
-            ? `${space[6]} clamp(${layout.pagePadX.base}, 5vw, ${layout.pagePadX.xl}) ${space[8]}`
+            ? `${shotTop + shotH + 24}px ${pad}px ${space[10]}`
             : `${dockedCy - (rect.height * dockedScale) / 2}px clamp(${space[8]}, 4vw, ${space[16]})`,
           boxSizing: 'border-box',
         }}
       >
-        <div style={{ maxWidth: layout.infoMax, width: '100%' }}>
+        {isMobile && flipImage && (
+          <button type="button" aria-label="이미지 크게 보기" onClick={() => setLightboxOpen(true)} style={{ position: 'absolute', top: shotTop, left: (vw - shotW) / 2, width: shotW, height: shotH, background: 'none', border: 0, cursor: 'zoom-in' }} />
+        )}
+        <div style={{ maxWidth: isMobile ? 'none' : layout.infoMax, width: '100%' }}>
           <Fade show={infoVisible} delay={0} reduced={reduced}>
             <p style={{
               fontSize: typeToken.label.size,
@@ -448,13 +474,19 @@ export default function ProjectDetail({ project, rect, number, onClose }) {
                 fontFamily: font.body,
                 color: color.muted,
                 lineHeight: 1.6,
-                wordBreak: 'keep-all',
+                wordBreak: 'keep-all', textWrap: 'pretty',
                 overflowWrap: 'break-word',
               }}>
                 {project.oneLiner}
               </p>
             )}
           </Fade>
+
+          {isMobile && (cases[project.id] || project.links?.some((l) => l.url)) && (
+            <Fade show={infoVisible} delay={90} reduced={reduced} style={{ marginTop: space[5] }}>
+              <Links even id={project.id} links={(project.links || []).filter((l) => l.url)} accent={accentColor} />
+            </Fade>
+          )}
 
           {/* summary (100자 소개) */}
           {project.summary && (
@@ -464,7 +496,7 @@ export default function ProjectDetail({ project, rect, number, onClose }) {
                 fontFamily: font.body,
                 color: color.paper,
                 lineHeight: 1.75,
-                wordBreak: 'keep-all',
+                wordBreak: 'keep-all', textWrap: 'pretty',
                 overflowWrap: 'break-word',
               }}>
                 {project.summary}
@@ -490,8 +522,8 @@ export default function ProjectDetail({ project, rect, number, onClose }) {
           )}
 
           <Fade show={infoVisible} delay={180} reduced={reduced} style={{ marginTop: space[8] }}>
-            {(project.type === 'dev' || project.type === 'ux') && <WorkContent project={project} />}
-            {project.type === 'visual' && <VisualContent project={project} />}
+            {(project.type === 'dev' || project.type === 'ux') && <WorkContent project={project} noLinks={isMobile} />}
+            {project.type === 'visual' && <VisualContent project={project} noLinks={isMobile} />}
           </Fade>
 
           <Fade show={infoVisible} delay={240} reduced={reduced} style={{ marginTop: space[4] }}>
@@ -512,7 +544,7 @@ export default function ProjectDetail({ project, rect, number, onClose }) {
         aria-label="닫기"
         style={{
           position: 'absolute', top: space[6], right: space[6], zIndex: 5,
-          background: 'none', border: `1px solid ${color.line}`,
+          background: isMobile ? color.ink : 'none', border: `1px solid ${color.line}`,
           borderRadius: layout.radius.pill,
           width: layout.touch, height: layout.touch,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -527,7 +559,8 @@ export default function ProjectDetail({ project, rect, number, onClose }) {
       </button>
 
       {/* 작품 이미지 풀스크린 확대(모바일 가독성). zIndex 200으로 상세 위에 뜸. */}
-      {lightboxOpen && flipImage && (
+      {lightboxOpen && flipImage && isMobile && <><style>{zoomCss}</style><Zoom pics={[{ src: flipImage, w: ratio * 1000, h: 1000, alt: project.titleEn }]} at={0} close={() => setLightboxOpen(false)} /></>}
+      {lightboxOpen && flipImage && !isMobile && (
         <Lightbox
           items={[{ src: flipImage, alt: project.titleEn }]}
           index={0}

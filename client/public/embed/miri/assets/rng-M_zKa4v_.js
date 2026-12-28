@@ -1,0 +1,1 @@
+function e(e){let t=e>>>0;return function(){t|=0,t=t+1831565813|0;let e=Math.imul(t^t>>>15,1|t);return e=e+Math.imul(e^e>>>7,61|e)^e,((e^e>>>14)>>>0)/4294967296}}var t=(e,t,n)=>t+Math.floor(e()*(n-t+1));export{e as n,t};

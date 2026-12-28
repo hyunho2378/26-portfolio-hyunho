@@ -1,12 +1,13 @@
 // 케이스 스터디 넘김 화면. 1920x1080 틀 1개를 화면에 맞춰 줄이고 늘린다. 남는 자리는 그 장의 바탕으로 채워 화면 전체가 장이 된다.
-// 방향키, 스크롤, 밀기 모두 1장씩 넘어간다. 900px보다 좁은 화면에서는 장을 작게 줄여 아래로 이어 붙인다.
+// 방향키, 스크롤, 밀기 모두 1장씩 넘어간다. 세로로 든 휴대폰과 좁은 창은 PhoneList로 이어 보여 준다.
 // 머리말과 제목 자리는 원본 발표 자료 실측값(머리말 글자 왼쪽 97px, 위 70px)으로 모든 장이 같다.
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { build } from './flipBuild.js'
 import { drrrkDeck } from './drrrkDeck.js'
 import DeckFx, { Film } from './DeckFx.jsx'
 import { Slide } from './Stage.jsx'
-import LivePhone, { StillCtx } from './LivePhone.jsx'
+import LivePhone from './LivePhone.jsx'
+import PhoneList from './PhoneList.jsx'
 import Dev from './Device.jsx'
 import Proto from './Proto.jsx'
 import FlowScene from './FlowScene.jsx'
@@ -14,7 +15,8 @@ import { liveOf } from '../../data/live.js'
 
 const W = 1920, H = 1080
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-const small = () => window.innerWidth < 900
+// 휴대폰을 가로로 돌리면(높이 500px 미만) 넘김 화면을 쓴다
+export const small = () => window.innerWidth < 900 && !(window.innerWidth > window.innerHeight && window.innerHeight < 500)
 
 function Vid({ i }) {
   const ref = useRef(null)
@@ -27,7 +29,9 @@ function Vid({ i }) {
   return <video ref={ref} src={i.video} poster={i.src} width={i.w} height={i.h} muted loop playsInline preload="metadata" aria-label={i.alt || undefined} />
 }
 const Still = ({ i }) => (i.video ? <Vid i={i} /> : <img src={i.src} width={i.w} height={i.h} alt={i.alt || ''} decoding="async" />)
-const Pic = ({ i }) => { const url = liveOf(i); return url ? <LivePhone i={i} url={url}><Still i={i} /></LivePhone> : <Still i={i} /> }
+// 이어 보기(휴대폰)에서는 앱을 끼워 넣지 않고 그림만 쓴다
+const Quiet = createContext(false)
+const Pic = ({ i }) => { const url = liveOf(i), quiet = useContext(Quiet); return url && !quiet ? <LivePhone i={i} url={url}><Still i={i} /></LivePhone> : <Still i={i} /> }
 const isPhone = (i) => i.w / i.h > 0.36 && i.w / i.h < 0.5
 
 function Demo({ frames, phone }) {
@@ -57,7 +61,9 @@ const Row = ({ imgs, gap = 40, labels, phone }) => {
     </div></div>
   )
 }
-const Media = ({ m }) => {
+const Media = ({ m: raw }) => {
+  const quiet = useContext(Quiet), q = quiet && raw.proto
+  const m = q ? { phone: { src: `${q.dir}${q.start}.webp`, w: 780, h: 1688, alt: q.screens[q.start].name } } : raw
   if (m.demo) return <div className="fp-m"><div><figure style={{ height: '100cqh', aspectRatio: m.kind === 'phone' ? 900 / 1840 : m.demo[0].w / m.demo[0].h }}><Demo frames={m.demo} phone={m.kind === 'phone'} /></figure></div></div>
   if (m.proto) return <div className="fp-m"><div><figure style={{ height: 'min(100cqh, 100cqw * 1840 / 900)', aspectRatio: 900 / 1840 }}><Dev><Proto p={m.proto} /></Dev></figure></div></div>
   if (m.pair) return <Row phone imgs={m.pair} labels={m.labels || ['개선 전', '개선 후']} />
@@ -115,8 +121,11 @@ const place = (at, fx) => {
 }
 const pace = (fx, fwd) => ({ hold: 'opacity 400ms ease-in-out', phone: 'opacity 300ms ease-in-out', spin: fwd ? 'none' : 'opacity 400ms ease-in-out', up: `transform 1100ms ${EASE}` }[fx] || `transform 620ms ${EASE}`)
 
+// 웹으로 만든 발표를 휴대폰에서 볼 때 쓰는 장 그림
+const shots = (e) => Array.from({ length: e.pages }, (_, i) => ({ t: 'image', img: { src: `${e.shots}${String(i + 1).padStart(2, '0')}.webp`, w: 1920, h: 1080, alt: `${e.title} 발표 ${i + 1}쪽` }, m: { bg: e.bg } }))
+
 export default function Flip({ data, tone }) {
-  const list = useMemo(() => (data.page ? drrrkDeck() : build(data)).map((s) => { const p = tone(s.m?.bg || s.bg, s.t === 'image' || s.t === 'stage'); return { ...s, p } }), [data, tone])
+  const list = useMemo(() => (data.page ? drrrkDeck() : data.embed ? shots(data.embed) : build(data)).map((s) => { const p = tone(s.m?.bg || s.bg, s.t === 'image' || s.t === 'stage'); return { ...s, p } }), [data, tone])
   const n = list.length
   const root = useRef(null)
   const [cur, setCur] = useState(() => Math.min(n - 1, Math.max(0, (parseInt(window.location.hash.slice(1), 10) || 1) - 1)))
@@ -176,9 +185,7 @@ export default function Flip({ data, tone }) {
 
   const p = { w: f.w, h: f.h, scale: f.k }
   if (f.m) return (
-    <StillCtx.Provider value>
-      <main className="fp list">{list.map((s, k) => <section key={k} style={{ height: H * f.k, background: s.p['--page'] }}><Page s={s} k={k} {...p} paint={s.p} on /></section>)}</main>
-    </StillCtx.Provider>
+    <Quiet.Provider value><PhoneList list={list} page={(s, k) => <Page s={s} k={k} {...p} paint={s.p} on />} /></Quiet.Provider>
   )
   const fwd = cur > was.prev, link = Math.abs(cur - was.prev) === 1 ? list[Math.max(cur, was.prev)].fx : undefined
   return (
@@ -197,9 +204,6 @@ export const flipCss = `
 .fp{position:fixed;inset:0;overflow:hidden;font-family:var(--fb);word-break:keep-all;letter-spacing:-0.02em}
 .fp > section{position:absolute;inset:0;overflow:hidden}
 .fp-c{position:absolute;left:0;top:0;transform-origin:0 0}
-.fp.list{position:static;overflow:visible}
-.fp.list > section{position:relative;inset:auto}
-.fp.list > section .fp-d{transform:none !important}
 .fp-n{position:absolute;right:24px;bottom:16px;z-index:5;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;pointer-events:none}
 .fp-e{position:absolute;display:block;background-repeat:no-repeat}
 .fp-d{position:absolute}.cv .fp-d > img,.cv .fp-d > video{width:100%;height:100%;display:block}

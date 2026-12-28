@@ -1,9 +1,10 @@
 // 케이스 스터디 틀. 웹으로 만든 발표(embed)는 자기 화면을 그대로 쓰고, 나머지는 모두 넘김 화면(Flip)을 쓴다. 드르륵칵(page)은 장 목록을 drrrkDeck.js에서 만든다.
-import { useCallback, useEffect, useMemo, useRef } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { caseCss } from './caseCss.js'
 import { fxCss } from './DeckFx.jsx'
 import EmbedCase, { embedCss } from './EmbedCase.jsx'
 import Flip, { flipCss } from './Flip.jsx'
+import { phoneCss, zoomCss } from './PhoneList.jsx'
 import { stageCss } from './Stage.jsx'
 import { cv } from '../../tokens.js'
 
@@ -61,11 +62,16 @@ function useFonts(f) {
 }
 const faces = (f) => (f?.faces || []).map((x) => `@font-face{font-family:'${x.family}';src:url('${x.src}');font-weight:${x.weight || 'normal'};font-display:swap}`).join('')
 
+const isHand = () => window.innerWidth < 900 || window.innerHeight < 500
+
 export default function CaseStudy({ data }) {
   const t = data.theme || {}
   const ref = useReveal(t.motion?.stagger ?? 120, t.motion?.parallax ?? 0)
   useFonts(t.own ? t.font : undefined)
   const page = t.page || cv.page
+  // 휴대폰(세로, 가로 모두)에서는 끼워 넣은 발표 사이트 대신 장 그림을 쓴다
+  const [hand, setHand] = useState(isHand)
+  useEffect(() => { const f = () => setHand(isHand()); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f) }, [])
   const flip = !data.embed && !data.page
   const clean = useMemo(() => (flip ? { ...data, blocks: stop(data.blocks || []) } : data), [data, flip])
   // 장 바탕색: 원본 장은 그 장의 색, 만든 장은 원고가 고른 색(alt, deep, band)이나 페이지색
@@ -75,8 +81,8 @@ export default function CaseStudy({ data }) {
   }, [data]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="cv" ref={ref} data-tx={t.motion?.text || 'rise'} data-mx={t.motion?.media || 'rise'} data-layout="left">
-      <style>{(t.own ? faces(t.font) : '') + caseCss(data.brand, t) + stageCss + embedCss + flipCss + fxCss}</style>
-      {data.embed ? <EmbedCase d={data.embed} /> : <Flip key={data.id} data={clean} tone={tone} />}
+      <style>{(t.own ? faces(t.font) : '') + caseCss(data.brand, t) + stageCss + embedCss + flipCss + fxCss + phoneCss + zoomCss}</style>
+      {data.embed && !(hand && data.embed.pages) ? <EmbedCase d={data.embed} /> : <Flip key={data.id} data={clean} tone={tone} />}
     </div>
   )
 }

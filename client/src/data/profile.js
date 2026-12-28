@@ -20,10 +20,11 @@ export const profile = {
 
   // About — GPA
   gpa: {
-    all: '4.33',
+    all: '4.35',
     major: '4.5',
     max: '4.5',
     ranks: [
+      { term: '2026-2', score: '4.5', rank: '1/13' },
       { term: '2026-1', score: '4.5', rank: '1/13' },
       { term: '2025-2', score: '4.5', rank: '1/102' },
       { term: '2025-1', score: '4.5', rank: '1/102' },
